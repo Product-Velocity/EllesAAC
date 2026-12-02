@@ -139,7 +139,7 @@ h2.sec{font-size:18px;text-transform:uppercase;letter-spacing:.08em;color:var(--
 /* overlay */
 .ov{position:fixed;inset:0;z-index:100;display:none;flex-direction:column;
   background:linear-gradient(160deg,var(--c1),var(--c2));padding:calc(14px + env(safe-area-inset-top)) 14px calc(14px + env(safe-area-inset-bottom));overflow:auto}
-.ov.open{display:flex}
+.ov.open{display:flex;touch-action:pan-y}
 .ov-bar{display:flex;gap:10px;align-self:stretch;margin-bottom:14px;flex:none}
 .ov-close{flex:1;height:68px;border-radius:34px;display:flex;align-items:center;justify-content:center;gap:10px;
   background:rgba(255,255,255,.28);border:1px solid rgba(255,255,255,.5);color:#fff;font-weight:800;font-size:22px}
@@ -799,6 +799,22 @@ document.addEventListener('click',e=>{
     openOv(o);}
 });
 document.addEventListener('keydown',e=>{if(e.key==='Escape')closeOv()});
+/* swipe on the answer screen: left = Home, right = back to the list */
+(()=>{
+  const ov=$('#ov');let sx=0,sy=0,st=0,swiped=0,down=false;
+  ov.addEventListener('pointerdown',e=>{down=true;sx=e.clientX;sy=e.clientY;st=Date.now()});
+  ov.addEventListener('pointercancel',()=>{down=false});
+  ov.addEventListener('pointerup',e=>{
+    if(!down)return;down=false;
+    const dx=e.clientX-sx,dy=e.clientY-sy;
+    if(Math.abs(dx)>70&&Math.abs(dx)>1.6*Math.abs(dy)&&Date.now()-st<900){
+      swiped=Date.now();
+      closeOv();
+      if(dx<0&&location.hash)location.hash='';
+    }
+  });
+  document.addEventListener('click',e=>{if(Date.now()-swiped<250){e.stopPropagation();e.preventDefault()}},true);
+})();
 window.addEventListener('hashchange',()=>{closeOv();infoLang=null;render()});
 render();
 </script>
