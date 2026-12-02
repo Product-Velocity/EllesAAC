@@ -4,6 +4,13 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="theme-color" content="#eaf1ff">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="icon-180.png">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Elles">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
 <title>Elles</title>
 <style>
 :root{
@@ -842,6 +849,10 @@ document.addEventListener('keydown',e=>{if(e.key==='Escape')closeOv()});
 })();
 window.addEventListener('hashchange',()=>{closeOv();infoLang=null;render()});
 render();
+/* offline support (only when served over http/https) */
+if('serviceWorker' in navigator&&/^https?:/.test(location.protocol)){
+  window.addEventListener('load',()=>{navigator.serviceWorker.register('sw.js').catch(()=>{})});
+}
 </script>
 </body>
 </html>
