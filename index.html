@@ -647,19 +647,39 @@ const STORY=[
 ];
 
 /* ---------- speech ---------- */
-let voices=[];
 const hasTTS='speechSynthesis' in window;
-if(hasTTS){const lv=()=>{voices=speechSynthesis.getVoices()};lv();speechSynthesis.onvoiceschanged=lv;}
+const VOICEHELP=T('Geen Nederlandse stem gevonden. Instellingen > Toegankelijkheid > Gesproken inhoud > Stemmen.','No English voice found. Settings > Accessibility > Spoken Content > Voices.','No se encontró una voz en español. Ajustes > Accesibilidad > Contenido hablado > Voces.');
+let TTSUNLOCK=false;
+function voiceFor(l){
+  if(!hasTTS)return null;
+  const vs=speechSynthesis.getVoices()||[];
+  const norm=v=>(v.lang||'').replace('_','-');
+  return vs.find(v=>norm(v)===CODE[l])||vs.find(v=>norm(v).toLowerCase().startsWith(l))||null;
+}
+/* iOS Safari only allows speech after a first touch: unlock it silently */
+function unlockTTS(){
+  if(TTSUNLOCK||!hasTTS)return;TTSUNLOCK=true;
+  try{const u=new SpeechSynthesisUtterance(' ');u.volume=0;speechSynthesis.speak(u);}catch(e){}
+}
+['touchstart','pointerdown','click'].forEach(ev=>document.addEventListener(ev,unlockTTS,{passive:true}));
+if(hasTTS){try{speechSynthesis.getVoices();speechSynthesis.addEventListener('voiceschanged',()=>{})}catch(e){}}
 function speak(text,l){
   if(!hasTTS)return;
-  try{
-    speechSynthesis.cancel();
-    const u=new SpeechSynthesisUtterance(text);
-    u.lang=CODE[l]; u.rate=.9;
-    const v=voices.find(v=>v.lang.replace('_','-')===CODE[l])||voices.find(v=>v.lang.toLowerCase().startsWith(l));
-    if(v)u.voice=v;
-    speechSynthesis.speak(u);
-  }catch(e){}
+  const ss=speechSynthesis;
+  const run=()=>{
+    try{
+      const u=new SpeechSynthesisUtterance(text);
+      u.lang=CODE[l];u.rate=.9;u.volume=1;
+      const v=voiceFor(l);if(v)u.voice=v;
+      window.__utt=u; /* keep a reference: Safari may drop it otherwise */
+      try{ss.resume()}catch(e){}
+      ss.speak(u);
+    }catch(e){}
+    const vn=document.getElementById('vn');
+    if(vn)vn.textContent=(ss.getVoices().length&&!voiceFor(l))?pick(VOICEHELP,l):'';
+  };
+  /* iOS drops speech started right after cancel(): wait a moment only when something is playing */
+  if(ss.speaking||ss.pending){ss.cancel();setTimeout(run,160)}else run();
 }
 
 /* ---------- rendering ---------- */
@@ -779,7 +799,7 @@ function openOv(o){
    order.map((l,i)=>`<button class="lrow r${i?1:0}" data-sp="${l}"><span class="lc">${l.toUpperCase()}</span><span class="tx">${o.say[l]}</span><span class="sp">${ico('speaker')}</span></button>`).join('')+
    (o.tel?`<a class="call" href="tel:${PHONE}">${ico('phone')}<span>${pick(UI.call,lang)} ${PHONE_SHOW}</span></a>`:'')+
    (o.note?`<div class="ov-note">${LANGS.map(l=>UI[o.note][l]).join(' · ')}</div>`:'')+
-   `</div>`;
+   `<div class="ov-note" id="vn"></div></div>`;
   ov._o=o;
   ov.classList.add('open');ov.scrollTop=0;
   speak(o.say[lang],lang);
@@ -802,20 +822,22 @@ document.addEventListener('click',e=>{
     openOv(o);}
 });
 document.addEventListener('keydown',e=>{if(e.key==='Escape')closeOv()});
-/* swipe on the answer screen: left = Home, right = back to the list */
+/* swipe on the answer screen: left = Home, right = back to the list (touch events: most reliable on iOS Safari) */
 (()=>{
-  const ov=$('#ov');let sx=0,sy=0,st=0,swiped=0,down=false;
-  ov.addEventListener('pointerdown',e=>{down=true;sx=e.clientX;sy=e.clientY;st=Date.now()});
-  ov.addEventListener('pointercancel',()=>{down=false});
-  ov.addEventListener('pointerup',e=>{
-    if(!down)return;down=false;
-    const dx=e.clientX-sx,dy=e.clientY-sy;
-    if(Math.abs(dx)>70&&Math.abs(dx)>1.6*Math.abs(dy)&&Date.now()-st<900){
-      swiped=Date.now();
-      closeOv();
+  const ov=$('#ov');let sx=0,sy=0,st=0,on=false,swiped=0;
+  const done=(dx,dy)=>{
+    if(Math.abs(dx)>60&&Math.abs(dx)>1.4*Math.abs(dy)&&Date.now()-st<1000){
+      swiped=Date.now();closeOv();
       if(dx<0&&location.hash)location.hash='';
     }
-  });
+  };
+  ov.addEventListener('touchstart',e=>{if(e.touches.length!==1){on=false;return}const t=e.touches[0];sx=t.clientX;sy=t.clientY;st=Date.now();on=true},{passive:true});
+  ov.addEventListener('touchend',e=>{if(!on)return;on=false;const t=e.changedTouches[0];done(t.clientX-sx,t.clientY-sy)},{passive:true});
+  ov.addEventListener('touchcancel',()=>{on=false},{passive:true});
+  /* mouse (desktop) */
+  let md=false;
+  ov.addEventListener('mousedown',e=>{md=true;sx=e.clientX;sy=e.clientY;st=Date.now()});
+  ov.addEventListener('mouseup',e=>{if(!md)return;md=false;done(e.clientX-sx,e.clientY-sy)});
   document.addEventListener('click',e=>{if(Date.now()-swiped<250){e.stopPropagation();e.preventDefault()}},true);
 })();
 window.addEventListener('hashchange',()=>{closeOv();infoLang=null;render()});
