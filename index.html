@@ -140,9 +140,11 @@ h2.sec{font-size:18px;text-transform:uppercase;letter-spacing:.08em;color:var(--
 .ov{position:fixed;inset:0;z-index:100;display:none;flex-direction:column;
   background:linear-gradient(160deg,var(--c1),var(--c2));padding:calc(14px + env(safe-area-inset-top)) 14px calc(14px + env(safe-area-inset-bottom));overflow:auto}
 .ov.open{display:flex}
-.ov-close{align-self:stretch;height:68px;border-radius:34px;display:flex;align-items:center;justify-content:center;gap:10px;
-  background:rgba(255,255,255,.28);border:1px solid rgba(255,255,255,.5);color:#fff;font-weight:800;font-size:22px;margin-bottom:14px;flex:none}
+.ov-bar{display:flex;gap:10px;align-self:stretch;margin-bottom:14px;flex:none}
+.ov-close{flex:1;height:68px;border-radius:34px;display:flex;align-items:center;justify-content:center;gap:10px;
+  background:rgba(255,255,255,.28);border:1px solid rgba(255,255,255,.5);color:#fff;font-weight:800;font-size:22px}
 .ov-close svg{width:30px;height:30px;stroke-width:2.8}
+#ovh{background:rgba(255,255,255,.9);color:#16181d;border-color:transparent}
 .ov-card{flex:1;display:flex;flex-direction:column;justify-content:center;gap:10px;border-radius:36px;padding:20px 18px;
   background:var(--glass-s);color:var(--ink);box-shadow:0 20px 60px rgba(0,0,0,.3);min-height:0}
 .ov-ico{align-self:center;width:96px;height:96px;border-radius:30px;display:grid;place-items:center;color:#fff;margin-bottom:4px;flex:none;
@@ -199,7 +201,8 @@ button{touch-action:manipulation;-webkit-user-select:none;user-select:none}
   .tabs .seg button{height:56px}
   /* full-screen answer */
   .ov{align-items:center;padding:calc(22px + env(safe-area-inset-top)) 28px calc(22px + env(safe-area-inset-bottom))}
-  .ov-close{align-self:center;width:100%;max-width:900px;height:80px;font-size:26px;border-radius:40px}
+  .ov-bar{align-self:center;width:100%;max-width:900px;gap:14px}
+  .ov-close{height:80px;font-size:26px;border-radius:40px}
   .ov-card{width:100%;max-width:900px;padding:34px 30px;gap:14px}
   .ov-ico{width:120px;height:120px;border-radius:38px}.ov-ico svg{width:76px;height:76px}
   .lrow{padding:16px}
@@ -255,6 +258,7 @@ const PHONE='+34634678910', PHONE_SHOW='+34 634 678 910';
 const UI={
   back:T('Terug','Back','Atrás'),
   close:T('Sluiten','Close','Cerrar'),
+  home:T('Home','Home','Inicio'),
   yes:T('Ja','Yes','Sí'), no:T('Nee','No','No'),
   maybe:T('Weet niet','Don\'t know','No sé'),
   help:T('Hulp','Help','Ayuda'),
@@ -342,6 +346,7 @@ const I={
   book:'<path d="M5 4h10a3 3 0 0 1 3 3v13H8a3 3 0 0 1-3-3V4z"/><path d="M5 17a3 3 0 0 1 3-3h10"/>',
   turnl:'<path d="M9 14 4 9l5-5"/><path d="M4 9h10a6 6 0 0 1 6 6v4"/>',
   turnr:'<path d="M15 14l5-5-5-5"/><path d="M20 9H10a6 6 0 0 0-6 6v4"/>',
+  home:'<path d="M3 11l9-8 9 8"/><path d="M5 10v10h5v-6h4v6h5V10"/>',
   chevron:'<path d="M15 5l-7 7 7 7"/>',
   speaker:'<path d="M4 9h4l5-4v14l-5-4H4z"/><path d="M16 9a4 4 0 0 1 0 6M18.500 6.500a8 8 0 0 1 0 11"/>',
   x:'<path d="M6 6l12 12M18 6L6 18"/>',
@@ -766,7 +771,7 @@ function openOv(o){
   const c=o.col||COL.blue;
   const ov=$('#ov');
   ov.style.cssText=grad(c);
-  ov.innerHTML=`<button class="ov-close" id="ovx">${ico('x')}<span>${pick(UI.close,lang)}</span></button>
+  ov.innerHTML=`<div class="ov-bar"><button class="ov-close" id="ovx">${ico('x')}<span>${pick(UI.close,lang)}</span></button><button class="ov-close" id="ovh">${ico('home')}<span>${pick(UI.home,lang)}</span></button></div>
    <div class="ov-card"><div class="ov-ico">${ico(o.icon)}</div>`+
    order.map((l,i)=>`<button class="lrow r${i?1:0}" data-sp="${l}"><span class="lc">${l.toUpperCase()}</span><span class="tx">${o.say[l]}</span><span class="sp">${ico('speaker')}</span></button>`).join('')+
    (o.tel?`<a class="call" href="tel:${PHONE}">${ico('phone')}<span>${pick(UI.call,lang)} ${PHONE_SHOW}</span></a>`:'')+
@@ -782,6 +787,7 @@ function closeOv(){$('#ov').classList.remove('open');if(hasTTS)try{speechSynthes
 document.addEventListener('click',e=>{
   const t=e.target.closest('button,a');if(!t)return;
   if(t.id==='ovx'){closeOv();return}
+  if(t.id==='ovh'){closeOv();if(location.hash)location.hash='';return}
   if(t.dataset.sp){const o=$('#ov')._o;speak(o.say[t.dataset.sp],t.dataset.sp);return}
   if(t.dataset.l&&t.parentElement.id==='seg'){lang=t.dataset.l;infoLang=null;try{localStorage.setItem('elles.lang',lang)}catch(_){}
     const y=window.scrollY;render();window.scrollTo(0,y);return}
