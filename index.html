@@ -1,0 +1,646 @@
+<!doctype html>
+<html lang="nl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#eaf1ff">
+<title>Elles</title>
+<style>
+:root{
+  --bg1:#e9f0ff; --bg2:#fbeefa; --bg3:#e6f8f1;
+  --ink:#16181d; --ink2:#4a5060;
+  --glass:rgba(255,255,255,.58); --glass-b:rgba(255,255,255,.75); --glass-s:rgba(255,255,255,.9);
+  --line:rgba(255,255,255,.7); --shadow:0 10px 30px rgba(40,60,110,.14), 0 2px 6px rgba(40,60,110,.08);
+  --accent:#0a84ff;
+}
+@media (prefers-color-scheme:dark){
+  :root{
+    --bg1:#10131c; --bg2:#1b1226; --bg3:#0f1f1d;
+    --ink:#f4f6fb; --ink2:#a9b0c0;
+    --glass:rgba(255,255,255,.09); --glass-b:rgba(255,255,255,.14); --glass-s:rgba(40,44,58,.92);
+    --line:rgba(255,255,255,.16); --shadow:0 10px 30px rgba(0,0,0,.45);
+    --accent:#4da3ff;
+  }
+}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{margin:0;min-height:100%}
+body{
+  font-family:-apple-system,BlinkMacSystemFont,"SF Pro Rounded","SF Pro Display",system-ui,"Segoe UI",Roboto,sans-serif;
+  color:var(--ink); background:var(--bg1); -webkit-font-smoothing:antialiased;
+  padding-bottom:calc(120px + env(safe-area-inset-bottom));
+}
+body::before{
+  content:"";position:fixed;inset:0;z-index:-1;
+  background:
+    radial-gradient(60vmax 50vmax at 10% 0%, rgba(10,132,255,.28), transparent 60%),
+    radial-gradient(55vmax 45vmax at 100% 25%, rgba(255,55,95,.20), transparent 60%),
+    radial-gradient(60vmax 50vmax at 30% 100%, rgba(48,209,88,.22), transparent 60%),
+    linear-gradient(160deg,var(--bg1),var(--bg2) 55%,var(--bg3));
+}
+button{font:inherit;color:inherit;border:0;background:none;cursor:pointer;padding:0}
+svg{display:block}
+
+/* top bar */
+.top{
+  position:sticky;top:0;z-index:20;display:flex;align-items:center;gap:12px;
+  padding:calc(10px + env(safe-area-inset-top)) 16px 10px;
+  background:var(--glass);backdrop-filter:blur(28px) saturate(1.8);-webkit-backdrop-filter:blur(28px) saturate(1.8);
+  border-bottom:1px solid var(--line);
+}
+.back{display:none;align-items:center;gap:4px;height:48px;padding:0 16px 0 10px;border-radius:24px;background:var(--glass-b);border:1px solid var(--line);font-weight:700;font-size:18px}
+.back svg{width:24px;height:24px}
+.show-back .back{display:flex}
+.show-back .brand{visibility:hidden;flex:1}
+.brand{font-size:26px;font-weight:800;letter-spacing:-.02em;flex:1;min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.seg{display:flex;padding:4px;border-radius:26px;background:var(--glass-b);border:1px solid var(--line);gap:2px}
+.seg button{min-width:56px;height:44px;border-radius:22px;font-weight:800;font-size:17px;letter-spacing:.02em;color:var(--ink2)}
+.seg button[aria-pressed=true]{background:var(--accent);color:#fff;box-shadow:0 2px 8px rgba(10,132,255,.45)}
+
+main{max-width:1100px;margin:0 auto;padding:16px}
+h1.page{display:flex;align-items:center;gap:14px;font-size:clamp(28px,7vw,40px);margin:8px 0 18px;letter-spacing:-.02em}
+h2.sec{font-size:18px;text-transform:uppercase;letter-spacing:.08em;color:var(--ink2);margin:26px 4px 12px}
+.hint{color:var(--ink2);font-size:18px;margin:0 4px 16px}
+
+.grid{display:grid;grid-template-columns:repeat(2,1fr);gap:14px}
+@media (min-width:700px){.grid{grid-template-columns:repeat(3,1fr)}}
+@media (min-width:1000px){.grid{grid-template-columns:repeat(4,1fr)}}
+.grid.home{gap:16px}
+
+.tile{
+  display:flex;flex-direction:column;align-items:center;justify-content:center;gap:12px;text-align:center;
+  min-height:168px;padding:18px 10px;border-radius:32px;
+  background:var(--glass);border:1px solid var(--line);
+  backdrop-filter:blur(24px) saturate(1.7);-webkit-backdrop-filter:blur(24px) saturate(1.7);
+  box-shadow:var(--shadow), inset 0 1px 0 rgba(255,255,255,.55);
+  transition:transform .12s ease;
+}
+.tile:active{transform:scale(.96)}
+.tile .ico,.chip{
+  width:76px;height:76px;border-radius:24px;display:grid;place-items:center;color:#fff;flex:none;
+  background:linear-gradient(145deg,var(--c1),var(--c2));
+  box-shadow:0 8px 18px color-mix(in srgb,var(--c2) 40%,transparent), inset 0 1px 0 rgba(255,255,255,.5);
+}
+.tile .ico svg,.chip svg{width:44px;height:44px;stroke-width:2.1}
+.tile .lbl{font-size:clamp(21px,5.4vw,26px);font-weight:750;line-height:1.15;letter-spacing:-.01em;overflow-wrap:anywhere}
+.home .tile{min-height:200px}
+.home .tile .ico{width:92px;height:92px;border-radius:30px}
+.home .tile .ico svg{width:56px;height:56px}
+.home .tile .lbl{font-size:clamp(24px,6.4vw,30px);font-weight:800}
+.tile.num{min-height:96px;padding:10px;background:linear-gradient(145deg,var(--c1),var(--c2));border:0;color:#fff}
+.tile.num .lbl{font-size:44px;font-weight:850}
+.grid.nums{grid-template-columns:repeat(4,1fr)}
+@media (min-width:700px){.grid.nums{grid-template-columns:repeat(6,1fr)}}
+
+/* bottom dock */
+.dock{
+  position:fixed;left:0;right:0;bottom:0;z-index:30;display:flex;justify-content:center;
+  padding:10px 12px calc(12px + env(safe-area-inset-bottom));pointer-events:none;
+}
+.dock-in{
+  pointer-events:auto;display:grid;grid-template-columns:1fr 1fr 1.25fr 1.1fr;gap:8px;width:100%;max-width:900px;padding:8px;border-radius:38px;
+  background:var(--glass-b);border:1px solid var(--line);box-shadow:var(--shadow);
+  backdrop-filter:blur(30px) saturate(1.8);-webkit-backdrop-filter:blur(30px) saturate(1.8);
+}
+.dbtn{
+  height:84px;border-radius:30px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;
+  font-weight:800;font-size:clamp(16px,4.4vw,22px);color:#fff;
+  background:linear-gradient(145deg,var(--c1),var(--c2));transition:transform .12s;
+}
+.dbtn:active{transform:scale(.95)}
+.dbtn svg{width:34px;height:34px;stroke-width:2.6}
+
+/* medicine */
+.med{padding:16px;border-radius:32px;background:var(--glass);border:1px solid var(--line);box-shadow:var(--shadow);
+  backdrop-filter:blur(24px);-webkit-backdrop-filter:blur(24px);margin-bottom:16px}
+.med-h{display:flex;align-items:center;gap:16px;margin-bottom:14px}
+.med-h .chip{width:68px;height:68px;border-radius:22px}
+.med-h .chip svg{width:40px;height:40px}
+.med-n{font-size:clamp(28px,7vw,38px);font-weight:850;letter-spacing:-.02em;line-height:1.05}
+.med-k{font-size:19px;color:var(--ink2);margin-top:2px}
+.acts{display:grid;grid-template-columns:repeat(4,1fr);gap:8px}
+.act{height:92px;border-radius:24px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;
+  font-weight:800;font-size:clamp(14px,3.8vw,19px);color:#fff;background:linear-gradient(145deg,var(--c1),var(--c2))}
+.act svg{width:32px;height:32px;stroke-width:2.4}
+.act:active{transform:scale(.95)}
+
+/* info */
+.tabs{display:flex;gap:6px;margin:0 0 16px}
+.tabs .seg{width:100%}.tabs .seg button{flex:1}
+.card{padding:20px;border-radius:32px;background:var(--glass);border:1px solid var(--line);box-shadow:var(--shadow);
+  backdrop-filter:blur(24px);-webkit-backdrop-filter:blur(24px);margin-bottom:16px}
+.card h3{display:flex;align-items:center;gap:14px;margin:0 0 14px;font-size:clamp(24px,6vw,32px);letter-spacing:-.02em}
+.card h3 .chip{width:56px;height:56px;border-radius:18px}.card h3 .chip svg{width:32px;height:32px}
+.rowi{padding:12px 0;border-top:1px solid color-mix(in srgb,var(--ink) 12%,transparent);font-size:clamp(20px,5vw,26px);line-height:1.35}
+.rowi:first-of-type{border-top:0}
+.rowi .k{display:block;font-weight:850;font-size:clamp(20px,5vw,26px)}
+.rowi .y{display:inline-block;min-width:3.2em;font-weight:850;color:var(--accent)}
+.disc{font-size:16px;color:var(--ink2);margin:0 4px 16px}
+
+/* overlay */
+.ov{position:fixed;inset:0;z-index:100;display:none;flex-direction:column;
+  background:linear-gradient(160deg,var(--c1),var(--c2));padding:calc(14px + env(safe-area-inset-top)) 14px calc(14px + env(safe-area-inset-bottom));overflow:auto}
+.ov.open{display:flex}
+.ov-close{align-self:stretch;height:68px;border-radius:34px;display:flex;align-items:center;justify-content:center;gap:10px;
+  background:rgba(255,255,255,.28);border:1px solid rgba(255,255,255,.5);color:#fff;font-weight:800;font-size:22px;margin-bottom:14px;flex:none}
+.ov-close svg{width:30px;height:30px;stroke-width:2.8}
+.ov-card{flex:1;display:flex;flex-direction:column;justify-content:center;gap:10px;border-radius:36px;padding:20px 18px;
+  background:var(--glass-s);color:var(--ink);box-shadow:0 20px 60px rgba(0,0,0,.3);min-height:0}
+.ov-ico{align-self:center;width:96px;height:96px;border-radius:30px;display:grid;place-items:center;color:#fff;margin-bottom:4px;flex:none;
+  background:linear-gradient(145deg,var(--c1),var(--c2))}
+.ov-ico svg{width:60px;height:60px;stroke-width:2}
+.lrow{display:flex;align-items:center;gap:12px;text-align:left;width:100%;padding:12px 12px;border-radius:24px}
+.lrow:active{background:color-mix(in srgb,var(--ink) 8%,transparent)}
+.lrow .lc{flex:none;width:42px;height:30px;border-radius:10px;display:grid;place-items:center;font-size:14px;font-weight:850;
+  background:color-mix(in srgb,var(--ink) 10%,transparent);color:var(--ink2)}
+.lrow .tx{flex:1;overflow-wrap:anywhere;line-height:1.12}
+.lrow.r0 .tx{font-size:clamp(34px,10vw,74px);font-weight:850;letter-spacing:-.025em}
+.lrow.r1 .tx{font-size:clamp(23px,6.4vw,44px);font-weight:700;color:var(--ink2)}
+.lrow .sp{flex:none;color:var(--ink2)}.lrow .sp svg{width:30px;height:30px}
+.call{display:flex;align-items:center;justify-content:center;gap:12px;height:76px;border-radius:38px;margin-top:6px;
+  background:linear-gradient(145deg,#34c759,#1fa84a);color:#fff;font-weight:850;font-size:clamp(20px,5.4vw,28px);text-decoration:none}
+.call svg{width:34px;height:34px;stroke-width:2.4}
+.ov-note{text-align:center;color:var(--ink2);font-size:17px;margin-top:4px}
+</style>
+</head>
+<body>
+<header class="top" id="top">
+  <button class="back" id="back" aria-label="Terug"></button>
+  <div class="brand" id="brand">Elles</div>
+  <div class="seg" id="seg" role="group" aria-label="Taal / Language / Idioma">
+    <button data-l="nl">NL</button><button data-l="en">EN</button><button data-l="es">ES</button>
+  </div>
+</header>
+<main id="main"></main>
+<div class="dock"><div class="dock-in" id="dock"></div></div>
+<div class="ov" id="ov" role="dialog" aria-modal="true"></div>
+
+<script>
+'use strict';
+/* ---------- helpers ---------- */
+const LANGS=['nl','en','es'];
+const CODE={nl:'nl-NL',en:'en-GB',es:'es-ES'};
+const T=(nl,en,es)=>({nl,en,es});
+const pick=(x,l)=>typeof x==='string'?x:x[l];
+let lang='nl';
+try{const s=localStorage.getItem('elles.lang'); if(LANGS.includes(s))lang=s;}catch(e){}
+
+const PHONE='+34634678910', PHONE_SHOW='+34 634 678 910';
+
+const UI={
+  back:T('Terug','Back','Atrás'),
+  close:T('Sluiten','Close','Cerrar'),
+  yes:T('Ja','Yes','Sí'), no:T('Nee','No','No'),
+  maybe:T('Weet niet','Don\'t know','No sé'),
+  help:T('Hulp','Help','Ayuda'),
+  call:T('Bel Ashu','Call Ashu','Llama a Ashu'),
+  hint:T('Tik op een plaatje om te spreken','Tap a picture to speak','Toca una imagen para hablar'),
+  medNote:T('Bespreek dit met de arts.','Discuss this with the doctor.','Habla de esto con el médico.'),
+  disc:T('Samenvatting uit het medisch dossier. Controleer altijd met de behandelend arts.','Summary of the medical record. Always confirm with the treating doctor.','Resumen del historial médico. Confirma siempre con el médico tratante.'),
+};
+
+/* ---------- icons (all inline SVG, 24x24 stroke) ---------- */
+const dots='<path d="M9 10h.01M15 10h.01" stroke-width="3"/>';
+const face=(f)=>`<circle cx="12" cy="12" r="9"/>${f}`;
+const I={
+  hello:'<path d="M7 11V5.5a1.5 1.5 0 0 1 3 0V10"/><path d="M10 10V4a1.5 1.5 0 0 1 3 0v6"/><path d="M13 10V5a1.5 1.5 0 0 1 3 0v6"/><path d="M16 11V8a1.5 1.5 0 0 1 3 0v6c0 4-2.5 7-7 7-3 0-4.5-1.5-6-4l-2.2-3.8a1.5 1.5 0 0 1 2.6-1.5L7 14"/>',
+  food:'<path d="M5 3v6a3 3 0 0 0 6 0V3M8 12v9"/><path d="M17 21V3c-2.5 1-4 4-4 8h4"/>',
+  glass:'<path d="M6 3h12l-1.5 17a1 1 0 0 1-1 1h-7a1 1 0 0 1-1-1L6 3z"/><path d="M6.8 10h10.4"/>',
+  water:'<path d="M12 3s6 6.5 6 11a6 6 0 0 1-12 0c0-4.5 6-11 6-11z"/>',
+  mug:'<path d="M5 8h11v7a4 4 0 0 1-4 4H9a4 4 0 0 1-4-4V8z"/><path d="M16 10h2a2.5 2.5 0 0 1 0 5h-2"/><path d="M8 3v2M12 3v2"/>',
+  cup:'<path d="M4 10h13v3a5 5 0 0 1-5 5H9a5 5 0 0 1-5-5v-3z"/><path d="M17 11h1.5a2.5 2.5 0 0 1 0 5H16.5"/><path d="M3 21h16"/>',
+  juice:'<path d="M7 8l2-5h6l2 5v13H7V8z"/><path d="M7 8h10"/><circle cx="12" cy="14.5" r="2"/>',
+  milk:'<path d="M8 3h8v4l2 3v11H6V10l2-3V3z"/><path d="M6 10h12"/>',
+  bread:'<path d="M5 10a4 4 0 0 1 3-6.5h8A4 4 0 0 1 19 10v9a1 1 0 0 1-1 1H6a1 1 0 0 1-1-1v-9z"/>',
+  fruit:'<path d="M12 7c-2-2-7-1-7 4 0 5 3 9 5 9 1 0 1.5-.5 2-.5s1 .5 2 .5c2 0 5-4 5-9 0-5-5-6-7-4z"/><path d="M12 7c0-2 1-3.5 3-4"/>',
+  soup:'<path d="M3 11h18a9 9 0 0 1-18 0z"/><path d="M9 3.5c-1 1.5 1 2.5 0 4.5M14 3.5c-1 1.5 1 2.5 0 4.5"/>',
+  candy:'<circle cx="12" cy="12" r="4"/><path d="M8.5 10 3 8v8l5.500-2M15.500 10 21 8v8l-5.500-2"/>',
+  plate:'<circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="4.500"/>',
+  sunrise:'<path d="M3 18h18M7 18a5 5 0 0 1 10 0M12 6v3M4.500 10.500l2 2M19.500 10.500l-2 2"/>',
+  sun:'<circle cx="12" cy="12" r="4"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3M5 5l2 2M17 17l2 2M19 5l-2 2M7 17l-2 2"/>',
+  moon:'<path d="M20 14a8 8 0 1 1-10-10 6 6 0 0 0 10 10z"/>',
+  toilet:'<path d="M7 3h10v6H7z"/><path d="M5 9h14c0 5-2 8-5 9v3h-4v-3c-3-1-5-4-5-9z"/>',
+  shower:'<path d="M3 13a9 9 0 0 1 18 0z"/><path d="M7 17v2M12 17v2M17 17v2M9.500 21v.01M14.500 21v.01"/>',
+  tooth:'<path d="M3 21 14 10"/><path d="M12 8l4-4 4 4-4 4z"/>',
+  shirt:'<path d="M8 3 3 6l2 4 3-1v12h8V9l3 1 2-4-5-3a4 4 0 0 1-8 0z"/>',
+  comb:'<path d="M4 8h16v4H4z"/><path d="M6 12v5M9 12v5M12 12v5M15 12v5M18 12v5"/>',
+  person:'<circle cx="12" cy="5" r="2"/><path d="M12 8v7M8 11l4-3 4 3M9 21l3-6 3 6"/>',
+  people:'<circle cx="9" cy="8" r="3"/><circle cx="17" cy="9" r="2.500"/><path d="M3 20c0-4 3-6 6-6s6 2 6 6M15 14c3 0 6 2 6 6"/>',
+  check:'<path d="M5 13l4 4L19 7"/>',
+  cross:'<path d="M6 6l12 12M18 6L6 18"/>',
+  plus:'<path d="M12 5v14M5 12h14"/>',
+  minus:'<path d="M5 12h14"/>',
+  question:'<circle cx="12" cy="12" r="9"/><path d="M9.500 9.500a2.500 2.500 0 1 1 3.500 2.300c-.7.4-1 1-1 1.700"/><path d="M12 17h.01" stroke-width="3"/>',
+  sos:'<circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="4"/><path d="M5.600 5.600l3.600 3.600M14.800 14.800l3.600 3.600M18.400 5.600l-3.600 3.600M9.200 14.800l-3.600 3.600"/>',
+  smile:face(dots+'<path d="M8.500 14.500s1.300 2 3.500 2 3.500-2 3.500-2"/>'),
+  happy:face(dots+'<path d="M8 13.500h8a4 4 0 0 1-8 0z"/>'),
+  sad:face(dots+'<path d="M8.500 16.500s1.300-2 3.500-2 3.500 2 3.500 2"/>'),
+  angry:face('<path d="M7.500 7.500l3 1.500M16.500 7.500l-3 1.500"/><path d="M9 11h.01M15 11h.01" stroke-width="3"/><path d="M8.500 16.500s1.300-2 3.500-2 3.500 2 3.500 2"/>'),
+  scared:face('<path d="M7.500 7.500L10 6.500M16.500 7.500L14 6.500"/>'+dots+'<ellipse cx="12" cy="16" rx="2" ry="2.500"/>'),
+  tired:face('<path d="M7.500 10h3M13.500 10h3"/><path d="M10 16h4"/>'),
+  unwell:face(dots+'<path d="M8.500 16c1-1 2-1 3.500 0s2.500 1 3.500 0"/>'),
+  dizzy:'<path d="M12 12a1.500 1.500 0 1 1 1.500 1.500 3 3 0 1 1-3-3 4.500 4.500 0 1 1 4.500 4.500 6 6 0 1 1-6-6"/>',
+  snow:'<path d="M12 3v18M4.200 7.500l15.600 9M19.800 7.500l-15.600 9"/>',
+  thermo:'<path d="M10 14V5a2 2 0 0 1 4 0v9a4 4 0 1 1-4 0z"/>',
+  heart:'<path d="M12 20s-8-5-8-11a4.500 4.500 0 0 1 8-2.500A4.500 4.500 0 0 1 20 9c0 6-8 11-8 11z"/>',
+  beat:'<path d="M3 12h4l2-5 3 10 2-5h7"/>',
+  bolt:'<path d="M13 3 5 14h6l-1 7 8-11h-6z"/>',
+  head:'<circle cx="12" cy="9" r="5"/><path d="M5 21c1-4 4-6 7-6s6 2 7 6"/>',
+  lungs:'<path d="M12 4v8M12 12c-2 0-3-1-4 1-1.500 3-2.500 6-1.500 7s4 .5 5.500-2V12zM12 12c2 0 3-1 4 1 1.500 3 2.500 6 1.500 7s-4 .5-5.500-2"/>',
+  pill:'<g transform="rotate(-45 12 12)"><rect x="2.500" y="8.500" width="19" height="7" rx="3.500"/><path d="M12 8.500v7"/></g>',
+  clock:'<circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/>',
+  phone:'<path d="M5 4h4l2 5-2.500 1.500a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A15 15 0 0 1 3 6a2 2 0 0 1 2-2z"/>',
+  bed:'<path d="M3 18V6M3 14h18v4M21 14v-2a3 3 0 0 0-3-3h-7v5"/><circle cx="7" cy="11" r="2"/>',
+  blanket:'<path d="M4 8h16v10H4z"/><path d="M4 12h16M8 8v10"/>',
+  pillow:'<rect x="3" y="7" width="18" height="10" rx="4.500"/><path d="M7 11h10"/>',
+  wind:'<path d="M3 9h11a3 3 0 1 0-3-3M3 15h15a3 3 0 1 1-3 3M3 12h7"/>',
+  door:'<path d="M14 3h5v18h-5M10 8l-4 4 4 4M6 12h9"/>',
+  tv:'<rect x="3" y="5" width="18" height="12" rx="2"/><path d="M8 21h8M12 17v4"/>',
+  music:'<path d="M9 18V6l10-2v12"/><circle cx="6.500" cy="18" r="2.500"/><circle cx="16.500" cy="16" r="2.500"/>',
+  glasses:'<circle cx="7" cy="14" r="3.500"/><circle cx="17" cy="14" r="3.500"/><path d="M10.500 14h3M3.500 14 5 8M20.500 14 19 8"/>',
+  mute:'<path d="M4 9h4l5-4v14l-5-4H4z"/><path d="M17 9l4 6M21 9l-4 6"/>',
+  calendar:'<rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4"/>',
+  pin:'<path d="M12 21s-7-6-7-11a7 7 0 0 1 14 0c0 5-7 11-7 11z"/><circle cx="12" cy="10" r="2.500"/>',
+  repeat:'<path d="M4 12a8 8 0 0 1 14-5l2 2M20 4v5h-5M20 12a8 8 0 0 1-14 5l-2-2M4 20v-5h5"/>',
+  hourglass:'<path d="M6 3h12M6 21h12M7 3c0 6 5 6 5 9s-5 3-5 9M17 3c0 6-5 6-5 9s5 3 5 9"/>',
+  chat:'<path d="M4 5h16v11H10l-5 4v-4H4z"/>',
+  id:'<rect x="3" y="5" width="18" height="14" rx="2"/><circle cx="9" cy="11" r="2"/><path d="M6 16c.5-2 5.500-2 6 0M14 10h4M14 14h4"/>',
+  medical:'<path d="M9 3h6v6h6v6h-6v6H9v-6H3V9h6z"/>',
+  brain:'<path d="M9 4a3 3 0 0 0-3 3 3 3 0 0 0-2 5 3 3 0 0 0 2 5 3 3 0 0 0 6 1V4a3 3 0 0 0-3 0z"/><path d="M15 4a3 3 0 0 1 3 3 3 3 0 0 1 2 5 3 3 0 0 1-2 5 3 3 0 0 1-6 1"/>',
+  warn:'<path d="M12 3 2 20h20z"/><path d="M12 10v4.500M12 17.500v.01" stroke-width="2.800"/>',
+  play:'<path d="M7 4l13 8-13 8z"/>',
+  stop:'<rect x="5" y="5" width="14" height="14" rx="2.500"/>',
+  up:'<path d="M12 19V5M6 11l6-6 6 6"/>',
+  down:'<path d="M12 5v14M6 13l6 6 6-6"/>',
+  info:'<circle cx="12" cy="12" r="9"/><path d="M12 11v6"/><path d="M12 7.500v.01" stroke-width="3"/>',
+  hospital:'<path d="M4 21V5h10v16M14 10h6v11M8 9h2M8 13h2M8 17h2M3 21h18"/>',
+  chevron:'<path d="M15 5l-7 7 7 7"/>',
+  speaker:'<path d="M4 9h4l5-4v14l-5-4H4z"/><path d="M16 9a4 4 0 0 1 0 6M18.500 6.500a8 8 0 0 1 0 11"/>',
+  x:'<path d="M6 6l12 12M18 6L6 18"/>',
+};
+const ico=n=>`<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${I[n]||I.chat}</svg>`;
+
+/* ---------- colours ---------- */
+const COL={
+  blue:['#4dabff','#0a6cff'], orange:['#ffb340','#ff8a00'], sky:['#5ac8fa','#1c9fe0'], pink:['#ff6482','#e11d48'],
+  purple:['#d17cff','#9b4de0'], green:['#4cd964','#1fa84a'], indigo:['#7d7bff','#4a48d6'], slate:['#8493a8','#566277'],
+  red:['#ff6b5e','#e01e1e'], gray:['#9aa3b2','#6b7384'], teal:['#40d6c8','#12a89a'],
+};
+
+/* ---------- content ---------- */
+const it=(icon,label,say,x)=>Object.assign({icon,label,say:say||label},x||{});
+const want=(icon,nl,en,es)=>it(icon,T(nl,en,es),T(`Ik wil graag ${nl.toLowerCase()}`,`I would like ${en.toLowerCase()}`,`Quiero ${es.toLowerCase()}`));
+
+const CATS={
+ hello:{icon:'hello',col:COL.blue,title:T('Hallo','Hello','Hola'),sections:[{items:[
+   it('hello',T('Hallo!','Hello!','¡Hola!')),
+   it('id',T('Ik ben Elles','I am Elles','Soy Elles'),T('Ik ben Elles.','I am Elles.','Soy Elles.')),
+   it('sunrise',T('Goedemorgen','Good morning','Buenos días')),
+   it('sun',T('Goedemiddag','Good afternoon','Buenas tardes')),
+   it('moon',T('Goedenacht','Good night','Buenas noches')),
+   it('smile',T('Dankjewel','Thank you','Gracias')),
+   it('chat',T('Alsjeblieft','Please','Por favor')),
+   it('heart',T('Ik hou van je','I love you','Te quiero')),
+   it('hello',T('Tot straks','See you later','Hasta luego')),
+ ]}]},
+ food:{icon:'food',col:COL.orange,title:T('Eten & drinken','Food & drink','Comida y bebida'),sections:[
+   {title:T('Honger & dorst','Hungry & thirsty','Hambre y sed'),items:[
+     it('food',T('Ik heb honger','I am hungry','Tengo hambre')),
+     it('water',T('Ik heb dorst','I am thirsty','Tengo sed')),
+   ]},
+   {title:T('Drinken','Drinks','Bebidas'),items:[
+     want('water','Water','Water','Agua'),want('mug','Koffie','Coffee','Café'),want('cup','Thee','Tea','Té'),
+     want('juice','Sap','Juice','Zumo'),want('milk','Melk','Milk','Leche'),
+   ]},
+   {title:T('Eten','Food','Comida'),items:[
+     it('sunrise',T('Ontbijt','Breakfast','Desayuno'),T('Ik wil ontbijten','I want breakfast','Quiero desayunar')),
+     it('plate',T('Lunch','Lunch','Almuerzo'),T('Ik wil lunchen','I want lunch','Quiero almorzar')),
+     it('plate',T('Avondeten','Dinner','Cena'),T('Ik wil avondeten','I want dinner','Quiero cenar')),
+     want('fruit','Fruit','Fruit','Fruta'),want('bread','Brood','Bread','Pan'),want('soup','Soep','Soup','Sopa'),
+     want('candy','Iets zoets','Something sweet','Algo dulce'),
+   ]},
+   {title:T('Zeggen','Say','Decir'),items:[
+     it('stop',T('Genoeg','Enough','Suficiente'),T('Ik heb genoeg.','I have had enough.','Ya tengo suficiente.')),
+     it('plus',T('Meer','More','Más'),T('Meer, alsjeblieft.','More, please.','Más, por favor.')),
+     it('cross',T('Nee, dank je','No, thank you','No, gracias')),
+     it('thermo',T('Te heet','Too hot','Muy caliente'),T('Het is te heet.','It is too hot.','Está muy caliente.')),
+     it('smile',T('Lekker!','Delicious!','¡Rico!')),
+   ]},
+ ]},
+ bathroom:{icon:'toilet',col:COL.sky,title:T('Toilet & wassen','Bathroom & washing','Baño y aseo'),sections:[{items:[
+   it('toilet',T('Toilet','Toilet','Baño'),T('Ik moet naar het toilet.','I need the toilet.','Necesito ir al baño.')),
+   it('bolt',T('Snel!','Quickly!','¡Rápido!'),T('Snel! Ik moet naar het toilet!','Quickly! I need the toilet!','¡Rápido! ¡Necesito ir al baño!')),
+   it('person',T('Opstaan','Stand up','Levantarme'),T('Help me opstaan.','Help me stand up.','Ayúdame a levantarme.')),
+   it('water',T('Wassen','Wash','Lavarme'),T('Ik wil me wassen.','I want to wash.','Quiero lavarme.')),
+   it('shower',T('Douchen','Shower','Ducha'),T('Ik wil douchen.','I want to shower.','Quiero ducharme.')),
+   it('tooth',T('Tanden poetsen','Brush teeth','Cepillarme los dientes'),T('Ik wil mijn tanden poetsen.','I want to brush my teeth.','Quiero cepillarme los dientes.')),
+   it('shirt',T('Aankleden','Get dressed','Vestirme'),T('Ik wil me aankleden.','I want to get dressed.','Quiero vestirme.')),
+   it('comb',T('Haren kammen','Brush hair','Peinarme'),T('Ik wil mijn haar kammen.','I want to brush my hair.','Quiero peinarme.')),
+   it('check',T('Klaar','Finished','Terminado'),T('Ik ben klaar.','I am finished.','He terminado.')),
+ ]}]},
+ feel:{icon:'smile',col:COL.pink,title:T('Hoe voel ik me?','How do I feel?','¿Cómo me siento?'),sections:[
+   {items:[ it('bolt',T('Pijn','Pain','Dolor'),T('Ik heb pijn.','I am in pain.','Tengo dolor.'),{go:'pain',tag:true}) ]},
+   {title:T('Gevoel','Feelings','Sentimientos'),items:[
+     it('smile',T('Goed','Good','Bien'),T('Ik voel me goed.','I feel good.','Me siento bien.')),
+     it('unwell',T('Niet goed','Not well','No muy bien'),T('Ik voel me niet goed.','I don\'t feel well.','No me siento bien.')),
+     it('tired',T('Moe','Tired','Cansada'),T('Ik ben moe.','I am tired.','Estoy cansada.')),
+     it('happy',T('Blij','Happy','Contenta'),T('Ik ben blij.','I am happy.','Estoy contenta.')),
+     it('sad',T('Verdrietig','Sad','Triste'),T('Ik ben verdrietig.','I am sad.','Estoy triste.')),
+     it('angry',T('Boos','Angry','Enfadada'),T('Ik ben boos.','I am angry.','Estoy enfadada.')),
+     it('scared',T('Bang','Scared','Asustada'),T('Ik ben bang.','I am scared.','Tengo miedo.')),
+     it('angry',T('Gefrustreerd','Frustrated','Frustrada'),T('Ik ben gefrustreerd.','I am frustrated.','Estoy frustrada.')),
+   ]},
+   {title:T('Lichaam','Body','Cuerpo'),items:[
+     it('dizzy',T('Duizelig','Dizzy','Mareada'),T('Ik ben duizelig.','I feel dizzy.','Estoy mareada.')),
+     it('unwell',T('Misselijk','Nauseous','Náuseas'),T('Ik ben misselijk.','I feel sick.','Tengo náuseas.')),
+     it('snow',T('Koud','Cold','Frío'),T('Ik heb het koud.','I am cold.','Tengo frío.')),
+     it('thermo',T('Warm','Hot','Calor'),T('Ik heb het warm.','I am hot.','Tengo calor.')),
+   ]},
+   {title:T('Hart','Heart','Corazón'),items:[
+     it('beat',T('Hart te snel','Heart racing','Corazón rápido'),T('Mijn hart klopt te snel of onregelmatig.','My heart is beating too fast or irregularly.','Mi corazón late muy rápido o irregular.')),
+     it('heart',T('Hartkloppingen','Palpitations','Palpitaciones'),T('Ik heb hartkloppingen.','I have palpitations.','Tengo palpitaciones.')),
+     it('scared',T('Angst','Anxiety','Angustia'),T('Ik heb angst.','I feel anxious.','Tengo angustia.')),
+     it('lungs',T('Benauwd','Short of breath','Falta de aire'),T('Ik ben benauwd.','I am short of breath.','Me falta el aire.')),
+     it('medical',T('Cardioversie','Cardioversion','Cardioversión'),T('Ik heb waarschijnlijk een cardioversie nodig. Dat is eerder gedaan.','I probably need a cardioversion. I have had one before.','Necesito una cardioversión. Ya me la han hecho antes.')),
+   ]},
+ ]},
+ need:{icon:'bed',col:COL.green,title:T('Ik wil...','I need...','Necesito...'),sections:[{items:[
+   it('bed',T('Naar bed','To bed','A la cama'),T('Ik wil naar bed.','I want to go to bed.','Quiero ir a la cama.')),
+   it('bed',T('Rusten','Rest','Descansar'),T('Ik wil rusten.','I want to rest.','Quiero descansar.')),
+   it('blanket',T('Deken','Blanket','Manta'),T('Ik wil een deken.','I want a blanket.','Quiero una manta.')),
+   it('pillow',T('Kussen','Pillow','Almohada'),T('Ik wil een kussen.','I want a pillow.','Quiero una almohada.')),
+   it('wind',T('Frisse lucht','Fresh air','Aire fresco'),T('Ik wil frisse lucht.','I want some fresh air.','Quiero aire fresco.')),
+   it('door',T('Naar buiten','Go outside','Salir'),T('Ik wil naar buiten.','I want to go outside.','Quiero salir fuera.')),
+   it('tv',T('TV','TV','Tele'),T('Zet de tv aan of uit, alsjeblieft.','Please turn the TV on or off.','Enciende o apaga la tele, por favor.')),
+   it('music',T('Muziek','Music','Música'),T('Ik wil muziek.','I want some music.','Quiero música.')),
+   it('phone',T('Telefoon','Phone','Teléfono'),T('Ik wil mijn telefoon.','I want my phone.','Quiero mi teléfono.')),
+   it('glasses',T('Bril','Glasses','Gafas'),T('Ik wil mijn bril.','I want my glasses.','Quiero mis gafas.')),
+   it('mute',T('Stilte','Quiet','Silencio'),T('Ik wil even stilte.','I want some quiet.','Quiero un poco de silencio.')),
+   it('person',T('Alleen','Alone','Sola'),T('Ik wil even alleen zijn.','I want to be alone for a while.','Quiero estar sola un rato.')),
+   it('people',T('Blijf bij me','Stay with me','Quédate conmigo'),T('Blijf alsjeblieft bij me.','Please stay with me.','Quédate conmigo, por favor.')),
+   it('phone',T('Bel Ashu','Call Ashu','Llama a Ashu'),T('Bel Ashu, alsjeblieft.','Please call Ashu.','Llama a Ashu, por favor.'),{tel:true}),
+   it('sos',T('Help me','Help me','Ayúdame'),T('Help me, alsjeblieft.','Please help me.','Ayúdame, por favor.')),
+ ]}]},
+ ask:{icon:'question',col:COL.indigo,title:T('Vragen','Questions','Preguntas'),sections:[{items:[
+   it('clock',T('Hoe laat?','What time?','¿Qué hora?'),T('Hoe laat is het?','What time is it?','¿Qué hora es?')),
+   it('calendar',T('Welke dag?','What day?','¿Qué día?'),T('Welke dag is het?','What day is it?','¿Qué día es?')),
+   it('pin',T('Waar is Ashu?','Where is Ashu?','¿Dónde está Ashu?')),
+   it('people',T('Wie komt er?','Who is coming?','¿Quién viene?')),
+   it('hourglass',T('Wanneer?','When?','¿Cuándo?')),
+   it('question',T('Wat gebeurt er?','What is happening?','¿Qué pasa?')),
+   it('repeat',T('Herhalen','Repeat','Repetir'),T('Kun je dat herhalen?','Can you repeat that?','¿Puedes repetirlo?')),
+   it('hourglass',T('Langzamer','Slower','Más despacio'),T('Langzamer, alsjeblieft.','Slower, please.','Más despacio, por favor.')),
+   it('question',T('Begrijp ik niet','Don\'t understand','No entiendo'),T('Ik begrijp het niet.','I don\'t understand.','No entiendo.')),
+   it('medical',T('Wat zei de dokter?','What did the doctor say?','¿Qué dijo el médico?')),
+ ]}]},
+ pain:{icon:'bolt',col:COL.red,title:T('Pijn','Pain','Dolor'),sections:[
+   {title:T('Waar?','Where?','¿Dónde?'),items:[
+     it('head',T('Hoofd','Head','Cabeza'),T('Ik heb hoofdpijn.','I have a headache.','Me duele la cabeza.')),
+     it('heart',T('Borst','Chest','Pecho'),T('Ik heb pijn op mijn borst.','I have chest pain.','Me duele el pecho.')),
+     it('person',T('Buik','Stomach','Estómago'),T('Ik heb buikpijn.','I have stomach pain.','Me duele el estómago.')),
+     it('person',T('Rug','Back','Espalda'),T('Ik heb rugpijn.','I have back pain.','Me duele la espalda.')),
+     it('hello',T('Arm','Arm','Brazo'),T('Ik heb pijn in mijn arm.','I have pain in my arm.','Me duele el brazo.')),
+     it('person',T('Been','Leg','Pierna'),T('Ik heb pijn in mijn been.','I have pain in my leg.','Me duele la pierna.')),
+   ]},
+   {title:T('Hoeveel? (0 = geen, 10 = ergst)','How much? (0 = none, 10 = worst)','¿Cuánto? (0 = nada, 10 = lo peor)'),scale:true},
+ ]},
+};
+const HOME=['hello','food','bathroom','feel','med','need','ask','about'];
+
+const MEDS=[
+  {name:T('Apixaban','Apixaban','Apixaban'),kind:T('Bloedverdunner','Blood thinner','Anticoagulante'),c:COL.red},
+  {name:T('Spironolacton','Spironolactone','Espironolactona'),kind:T('Vochtafdrijvend','Diuretic','Diurético'),c:COL.teal},
+  {name:T('Jardiance','Jardiance','Jardiance'),kind:T('Empagliflozine','Empagliflozin','Empagliflozina'),c:COL.indigo},
+  {name:T('Furosemide','Furosemide','Furosemida'),kind:T('Vochtafdrijvend','Diuretic','Diurético'),c:COL.sky},
+];
+const MEDACT=[
+  {k:'start',icon:'play',lab:T('Start','Start','Empezar'),c:COL.green,
+   say:n=>T(`Ik wil beginnen met ${n.nl}.`,`I want to start taking ${n.en}.`,`Quiero empezar a tomar ${n.es}.`)},
+  {k:'stop',icon:'stop',lab:T('Stop','Stop','Parar'),c:COL.red,
+   say:n=>T(`Ik wil stoppen met ${n.nl}.`,`I want to stop taking ${n.en}.`,`Quiero dejar de tomar ${n.es}.`)},
+  {k:'more',icon:'up',lab:T('Meer','More','Más'),c:COL.blue,
+   say:n=>T(`Ik wil meer ${n.nl}. (Hogere dosis)`,`I want more ${n.en}. (Higher dose)`,`Quiero más ${n.es}. (Dosis más alta)`)},
+  {k:'less',icon:'down',lab:T('Minder','Less','Menos'),c:COL.orange,
+   say:n=>T(`Ik wil minder ${n.nl}. (Lagere dosis)`,`I want less ${n.en}. (Lower dose)`,`Quiero menos ${n.es}. (Dosis más baja)`)},
+];
+const MEDGEN={title:T('Medicijnen','Medicine','Medicinas'),items:[
+  it('pill',T('Mijn medicijnen','My medicine','Mis medicinas'),T('Ik wil mijn medicijnen.','I want my medicine.','Quiero mis medicinas.')),
+  it('clock',T('Is het tijd?','Is it time?','¿Es hora?'),T('Is het tijd voor mijn pillen?','Is it time for my pills?','¿Es hora de mis pastillas?')),
+  it('sun',T('Ochtend','Morning','Mañana'),T('Ik wil mijn ochtendmedicijnen.','I want my morning medicine.','Quiero mis medicinas de la mañana.')),
+  it('moon',T('Avond','Evening','Noche'),T('Ik wil mijn avondmedicijnen.','I want my evening medicine.','Quiero mis medicinas de la noche.')),
+  it('bolt',T('Pijnstiller','Painkiller','Analgésico'),T('Ik wil een pijnstiller.','I want a painkiller.','Quiero un analgésico.')),
+  it('check',T('Al genomen','Already taken','Ya tomado'),T('Ik heb mijn medicijnen al gehad.','I already took my medicine.','Ya tomé mis medicinas.')),
+  it('question',T('Welke is dit?','Which one is this?','¿Cuál es esta?'),T('Welk medicijn is dit?','What medicine is this?','¿Qué medicina es esta?')),
+  it('water',T('Water erbij','Water with it','Con agua'),T('Ik wil water bij mijn pillen.','I want water with my pills.','Quiero agua con las pastillas.')),
+  it('phone',T('Bel de dokter','Call the doctor','Llama al médico'),T('Bel de dokter, alsjeblieft.','Please call the doctor.','Llama al médico, por favor.')),
+]};
+
+const ABOUT=[
+  it('brain',T('Ik begrijp je','I understand you','Te entiendo'),T('Ik begrijp alles wat je zegt.','I understand everything you say.','Entiendo todo lo que dices.')),
+  it('chat',T('Geen woorden','No words','Sin palabras'),T('Ik kan de woorden niet vinden.','I can\'t find the words.','No encuentro las palabras.')),
+  it('hourglass',T('Geduld','Patience','Paciencia'),T('Heb geduld, alsjeblieft.','Please be patient.','Ten paciencia, por favor.')),
+  it('question',T('Niet raden','Don\'t guess','No adivines'),T('Raad niet. Stel ja/nee-vragen.','Don\'t guess. Ask yes/no questions.','No adivines. Haz preguntas de sí o no.')),
+  it('id',T('Mijn naam','My name','Mi nombre'),T('Mijn naam is Elles.','My name is Elles.','Me llamo Elles.')),
+  it('phone',T('Mijn man: Ashu','My husband: Ashu','Mi marido: Ashu'),T('Mijn man heet Ashu.','My husband is Ashu.','Mi marido se llama Ashu.'),{tel:true}),
+  it('medical',T('Medische info','Medical info','Info médica'),T('Medische informatie','Medical information','Información médica'),{go:'info'}),
+];
+
+/* medical information (condensed from the record) */
+const INFO=[
+ {icon:'warn',col:COL.red,title:T('Nu','Now','Ahora'),rows:[
+  {v:T('Atriumfibrilleren (AF): angst en hartkloppingen.','Atrial fibrillation (AF): anxiety and palpitations.','Fibrilación auricular (FA): angustia y palpitaciones.')},
+  {v:T('Ik heb waarschijnlijk een cardioversie nodig. Dat is eerder gedaan.','I probably need a cardioversion. I have had this done before.','Necesito una cardioversión. Ya me la han hecho antes.')},
+  {k:T('Ziekenhuis','Hospital','Hospital'),v:T('IMC Instituto de Medicina y Cardiología, Sabino Arana 5-19. Spoed (Urgencia clínica). Planta 7: 710.','IMC Instituto de Medicina y Cardiología, Sabino Arana 5-19. Emergency (Urgencia clínica). Floor 7: 710.','IMC Instituto de Medicina y Cardiología, Sabino Arana 5-19. Urgencia clínica. Planta 7: 710.')},
+  {k:T('Contact','Contact','Contacto'),v:T(`Ashu (echtgenoot): ${PHONE_SHOW}`,`Ashu (husband): ${PHONE_SHOW}`,`Ashu (marido): ${PHONE_SHOW}`)},
+ ]},
+ {icon:'pill',col:COL.purple,title:T('Medicijnen die ik gebruik','Medicine I use','Medicinas que tomo'),rows:[
+  {k:'Apixaban',v:T('Bloedverdunner','Blood thinner','Anticoagulante')},
+  {k:T('Spironolacton','Spironolactone','Espironolactona'),v:T('Vochtafdrijvend','Diuretic','Diurético')},
+  {k:'Jardiance',v:T('Empagliflozine','Empagliflozin','Empagliflozina')},
+  {k:'Furosemide',v:T('Vochtafdrijvend','Diuretic','Diurético')},
+  {v:T('Geen allergieën.','No allergies.','No tengo alergias.')},
+ ]},
+ {icon:'cross',col:COL.orange,title:T('Medicijnen die ik niet verdraag','Medicine I do not tolerate','Medicinas que no tolero'),rows:[
+  {k:'Sotalol',v:T('Niet verdragen: lage hartslag en lage bloeddruk.','Not tolerated: low heart rate and low blood pressure.','No lo tolero: frecuencia cardíaca y presión arterial bajas.')},
+  {k:T('Amiodaron','Amiodarone','Amiodarona'),v:T('Niet verdragen: bradycardie, junctioneel ritme van 35/min.','Not tolerated: bradycardia, junctional rhythm of 35/min.','No lo tolero: bradicardia, ritmo de la unión de 35/min.')},
+  {k:'Pindolol',v:T('Niet verdragen: duizeligheid.','Not tolerated: dizziness.','No lo tolero: mareos.')},
+  {k:T('ARB (bloeddrukmedicijn)','ARB (blood pressure medicine)','ARA-II (medicina para la tensión)'),v:T('Niet verdragen: lage bloeddruk (2013).','Not tolerated: low blood pressure (2013).','No lo tolero: hipotensión (2013).')},
+  {v:T('Middelen die hartslag en bloeddruk verlagen (zoals -lol) verdraag ik slecht.','Medicines that lower heart rate and blood pressure (such as -lol drugs) are poorly tolerated.','Las medicinas que bajan la frecuencia cardíaca y la presión (como las -lol) las tolero mal.')},
+ ]},
+ {icon:'heart',col:COL.pink,title:T('Hartgeschiedenis','Heart history','Historia del corazón'),rows:[
+  {y:'',v:T('Restrictieve cardiomyopathie (stijve hartspier). Beide boezems fors vergroot. Pompfunctie verminderd. Lage bloeddruk en lage hartslag.','Restrictive cardiomyopathy (stiff heart muscle). Both atria markedly enlarged. Reduced pumping function. Low blood pressure and low heart rate.','Miocardiopatía restrictiva (músculo cardiaco rígido). Ambas aurículas muy dilatadas. Función cardiaca disminuida. Presión arterial y frecuencia cardíaca bajas.')},
+  {y:'2006–12',v:T('MRI (2006, 2008, 2012): LVEF 53%, RVEF 56%, geen late enhancement.','MRI (2006, 2008, 2012): LVEF 53%, RVEF 56%, no late enhancement.','RM (2006, 2008, 2012): FEVI 53%, FEVD 56%, sin realce tardío.')},
+  {y:'2013',v:T('Opname met atypische pijn op de borst. Kalkscore en CTA: geen coronairlijden. ARB niet verdragen (hypotensie).','Admitted with atypical chest pain. Calcium score and CTA: no coronary disease. ARB not tolerated (hypotension).','Ingreso por dolor torácico atípico. Calcio coronario y angio-TC: sin enfermedad coronaria. Intolerancia a ARA-II (hipotensión).')},
+  {y:'2014',v:T('Verwezen voor eventuele harttransplantatie. MRI: geen aanwijzing voor stapelingsziekte (LVEF 52%, RVEF 57%). Juni: VO2max 23,6 ml/kg/min (71% van voorspeld); bij inspanning SVT 169/min met spontaan herstel. Metoprolol gestart.','Referred for possible heart transplant. MRI: no sign of storage disease (LVEF 52%, RVEF 57%). June: VO2 max 23.6 ml/kg/min (71% of predicted); SVT of 169/min on exertion, recovered spontaneously. Metoprolol started.','Derivada para posible trasplante cardiaco. RM: sin signos de enfermedad de depósito (FEVI 52%, FEVD 57%). Junio: VO2 máx 23,6 ml/kg/min (71% del previsto); TSV de 169/min con el esfuerzo, recuperó sola. Se inició metoprolol.')},
+  {y:'2015',v:T('Echo: matige functie beide kamers (LV ca. 40%), geen verhoogde rechtsdrukken. Atriumfibrilleren met rustige kamerfrequentie, wellicht al maanden; in september spontaan herstel naar sinusritme.','Echo: moderate function of both ventricles (LV about 40%), no raised right-sided pressures. Atrial fibrillation with a calm ventricular rate, probably present for months; in September spontaneous return to sinus rhythm.','Eco: función moderada de ambos ventrículos (VI aprox. 40%), sin presiones derechas elevadas. Fibrilación auricular con frecuencia ventricular lenta, probablemente de meses; en septiembre volvió espontáneamente a ritmo sinusal.')},
+  {y:'2017',v:T('Cardiogenetische screening: mutaties in TNNI3 (c.610C>T, p.Arg204Cys) en MYL2 (c.403-1G>C).','Cardiogenetic screening: mutations in TNNI3 (c.610C>T, p.Arg204Cys) and MYL2 (c.403-1G>C).','Cribado cardiogenético: mutaciones en TNNI3 (c.610C>T, p.Arg204Cys) y MYL2 (c.403-1G>C).')},
+  {y:'2020',v:T('Juni: terugkeer AF/flutter, cardioversie (ECV) niet geslaagd. Sotalol gestart (niet verdragen); LVEF daalde naar ca. 35%. Juli: ECV niet geslaagd, amiodaron gestart. Nov: ECV geslaagd, daarna junctioneel ritme 35/min, amiodaron gestopt. Dec: hartfalen links en rechts bij sinusbradycardie 45/min.','June: AF/flutter returned, cardioversion (ECV) failed. Sotalol started (not tolerated); LVEF fell to about 35%. July: ECV failed, amiodarone started. Nov: ECV successful, then junctional rhythm 35/min, amiodarone stopped. Dec: left and right heart failure with sinus bradycardia 45/min.','Junio: reaparece FA/flutter, cardioversión (CVE) fallida. Se inició sotalol (no tolerado); la FEVI bajó a aprox. 35%. Julio: CVE fallida, se inició amiodarona. Nov: CVE exitosa, después ritmo de la unión a 35/min, se suspendió amiodarona. Dic: insuficiencia cardiaca izquierda y derecha con bradicardia sinusal a 45/min.')},
+  {y:'2021',v:T('Juli: atriumflutter, ECV geslaagd. Aug: pulmonaalvene-isolatie en cavotricuspidale isthmus-ablatie. Sept: 2× ECV bij terugkeer AF; pindolol gestart en weer gestopt (duizeligheid).','July: atrial flutter, ECV successful. Aug: pulmonary vein isolation and cavotricuspid isthmus ablation. Sept: 2× ECV for recurrent AF; pindolol started and stopped again (dizziness).','Julio: flutter auricular, CVE exitosa. Agosto: aislamiento de venas pulmonares y ablación del istmo cavotricuspídeo. Sept: 2 CVE por recurrencia de FA; se inició pindolol y se suspendió (mareos).')},
+  {y:'2022',v:T('Echo: systolische functie redelijk; ASD (na ablatie) met beperkte shunt. Nov: VO2max 22,9 ml/kg/min (73% van voorspeld).','Echo: systolic function reasonable; ASD (after ablation) with limited shunt. Nov: VO2 max 22.9 ml/kg/min (73% of predicted).','Eco: función sistólica razonable; CIA (tras la ablación) con shunt limitado. Nov: VO2 máx 22,9 ml/kg/min (73% del previsto).')},
+  {y:'2024',v:T('Recidief AF met spontaan herstel; echo ongewijzigd (Barcelona). Juli: atriumflutter (Barcelona). Aug: ECV geslaagd. Sept: nieuwe pulmonaalvene-isolatie (Barcelona).','Recurrent AF with spontaneous recovery; echo unchanged (Barcelona). July: atrial flutter (Barcelona). Aug: ECV successful. Sept: repeat pulmonary vein isolation (Barcelona).','FA recurrente con recuperación espontánea; eco sin cambios (Barcelona). Julio: flutter auricular (Barcelona). Agosto: CVE exitosa. Sept: nuevo aislamiento de venas pulmonares (Barcelona).')},
+  {y:'2025',v:T('Juli: VO2max 23,1 ml/kg/min (77% Jones, 97% Cooper). Longfunctie normaal (FEV1 3,00 L, 104%; TLC 5,27 L, 96%; TLco 80%). CT: geen coronairlijden, geen pulmonaalvenestenose.','July: VO2 max 23.1 ml/kg/min (77% Jones, 97% Cooper). Lung function normal (FEV1 3.00 L, 104%; TLC 5.27 L, 96%; TLco 80%). CT: no coronary disease, no pulmonary vein stenosis.','Julio: VO2 máx 23,1 ml/kg/min (77% Jones, 97% Cooper). Función pulmonar normal (FEV1 3,00 L, 104%; TLC 5,27 L, 96%; TLco 80%). TC: sin enfermedad coronaria ni estenosis de venas pulmonares.')},
+  {y:'2026',v:T('Sept: paroxismale atriumflutter, spontaan herstel na 6 uur.','Sept: paroxysmal atrial flutter, spontaneous recovery after 6 hours.','Sept: flutter auricular paroxístico, recuperación espontánea tras 6 horas.')},
+ ]},
+ {icon:'brain',col:COL.indigo,title:T('Beroerte','Stroke','Ictus'),rows:[
+  {y:'2000',v:T('CVA (beroerte): halfzijdige verlamming rechts en motorische afasie; grotendeels hersteld. Waarschijnlijk een bloedstolsel uit het hart (grote boezems).','Stroke (CVA): right-sided hemiparesis and motor aphasia; largely recovered. Probably an embolus from the heart (large atria).','Ictus (ACV): hemiparesia derecha y afasia motora; en gran parte recuperada. Probablemente por un émbolo cardiaco (aurículas grandes).')},
+ ]},
+];
+
+/* ---------- speech ---------- */
+let voices=[];
+const hasTTS='speechSynthesis' in window;
+if(hasTTS){const lv=()=>{voices=speechSynthesis.getVoices()};lv();speechSynthesis.onvoiceschanged=lv;}
+function speak(text,l){
+  if(!hasTTS)return;
+  try{
+    speechSynthesis.cancel();
+    const u=new SpeechSynthesisUtterance(text);
+    u.lang=CODE[l]; u.rate=.9;
+    const v=voices.find(v=>v.lang.replace('_','-')===CODE[l])||voices.find(v=>v.lang.toLowerCase().startsWith(l));
+    if(v)u.voice=v;
+    speechSynthesis.speak(u);
+  }catch(e){}
+}
+
+/* ---------- rendering ---------- */
+let REG={},uid=0,infoLang=null;
+const reg=o=>{const id='i'+(++uid);REG[id]=o;return id};
+const grad=c=>`--c1:${c[0]};--c2:${c[1]}`;
+const $=s=>document.querySelector(s);
+
+function tile(o,col,cls=''){
+  const c=o.col||col;
+  const id=reg(Object.assign({},o,{col:c}));
+  return `<button class="tile ${cls}" data-i="${id}" style="${grad(c)}"><span class="ico">${ico(o.icon)}</span><span class="lbl">${pick(o.label,lang)}</span></button>`;
+}
+function scaleTiles(){
+  const cs=['#34c759','#5bd25a','#8fd94a','#c4d93a','#f0cd2c','#ffb21f','#ff9317','#ff7022','#ff4d2e','#ee2a34','#c8102e'];
+  let h='<div class="grid nums">';
+  for(let n=0;n<=10;n++){
+    const c=[cs[n],cs[n]];
+    const id=reg({icon:'bolt',col:c,label:T(String(n),String(n),String(n)),say:T(`Mijn pijn is ${n} op 10.`,`My pain is ${n} out of 10.`,`Mi dolor es ${n} de 10.`)});
+    h+=`<button class="tile num" data-i="${id}" style="${grad(c)}"><span class="lbl">${n}</span></button>`;
+  }
+  return h+'</div>';
+}
+function sectionHTML(s,col){
+  let h='';
+  if(s.title)h+=`<h2 class="sec">${pick(s.title,lang)}</h2>`;
+  if(s.scale)return h+scaleTiles();
+  return h+`<div class="grid">${s.items.map(o=>tile(o,col)).join('')}</div>`;
+}
+function pageTitle(icon,col,title){
+  return `<h1 class="page"><span class="chip" style="${grad(col)};width:60px;height:60px;border-radius:20px">${ico(icon)}</span>${title}</h1>`;
+}
+
+function homeHTML(){
+  return `<p class="hint">${pick(UI.hint,lang)}</p><div class="grid home">`+HOME.map(id=>{
+    const c=cat(id);
+    return `<button class="tile" data-go="${id}" style="${grad(c.col)}"><span class="ico">${ico(c.icon)}</span><span class="lbl">${pick(c.title,lang)}</span></button>`;
+  }).join('')+'</div>';
+}
+const CATS_EXTRA={
+  med:{icon:'pill',col:COL.purple,title:T('Medicijnen','Medicine','Medicinas')},
+  about:{icon:'heart',col:COL.slate,title:T('Over Elles','About Elles','Sobre Elles')},
+  info:{icon:'medical',col:COL.slate,title:T('Medische informatie','Medical information','Información médica')},
+};
+function cat(id){return CATS[id]||CATS_EXTRA[id]}
+
+function catHTML(id){
+  const c=CATS[id];
+  return pageTitle(c.icon,c.col,pick(c.title,lang))+c.sections.map(s=>sectionHTML(s,c.col)).join('');
+}
+function medHTML(){
+  const c=CATS_EXTRA.med;
+  let h=pageTitle(c.icon,c.col,pick(c.title,lang));
+  h+=`<h2 class="sec">${pick(T('Mijn medicijnen','My medicines','Mis medicinas'),lang)}</h2>`;
+  h+=MEDS.map(m=>{
+    const acts=MEDACT.map(a=>{
+      const id=reg({icon:a.icon,col:a.c,label:T(pick(m.name,'nl')+' · '+a.lab.nl,pick(m.name,'en')+' · '+a.lab.en,pick(m.name,'es')+' · '+a.lab.es),say:a.say(m.name),note:'medNote'});
+      return `<button class="act" data-i="${id}" style="${grad(a.c)}">${ico(a.icon)}<span>${pick(a.lab,lang)}</span></button>`;
+    }).join('');
+    return `<div class="med"><div class="med-h"><span class="chip" style="${grad(m.c)}">${ico('pill')}</span><div><div class="med-n">${pick(m.name,lang)}</div><div class="med-k">${pick(m.kind,lang)}</div></div></div><div class="acts">${acts}</div></div>`;
+  }).join('');
+  h+=sectionHTML(MEDGEN,c.col);
+  return h;
+}
+function aboutHTML(){
+  const c=CATS_EXTRA.about;
+  return pageTitle(c.icon,c.col,pick(c.title,lang))+`<div class="grid">${ABOUT.map(o=>tile(o,o.go?COL.slate:COL.slate)).join('')}</div>`;
+}
+function infoHTML(){
+  const c=CATS_EXTRA.info, l=infoLang||lang;
+  let h=pageTitle(c.icon,c.col,pick(c.title,l));
+  h+=`<div class="tabs"><div class="seg" id="iseg">${LANGS.map(x=>`<button data-il="${x}" aria-pressed="${x===l}">${x.toUpperCase()}</button>`).join('')}</div></div>`;
+  h+=`<p class="disc">${pick(UI.disc,l)}</p>`;
+  h+=INFO.map(s=>`<section class="card"><h3><span class="chip" style="${grad(s.col)}">${ico(s.icon)}</span>${pick(s.title,l)}</h3>`+
+    s.rows.map(r=>`<div class="rowi">${r.y!==undefined&&r.y!==''?`<span class="y">${r.y}</span>`:''}${r.k?`<span class="k">${pick(r.k,l)}</span>`:''}${pick(r.v,l)}</div>`).join('')+'</section>').join('');
+  return h;
+}
+
+function dockHTML(){
+  const mk=(key,icon,col,say,extra={})=>{
+    const id=reg(Object.assign({icon,col,label:UI[key],say},extra));
+    return `<button class="dbtn" data-i="${id}" style="${grad(col)}">${ico(icon)}<span>${pick(UI[key],lang)}</span></button>`;
+  };
+  return mk('yes','check',COL.green,T('Ja','Yes','Sí'))+
+         mk('no','cross',COL.red,T('Nee','No','No'))+
+         mk('maybe','question',COL.gray,T('Ik weet het niet.','I don\'t know.','No lo sé.'))+
+         mk('help','sos',['#ff453a','#b3121a'],T('Hulp! Ik heb hulp nodig.','Help! I need help.','¡Ayuda! Necesito ayuda.'),{tel:true});
+}
+
+function render(){
+  REG={};uid=0;
+  const id=(location.hash||'').slice(1);
+  let h;
+  if(!id||(!CATS[id]&&!['med','about','info'].includes(id))){h=homeHTML();document.body.classList.remove('show-back')}
+  else{
+    document.body.classList.add('show-back');
+    h=id==='med'?medHTML():id==='about'?aboutHTML():id==='info'?infoHTML():catHTML(id);
+  }
+  $('#main').innerHTML=h;
+  $('#dock').innerHTML=dockHTML();
+  $('#back').innerHTML=ico('chevron')+`<span>${pick(UI.back,lang)}</span>`;
+  $('#brand').textContent='Elles';
+  document.documentElement.lang=lang;
+  document.querySelectorAll('#seg button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.l===lang));
+  window.scrollTo(0,0);
+}
+
+/* ---------- overlay ---------- */
+function openOv(o){
+  const order=[lang,...LANGS.filter(l=>l!==lang)];
+  const c=o.col||COL.blue;
+  const ov=$('#ov');
+  ov.style.cssText=grad(c);
+  ov.innerHTML=`<button class="ov-close" id="ovx">${ico('x')}<span>${pick(UI.close,lang)}</span></button>
+   <div class="ov-card"><div class="ov-ico">${ico(o.icon)}</div>`+
+   order.map((l,i)=>`<button class="lrow r${i?1:0}" data-sp="${l}"><span class="lc">${l.toUpperCase()}</span><span class="tx">${o.say[l]}</span><span class="sp">${ico('speaker')}</span></button>`).join('')+
+   (o.tel?`<a class="call" href="tel:${PHONE}">${ico('phone')}<span>${pick(UI.call,lang)} ${PHONE_SHOW}</span></a>`:'')+
+   (o.note?`<div class="ov-note">${LANGS.map(l=>UI[o.note][l]).join(' · ')}</div>`:'')+
+   `</div>`;
+  ov._o=o;
+  ov.classList.add('open');ov.scrollTop=0;
+  speak(o.say[lang],lang);
+}
+function closeOv(){$('#ov').classList.remove('open');if(hasTTS)try{speechSynthesis.cancel()}catch(e){}}
+
+/* ---------- events ---------- */
+document.addEventListener('click',e=>{
+  const t=e.target.closest('button,a');if(!t)return;
+  if(t.id==='ovx'){closeOv();return}
+  if(t.dataset.sp){const o=$('#ov')._o;speak(o.say[t.dataset.sp],t.dataset.sp);return}
+  if(t.dataset.l&&t.parentElement.id==='seg'){lang=t.dataset.l;infoLang=null;try{localStorage.setItem('elles.lang',lang)}catch(_){}
+    const y=window.scrollY;render();window.scrollTo(0,y);return}
+  if(t.dataset.il){infoLang=t.dataset.il;const y=window.scrollY;render();window.scrollTo(0,y);return}
+  if(t.id==='back'){if(history.length>1&&location.hash)history.back();else location.hash='';return}
+  if(t.dataset.go){location.hash=t.dataset.go;return}
+  if(t.dataset.i){const o=REG[t.dataset.i];if(!o)return;
+    if(o.go){location.hash=o.go;return}
+    openOv(o);}
+});
+document.addEventListener('keydown',e=>{if(e.key==='Escape')closeOv()});
+window.addEventListener('hashchange',()=>{closeOv();infoLang=null;render()});
+render();
+</script>
+</body>
+</html>
