@@ -160,6 +160,72 @@ h2.sec{font-size:18px;text-transform:uppercase;letter-spacing:.08em;color:var(--
   background:linear-gradient(145deg,#34c759,#1fa84a);color:#fff;font-weight:850;font-size:clamp(20px,5.4vw,28px);text-decoration:none}
 .call svg{width:34px;height:34px;stroke-width:2.4}
 .ov-note{text-align:center;color:var(--ink2);font-size:17px;margin-top:4px}
+
+/* ---------- tablet (iPad mini: 744x1133 portrait, 1133x744 landscape) ---------- */
+button{touch-action:manipulation;-webkit-user-select:none;user-select:none}
+@media (min-width:700px){
+  .top{padding-left:28px;padding-right:28px;gap:16px}
+  .brand{font-size:34px}
+  .back{height:56px;font-size:21px;padding:0 20px 0 12px;border-radius:28px}
+  .back svg{width:28px;height:28px}
+  .seg button{min-width:76px;height:54px;font-size:21px;border-radius:27px}
+  main{padding:22px 28px}
+  .hint{font-size:21px}
+  h1.page{font-size:44px;margin:10px 0 22px}
+  h2.sec{font-size:20px;margin:30px 4px 14px}
+  .grid{gap:18px}
+  .tile{min-height:210px;gap:14px}
+  .tile .ico,.chip{width:92px;height:92px;border-radius:29px}
+  .tile .ico svg,.chip svg{width:54px;height:54px}
+  .tile .lbl{font-size:28px}
+  .tile.num{min-height:120px}.tile.num .lbl{font-size:54px}
+  /* home screen fills the screen: no scrolling */
+  .grid.home{grid-template-columns:repeat(2,1fr);gap:22px;grid-auto-rows:max(150px,calc((100dvh - 395px) / 4))}
+  .home .tile{min-height:0;gap:16px}
+  .home .tile .ico{width:112px;height:112px;border-radius:36px}
+  .home .tile .ico svg{width:68px;height:68px}
+  .home .tile .lbl{font-size:36px}
+  .dock{padding:12px 24px calc(16px + env(safe-area-inset-bottom))}
+  .dock-in{max-width:980px;gap:12px;padding:10px;border-radius:44px}
+  .dbtn{height:100px;font-size:26px;border-radius:34px;gap:4px}
+  .dbtn svg{width:42px;height:42px}
+  body{padding-bottom:calc(150px + env(safe-area-inset-bottom))}
+  /* medicine + info */
+  .med{padding:22px}.med-n{font-size:42px}.med-k{font-size:22px}
+  .act{height:108px;font-size:21px}.act svg{width:38px;height:38px}
+  .card{padding:26px}.card h3{font-size:34px}
+  .rowi,.rowi .k{font-size:27px}
+  .disc{font-size:19px}
+  .tabs .seg button{height:56px}
+  /* full-screen answer */
+  .ov{align-items:center;padding:calc(22px + env(safe-area-inset-top)) 28px calc(22px + env(safe-area-inset-bottom))}
+  .ov-close{align-self:center;width:100%;max-width:900px;height:80px;font-size:26px;border-radius:40px}
+  .ov-card{width:100%;max-width:900px;padding:34px 30px;gap:14px}
+  .ov-ico{width:120px;height:120px;border-radius:38px}.ov-ico svg{width:76px;height:76px}
+  .lrow{padding:16px}
+  .lrow .lc{width:52px;height:36px;font-size:17px}
+  .lrow.r0 .tx{font-size:clamp(46px,min(9vw,8.5vh),96px)}
+  .lrow.r1 .tx{font-size:clamp(28px,min(5.4vw,5vh),54px)}
+  .lrow .sp svg{width:38px;height:38px}
+  .call{height:92px;font-size:32px}
+  .ov-note{font-size:21px}
+}
+@media (min-width:700px) and (orientation:portrait){
+  .grid:not(.home):not(.nums){grid-template-columns:repeat(3,1fr)}
+  .grid.nums{grid-template-columns:repeat(4,1fr)}
+}
+@media (min-width:900px) and (orientation:landscape){
+  .grid.home{grid-template-columns:repeat(4,1fr);grid-auto-rows:max(170px,calc((100dvh - 365px) / 2))}
+  .grid:not(.home):not(.nums){grid-template-columns:repeat(4,1fr)}
+  .grid.nums{grid-template-columns:repeat(6,1fr)}
+  .home .tile{gap:8px;padding:10px 8px}
+  .home .tile .ico{width:84px;height:84px;border-radius:27px}
+  .home .tile .ico svg{width:52px;height:52px}
+  .home .tile .lbl{font-size:30px;line-height:1.1}
+  .meds{display:grid;grid-template-columns:1fr 1fr;gap:18px;align-items:start}
+  .meds .med{margin:0}
+  .ov-card{flex-direction:column}
+}
 </style>
 </head>
 <body>
@@ -599,13 +665,13 @@ function medHTML(){
   const c=CATS_EXTRA.med;
   let h=pageTitle(c.icon,c.col,pick(c.title,lang));
   h+=`<h2 class="sec">${pick(T('Mijn medicijnen','My medicines','Mis medicinas'),lang)}</h2>`;
-  h+=MEDS.map(m=>{
+  h+='<div class="meds">'+MEDS.map(m=>{
     const acts=MEDACT.map(a=>{
       const id=reg({icon:a.icon,col:a.c,label:T(pick(m.name,'nl')+' · '+a.lab.nl,pick(m.name,'en')+' · '+a.lab.en,pick(m.name,'es')+' · '+a.lab.es),say:a.say(m.name),note:'medNote'});
       return `<button class="act" data-i="${id}" style="${grad(a.c)}">${ico(a.icon)}<span>${pick(a.lab,lang)}</span></button>`;
     }).join('');
     return `<div class="med"><div class="med-h"><span class="chip" style="${grad(m.c)}">${ico('pill')}</span><div><div class="med-n">${pick(m.name,lang)}</div><div class="med-k">${pick(m.kind,lang)}</div></div></div><div class="acts">${acts}</div></div>`;
-  }).join('');
+  }).join('')+'</div>';
   h+=sectionHTML(MEDGEN,c.col);
   return h;
 }
