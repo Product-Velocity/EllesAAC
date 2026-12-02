@@ -394,6 +394,9 @@ const CATS={
  ]}]},
  pain:{icon:'bolt',col:COL.red,title:T('Pijn','Pain','Dolor'),sections:[
    {title:T('Waar?','Where?','¿Dónde?'),items:[
+     it('person',T('Nek, schouder, rug','Neck, shoulder, back','Cuello, hombro, espalda'),T('Ik heb pijn in mijn nek, schouder en rug.','I have pain in my neck, shoulder and back.','Me duelen el cuello, el hombro y la espalda.')),
+     it('head',T('Nek','Neck','Cuello'),T('Ik heb nekpijn.','I have neck pain.','Me duele el cuello.')),
+     it('person',T('Schouder','Shoulder','Hombro'),T('Ik heb schouderpijn.','I have shoulder pain.','Me duele el hombro.')),
      it('head',T('Hoofd','Head','Cabeza'),T('Ik heb hoofdpijn.','I have a headache.','Me duele la cabeza.')),
      it('heart',T('Borst','Chest','Pecho'),T('Ik heb pijn op mijn borst.','I have chest pain.','Me duele el pecho.')),
      it('person',T('Buik','Stomach','Estómago'),T('Ik heb buikpijn.','I have stomach pain.','Me duele el estómago.')),
@@ -447,6 +450,7 @@ const ABOUT=[
 /* medical information (condensed from the record) */
 const INFO=[
  {icon:'warn',col:COL.red,title:T('Nu','Now','Ahora'),rows:[
+  {v:T('Ik heb pijn in mijn nek, schouder en rug.','I have pain in my neck, shoulder and back.','Tengo dolor de cuello, hombro y espalda.')},
   {v:T('Atriumfibrilleren (AF): angst en hartkloppingen.','Atrial fibrillation (AF): anxiety and palpitations.','Fibrilación auricular (FA): angustia y palpitaciones.')},
   {v:T('Ik heb waarschijnlijk een cardioversie nodig. Dat is eerder gedaan.','I probably need a cardioversion. I have had this done before.','Necesito una cardioversión. Ya me la han hecho antes.')},
   {k:T('Ziekenhuis','Hospital','Hospital'),v:T('IMC Instituto de Medicina y Cardiología, Sabino Arana 5-19. Spoed (Urgencia clínica). Planta 7: 710.','IMC Instituto de Medicina y Cardiología, Sabino Arana 5-19. Emergency (Urgencia clínica). Floor 7: 710.','IMC Instituto de Medicina y Cardiología, Sabino Arana 5-19. Urgencia clínica. Planta 7: 710.')},
