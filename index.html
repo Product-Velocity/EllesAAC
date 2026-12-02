@@ -288,7 +288,7 @@ const COL={
 
 /* ---------- content ---------- */
 const it=(icon,label,say,x)=>Object.assign({icon,label,say:say||label},x||{});
-const want=(icon,nl,en,es)=>it(icon,T(nl,en,es),T(`Ik wil graag ${nl.toLowerCase()}`,`I would like ${en.toLowerCase()}`,`Quiero ${es.toLowerCase()}`));
+const want=(icon,nl,en,es)=>it(icon,T(nl,en,es),T(`Mag ik alsjeblieft ${nl.toLowerCase()}?`,`Could I have ${en.toLowerCase()}, please?`,`¿Me das ${es.toLowerCase()}, por favor?`));
 
 const CATS={
  hello:{icon:'hello',col:COL.blue,title:T('Hallo','Hello','Hola'),sections:[{items:[
@@ -312,14 +312,14 @@ const CATS={
      want('juice','Sap','Juice','Zumo'),want('milk','Melk','Milk','Leche'),
    ]},
    {title:T('Eten','Food','Comida'),items:[
-     it('sunrise',T('Ontbijt','Breakfast','Desayuno'),T('Ik wil ontbijten','I want breakfast','Quiero desayunar')),
-     it('plate',T('Lunch','Lunch','Almuerzo'),T('Ik wil lunchen','I want lunch','Quiero almorzar')),
-     it('plate',T('Avondeten','Dinner','Cena'),T('Ik wil avondeten','I want dinner','Quiero cenar')),
+     it('sunrise',T('Ontbijt','Breakfast','Desayuno'),T('Mag ik alsjeblieft ontbijten?','Could I have breakfast, please?','¿Puedo desayunar, por favor?')),
+     it('plate',T('Lunch','Lunch','Almuerzo'),T('Mag ik alsjeblieft lunchen?','Could I have lunch, please?','¿Puedo almorzar, por favor?')),
+     it('plate',T('Avondeten','Dinner','Cena'),T('Mag ik alsjeblieft avondeten?','Could I have dinner, please?','¿Puedo cenar, por favor?')),
      want('fruit','Fruit','Fruit','Fruta'),want('bread','Brood','Bread','Pan'),want('soup','Soep','Soup','Sopa'),
      want('candy','Iets zoets','Something sweet','Algo dulce'),
    ]},
    {title:T('Zeggen','Say','Decir'),items:[
-     it('stop',T('Genoeg','Enough','Suficiente'),T('Ik heb genoeg.','I have had enough.','Ya tengo suficiente.')),
+     it('stop',T('Genoeg','Enough','Suficiente'),T('Ik heb genoeg, dankjewel.','I have had enough, thank you.','Ya tengo suficiente, gracias.')),
      it('plus',T('Meer','More','Más'),T('Meer, alsjeblieft.','More, please.','Más, por favor.')),
      it('cross',T('Nee, dank je','No, thank you','No, gracias')),
      it('thermo',T('Te heet','Too hot','Muy caliente'),T('Het is te heet.','It is too hot.','Está muy caliente.')),
@@ -327,27 +327,27 @@ const CATS={
    ]},
  ]},
  bathroom:{icon:'toilet',col:COL.sky,title:T('Toilet & wassen','Bathroom & washing','Baño y aseo'),sections:[{items:[
-   it('toilet',T('Toilet','Toilet','Baño'),T('Ik moet naar het toilet.','I need the toilet.','Necesito ir al baño.')),
-   it('bolt',T('Snel!','Quickly!','¡Rápido!'),T('Snel! Ik moet naar het toilet!','Quickly! I need the toilet!','¡Rápido! ¡Necesito ir al baño!')),
-   it('person',T('Opstaan','Stand up','Levantarme'),T('Help me opstaan.','Help me stand up.','Ayúdame a levantarme.')),
-   it('water',T('Wassen','Wash','Lavarme'),T('Ik wil me wassen.','I want to wash.','Quiero lavarme.')),
-   it('shower',T('Douchen','Shower','Ducha'),T('Ik wil douchen.','I want to shower.','Quiero ducharme.')),
-   it('tooth',T('Tanden poetsen','Brush teeth','Cepillarme los dientes'),T('Ik wil mijn tanden poetsen.','I want to brush my teeth.','Quiero cepillarme los dientes.')),
-   it('shirt',T('Aankleden','Get dressed','Vestirme'),T('Ik wil me aankleden.','I want to get dressed.','Quiero vestirme.')),
-   it('comb',T('Haren kammen','Brush hair','Peinarme'),T('Ik wil mijn haar kammen.','I want to brush my hair.','Quiero peinarme.')),
-   it('check',T('Klaar','Finished','Terminado'),T('Ik ben klaar.','I am finished.','He terminado.')),
+   it('toilet',T('Toilet','Toilet','Baño'),T('Kun je me naar het toilet helpen, alsjeblieft?','Could you help me to the toilet, please?','¿Me ayudas a ir al baño, por favor?')),
+   it('bolt',T('Snel!','Quickly!','¡Rápido!'),T('Snel, alsjeblieft! Ik moet naar het toilet!','Quickly, please! I need the toilet!','¡Rápido, por favor! ¡Necesito ir al baño!')),
+   it('person',T('Opstaan','Stand up','Levantarme'),T('Help me opstaan, alsjeblieft.','Please help me stand up.','Ayúdame a levantarme, por favor.')),
+   it('water',T('Wassen','Wash','Lavarme'),T('Kun je me helpen met wassen, alsjeblieft?','Could you help me wash, please?','¿Me ayudas a lavarme, por favor?')),
+   it('shower',T('Douchen','Shower','Ducha'),T('Kun je me helpen met douchen, alsjeblieft?','Could you help me shower, please?','¿Me ayudas a ducharme, por favor?')),
+   it('tooth',T('Tanden poetsen','Brush teeth','Cepillarme los dientes'),T('Kun je me helpen met tandenpoetsen, alsjeblieft?','Could you help me brush my teeth, please?','¿Me ayudas a cepillarme los dientes, por favor?')),
+   it('shirt',T('Aankleden','Get dressed','Vestirme'),T('Kun je me helpen met aankleden, alsjeblieft?','Could you help me get dressed, please?','¿Me ayudas a vestirme, por favor?')),
+   it('comb',T('Haren kammen','Brush hair','Peinarme'),T('Kun je me helpen mijn haar te kammen, alsjeblieft?','Could you help me brush my hair, please?','¿Me ayudas a peinarme, por favor?')),
+   it('check',T('Klaar','Finished','Terminado'),T('Ik ben klaar, dankjewel.','I am finished, thank you.','He terminado, gracias.')),
  ]}]},
  feel:{icon:'smile',col:COL.pink,title:T('Hoe voel ik me?','How do I feel?','¿Cómo me siento?'),sections:[
    {items:[ it('bolt',T('Pijn','Pain','Dolor'),T('Ik heb pijn.','I am in pain.','Tengo dolor.'),{go:'pain',tag:true}) ]},
    {title:T('Gevoel','Feelings','Sentimientos'),items:[
-     it('smile',T('Goed','Good','Bien'),T('Ik voel me goed.','I feel good.','Me siento bien.')),
-     it('unwell',T('Niet goed','Not well','No muy bien'),T('Ik voel me niet goed.','I don\'t feel well.','No me siento bien.')),
-     it('tired',T('Moe','Tired','Cansada'),T('Ik ben moe.','I am tired.','Estoy cansada.')),
-     it('happy',T('Blij','Happy','Contenta'),T('Ik ben blij.','I am happy.','Estoy contenta.')),
-     it('sad',T('Verdrietig','Sad','Triste'),T('Ik ben verdrietig.','I am sad.','Estoy triste.')),
-     it('angry',T('Boos','Angry','Enfadada'),T('Ik ben boos.','I am angry.','Estoy enfadada.')),
-     it('scared',T('Bang','Scared','Asustada'),T('Ik ben bang.','I am scared.','Tengo miedo.')),
-     it('angry',T('Gefrustreerd','Frustrated','Frustrada'),T('Ik ben gefrustreerd.','I am frustrated.','Estoy frustrada.')),
+     it('happy',T('Blij','Happy','Contenta'),T('Ik ben blij.','I am happy.','Estoy contenta.'),{col:['#4cd964','#1fa84a']}),
+     it('smile',T('Goed','Good','Bien'),T('Ik voel me goed.','I feel good.','Me siento bien.'),{col:['#a4d63a','#7fb800']}),
+     it('tired',T('Moe','Tired','Cansada'),T('Ik ben moe.','I am tired.','Estoy cansada.'),{col:['#ffd23f','#e8a200']}),
+     it('unwell',T('Niet goed','Not well','No muy bien'),T('Ik voel me niet goed.','I don\'t feel well.','No me siento bien.'),{col:['#ffa733','#f27d00']}),
+     it('sad',T('Verdrietig','Sad','Triste'),T('Ik ben verdrietig.','I am sad.','Estoy triste.'),{col:['#ff8a4a','#f05a14']}),
+     it('scared',T('Bang','Scared','Asustada'),T('Ik ben bang.','I am scared.','Tengo miedo.'),{col:['#ff5f45','#e0301c']}),
+     it('angry',T('Gefrustreerd','Frustrated','Frustrada'),T('Ik ben gefrustreerd.','I am frustrated.','Estoy frustrada.'),{col:['#ee3b3b','#c0141e']}),
+     it('angry',T('Boos','Angry','Enfadada'),T('Ik ben boos.','I am angry.','Estoy enfadada.'),{col:['#c8102e','#7d0818']}),
    ]},
    {title:T('Lichaam','Body','Cuerpo'),items:[
      it('dizzy',T('Duizelig','Dizzy','Mareada'),T('Ik ben duizelig.','I feel dizzy.','Estoy mareada.')),
@@ -364,33 +364,33 @@ const CATS={
    ]},
  ]},
  need:{icon:'bed',col:COL.green,title:T('Ik wil...','I need...','Necesito...'),sections:[{items:[
-   it('bed',T('Naar bed','To bed','A la cama'),T('Ik wil naar bed.','I want to go to bed.','Quiero ir a la cama.')),
-   it('bed',T('Rusten','Rest','Descansar'),T('Ik wil rusten.','I want to rest.','Quiero descansar.')),
-   it('blanket',T('Deken','Blanket','Manta'),T('Ik wil een deken.','I want a blanket.','Quiero una manta.')),
-   it('pillow',T('Kussen','Pillow','Almohada'),T('Ik wil een kussen.','I want a pillow.','Quiero una almohada.')),
-   it('wind',T('Frisse lucht','Fresh air','Aire fresco'),T('Ik wil frisse lucht.','I want some fresh air.','Quiero aire fresco.')),
-   it('door',T('Naar buiten','Go outside','Salir'),T('Ik wil naar buiten.','I want to go outside.','Quiero salir fuera.')),
+   it('bed',T('Naar bed','To bed','A la cama'),T('Mag ik alsjeblieft naar bed?','Could I go to bed, please?','¿Puedo ir a la cama, por favor?')),
+   it('bed',T('Rusten','Rest','Descansar'),T('Mag ik alsjeblieft even rusten?','Could I rest for a while, please?','¿Puedo descansar un rato, por favor?')),
+   it('blanket',T('Deken','Blanket','Manta'),T('Mag ik alsjeblieft een deken?','Could I have a blanket, please?','¿Me das una manta, por favor?')),
+   it('pillow',T('Kussen','Pillow','Almohada'),T('Mag ik alsjeblieft een kussen?','Could I have a pillow, please?','¿Me das una almohada, por favor?')),
+   it('wind',T('Frisse lucht','Fresh air','Aire fresco'),T('Mag ik alsjeblieft wat frisse lucht?','Could I have some fresh air, please?','¿Puedo tomar un poco de aire fresco, por favor?')),
+   it('door',T('Naar buiten','Go outside','Salir'),T('Mag ik alsjeblieft naar buiten?','Could I go outside, please?','¿Puedo salir fuera, por favor?')),
    it('tv',T('TV','TV','Tele'),T('Zet de tv aan of uit, alsjeblieft.','Please turn the TV on or off.','Enciende o apaga la tele, por favor.')),
-   it('music',T('Muziek','Music','Música'),T('Ik wil muziek.','I want some music.','Quiero música.')),
-   it('phone',T('Telefoon','Phone','Teléfono'),T('Ik wil mijn telefoon.','I want my phone.','Quiero mi teléfono.')),
-   it('glasses',T('Bril','Glasses','Gafas'),T('Ik wil mijn bril.','I want my glasses.','Quiero mis gafas.')),
-   it('mute',T('Stilte','Quiet','Silencio'),T('Ik wil even stilte.','I want some quiet.','Quiero un poco de silencio.')),
-   it('person',T('Alleen','Alone','Sola'),T('Ik wil even alleen zijn.','I want to be alone for a while.','Quiero estar sola un rato.')),
+   it('music',T('Muziek','Music','Música'),T('Mag ik alsjeblieft wat muziek?','Could I have some music, please?','¿Podemos poner música, por favor?')),
+   it('phone',T('Telefoon','Phone','Teléfono'),T('Mag ik alsjeblieft mijn telefoon?','Could I have my phone, please?','¿Me das mi teléfono, por favor?')),
+   it('glasses',T('Bril','Glasses','Gafas'),T('Mag ik alsjeblieft mijn bril?','Could I have my glasses, please?','¿Me das mis gafas, por favor?')),
+   it('mute',T('Stilte','Quiet','Silencio'),T('Kunnen we het alsjeblieft even stil houden?','Could we have some quiet, please?','¿Podemos tener un poco de silencio, por favor?')),
+   it('person',T('Alleen','Alone','Sola'),T('Ik wil graag even alleen zijn, dankjewel.','I would like to be alone for a while, thank you.','Quisiera estar sola un rato, gracias.')),
    it('people',T('Blijf bij me','Stay with me','Quédate conmigo'),T('Blijf alsjeblieft bij me.','Please stay with me.','Quédate conmigo, por favor.')),
    it('phone',T('Bel Ashu','Call Ashu','Llama a Ashu'),T('Bel Ashu, alsjeblieft.','Please call Ashu.','Llama a Ashu, por favor.'),{tel:true}),
    it('sos',T('Help me','Help me','Ayúdame'),T('Help me, alsjeblieft.','Please help me.','Ayúdame, por favor.')),
  ]}]},
  ask:{icon:'question',col:COL.indigo,title:T('Vragen','Questions','Preguntas'),sections:[{items:[
-   it('clock',T('Hoe laat?','What time?','¿Qué hora?'),T('Hoe laat is het?','What time is it?','¿Qué hora es?')),
-   it('calendar',T('Welke dag?','What day?','¿Qué día?'),T('Welke dag is het?','What day is it?','¿Qué día es?')),
-   it('pin',T('Waar is Ashu?','Where is Ashu?','¿Dónde está Ashu?')),
-   it('people',T('Wie komt er?','Who is coming?','¿Quién viene?')),
-   it('hourglass',T('Wanneer?','When?','¿Cuándo?')),
-   it('question',T('Wat gebeurt er?','What is happening?','¿Qué pasa?')),
+   it('clock',T('Hoe laat?','What time?','¿Qué hora?'),T('Kun je me zeggen hoe laat het is?','Could you tell me what time it is, please?','¿Me dices qué hora es, por favor?')),
+   it('calendar',T('Welke dag?','What day?','¿Qué día?'),T('Kun je me zeggen welke dag het is?','Could you tell me what day it is, please?','¿Me dices qué día es, por favor?')),
+   it('pin',T('Waar is Ashu?','Where is Ashu?','¿Dónde está Ashu?'),T('Kun je me zeggen waar Ashu is?','Could you tell me where Ashu is, please?','¿Me dices dónde está Ashu, por favor?')),
+   it('people',T('Wie komt er?','Who is coming?','¿Quién viene?'),T('Kun je me zeggen wie er komt?','Could you tell me who is coming, please?','¿Me dices quién viene, por favor?')),
+   it('hourglass',T('Wanneer?','When?','¿Cuándo?'),T('Kun je me zeggen wanneer?','Could you tell me when, please?','¿Me dices cuándo, por favor?')),
+   it('question',T('Wat gebeurt er?','What is happening?','¿Qué pasa?'),T('Kun je me uitleggen wat er gebeurt?','Could you explain what is happening, please?','¿Me explicas qué está pasando, por favor?')),
    it('repeat',T('Herhalen','Repeat','Repetir'),T('Kun je dat herhalen?','Can you repeat that?','¿Puedes repetirlo?')),
    it('hourglass',T('Langzamer','Slower','Más despacio'),T('Langzamer, alsjeblieft.','Slower, please.','Más despacio, por favor.')),
-   it('question',T('Begrijp ik niet','Don\'t understand','No entiendo'),T('Ik begrijp het niet.','I don\'t understand.','No entiendo.')),
-   it('medical',T('Wat zei de dokter?','What did the doctor say?','¿Qué dijo el médico?')),
+   it('question',T('Begrijp ik niet','Don\'t understand','No entiendo'),T('Sorry, ik begrijp het niet.','Sorry, I don\'t understand.','Perdona, no entiendo.')),
+   it('medical',T('Wat zei de dokter?','What did the doctor say?','¿Qué dijo el médico?'),T('Kun je me zeggen wat de dokter zei?','Could you tell me what the doctor said, please?','¿Me dices qué dijo el médico, por favor?')),
  ]}]},
  pain:{icon:'bolt',col:COL.red,title:T('Pijn','Pain','Dolor'),sections:[
    {title:T('Waar?','Where?','¿Dónde?'),items:[
@@ -417,23 +417,23 @@ const MEDS=[
 ];
 const MEDACT=[
   {k:'start',icon:'play',lab:T('Start','Start','Empezar'),c:COL.green,
-   say:n=>T(`Ik wil beginnen met ${n.nl}.`,`I want to start taking ${n.en}.`,`Quiero empezar a tomar ${n.es}.`)},
+   say:n=>T(`Mag ik alsjeblieft beginnen met ${n.nl}?`,`Could I please start taking ${n.en}?`,`¿Puedo empezar a tomar ${n.es}, por favor?`)},
   {k:'stop',icon:'stop',lab:T('Stop','Stop','Parar'),c:COL.red,
-   say:n=>T(`Ik wil stoppen met ${n.nl}.`,`I want to stop taking ${n.en}.`,`Quiero dejar de tomar ${n.es}.`)},
+   say:n=>T(`Mag ik alsjeblieft stoppen met ${n.nl}?`,`Could I please stop taking ${n.en}?`,`¿Puedo dejar de tomar ${n.es}, por favor?`)},
   {k:'more',icon:'up',lab:T('Meer','More','Más'),c:COL.blue,
-   say:n=>T(`Ik wil meer ${n.nl}. (Hogere dosis)`,`I want more ${n.en}. (Higher dose)`,`Quiero más ${n.es}. (Dosis más alta)`)},
+   say:n=>T(`Mag ik alsjeblieft meer ${n.nl}? (Hogere dosis)`,`Could I please have more ${n.en}? (Higher dose)`,`¿Puedo tomar más ${n.es}, por favor? (Dosis más alta)`)},
   {k:'less',icon:'down',lab:T('Minder','Less','Menos'),c:COL.orange,
-   say:n=>T(`Ik wil minder ${n.nl}. (Lagere dosis)`,`I want less ${n.en}. (Lower dose)`,`Quiero menos ${n.es}. (Dosis más baja)`)},
+   say:n=>T(`Mag ik alsjeblieft minder ${n.nl}? (Lagere dosis)`,`Could I please have less ${n.en}? (Lower dose)`,`¿Puedo tomar menos ${n.es}, por favor? (Dosis más baja)`)},
 ];
 const MEDGEN={title:T('Medicijnen','Medicine','Medicinas'),items:[
-  it('pill',T('Mijn medicijnen','My medicine','Mis medicinas'),T('Ik wil mijn medicijnen.','I want my medicine.','Quiero mis medicinas.')),
+  it('pill',T('Mijn medicijnen','My medicine','Mis medicinas'),T('Mag ik alsjeblieft mijn medicijnen?','Could I have my medicine, please?','¿Me das mis medicinas, por favor?')),
   it('clock',T('Is het tijd?','Is it time?','¿Es hora?'),T('Is het tijd voor mijn pillen?','Is it time for my pills?','¿Es hora de mis pastillas?')),
-  it('sun',T('Ochtend','Morning','Mañana'),T('Ik wil mijn ochtendmedicijnen.','I want my morning medicine.','Quiero mis medicinas de la mañana.')),
-  it('moon',T('Avond','Evening','Noche'),T('Ik wil mijn avondmedicijnen.','I want my evening medicine.','Quiero mis medicinas de la noche.')),
-  it('bolt',T('Pijnstiller','Painkiller','Analgésico'),T('Ik wil een pijnstiller.','I want a painkiller.','Quiero un analgésico.')),
+  it('sun',T('Ochtend','Morning','Mañana'),T('Mag ik alsjeblieft mijn ochtendmedicijnen?','Could I have my morning medicine, please?','¿Me das mis medicinas de la mañana, por favor?')),
+  it('moon',T('Avond','Evening','Noche'),T('Mag ik alsjeblieft mijn avondmedicijnen?','Could I have my evening medicine, please?','¿Me das mis medicinas de la noche, por favor?')),
+  it('bolt',T('Pijnstiller','Painkiller','Analgésico'),T('Mag ik alsjeblieft een pijnstiller?','Could I have a painkiller, please?','¿Me das un analgésico, por favor?')),
   it('check',T('Al genomen','Already taken','Ya tomado'),T('Ik heb mijn medicijnen al gehad.','I already took my medicine.','Ya tomé mis medicinas.')),
-  it('question',T('Welke is dit?','Which one is this?','¿Cuál es esta?'),T('Welk medicijn is dit?','What medicine is this?','¿Qué medicina es esta?')),
-  it('water',T('Water erbij','Water with it','Con agua'),T('Ik wil water bij mijn pillen.','I want water with my pills.','Quiero agua con las pastillas.')),
+  it('question',T('Welke is dit?','Which one is this?','¿Cuál es esta?'),T('Kun je me zeggen welk medicijn dit is?','Could you tell me what medicine this is, please?','¿Me dices qué medicina es esta, por favor?')),
+  it('water',T('Water erbij','Water with it','Con agua'),T('Mag ik alsjeblieft water bij mijn pillen?','Could I have water with my pills, please?','¿Me das agua con las pastillas, por favor?')),
   it('phone',T('Bel de dokter','Call the doctor','Llama al médico'),T('Bel de dokter, alsjeblieft.','Please call the doctor.','Llama al médico, por favor.')),
 ]};
 
@@ -441,7 +441,7 @@ const ABOUT=[
   it('brain',T('Ik begrijp je','I understand you','Te entiendo'),T('Ik begrijp alles wat je zegt.','I understand everything you say.','Entiendo todo lo que dices.')),
   it('chat',T('Geen woorden','No words','Sin palabras'),T('Ik kan de woorden niet vinden.','I can\'t find the words.','No encuentro las palabras.')),
   it('hourglass',T('Geduld','Patience','Paciencia'),T('Heb geduld, alsjeblieft.','Please be patient.','Ten paciencia, por favor.')),
-  it('question',T('Niet raden','Don\'t guess','No adivines'),T('Raad niet. Stel ja/nee-vragen.','Don\'t guess. Ask yes/no questions.','No adivines. Haz preguntas de sí o no.')),
+  it('question',T('Niet raden','Don\'t guess','No adivines'),T('Raad alsjeblieft niet. Stel ja/nee-vragen.','Please don\'t guess. Ask yes/no questions.','Por favor, no adivines. Haz preguntas de sí o no.')),
   it('id',T('Mijn naam','My name','Mi nombre'),T('Mijn naam is Elles.','My name is Elles.','Me llamo Elles.')),
   it('phone',T('Mijn man: Ashu','My husband: Ashu','Mi marido: Ashu'),T('Mijn man heet Ashu.','My husband is Ashu.','Mi marido se llama Ashu.'),{tel:true}),
   it('medical',T('Medische info','Medical info','Info médica'),T('Medische informatie','Medical information','Información médica'),{go:'info'}),
@@ -589,7 +589,7 @@ function dockHTML(){
   return mk('yes','check',COL.green,T('Ja','Yes','Sí'))+
          mk('no','cross',COL.red,T('Nee','No','No'))+
          mk('maybe','question',COL.gray,T('Ik weet het niet.','I don\'t know.','No lo sé.'))+
-         mk('help','sos',['#ff453a','#b3121a'],T('Hulp! Ik heb hulp nodig.','Help! I need help.','¡Ayuda! Necesito ayuda.'),{tel:true});
+         mk('help','sos',['#ff453a','#b3121a'],T('Help, alsjeblieft! Ik heb hulp nodig.','Help, please! I need help.','¡Ayuda, por favor! Necesito ayuda.'),{tel:true});
 }
 
 function render(){
