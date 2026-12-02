@@ -273,6 +273,7 @@ const I={
   down:'<path d="M12 5v14M6 13l6 6 6-6"/>',
   info:'<circle cx="12" cy="12" r="9"/><path d="M12 11v6"/><path d="M12 7.500v.01" stroke-width="3"/>',
   hospital:'<path d="M4 21V5h10v16M14 10h6v11M8 9h2M8 13h2M8 17h2M3 21h18"/>',
+  book:'<path d="M5 4h10a3 3 0 0 1 3 3v13H8a3 3 0 0 1-3-3V4z"/><path d="M5 17a3 3 0 0 1 3-3h10"/>',
   chevron:'<path d="M15 5l-7 7 7 7"/>',
   speaker:'<path d="M4 9h4l5-4v14l-5-4H4z"/><path d="M16 9a4 4 0 0 1 0 6M18.500 6.500a8 8 0 0 1 0 11"/>',
   x:'<path d="M6 6l12 12M18 6L6 18"/>',
@@ -444,6 +445,7 @@ const ABOUT=[
   it('question',T('Niet raden','Don\'t guess','No adivines'),T('Raad alsjeblieft niet. Stel ja/nee-vragen.','Please don\'t guess. Ask yes/no questions.','Por favor, no adivines. Haz preguntas de sí o no.')),
   it('id',T('Mijn naam','My name','Mi nombre'),T('Mijn naam is Elles.','My name is Elles.','Me llamo Elles.')),
   it('phone',T('Mijn man: Ashu','My husband: Ashu','Mi marido: Ashu'),T('Mijn man heet Ashu.','My husband is Ashu.','Mi marido se llama Ashu.'),{tel:true}),
+  it('book',T('Mijn verhaal','My story','Mi historia'),T('Mijn verhaal','My story','Mi historia'),{go:'story',col:COL.indigo}),
   it('medical',T('Medische info','Medical info','Info médica'),T('Medische informatie','Medical information','Información médica'),{go:'info'}),
 ];
 
@@ -486,6 +488,30 @@ const INFO=[
  ]},
  {icon:'brain',col:COL.indigo,title:T('Beroerte','Stroke','Ictus'),rows:[
   {y:'2000',v:T('CVA (beroerte): halfzijdige verlamming rechts en motorische afasie; grotendeels hersteld. Waarschijnlijk een bloedstolsel uit het hart (grote boezems).','Stroke (CVA): right-sided hemiparesis and motor aphasia; largely recovered. Probably an embolus from the heart (large atria).','Ictus (ACV): hemiparesia derecha y afasia motora; en gran parte recuperada. Probablemente por un émbolo cardiaco (aurículas grandes).')},
+ ]},
+];
+
+const STORY=[
+ {icon:'heart',col:COL.pink,title:T('Over mij','About me','Sobre mí'),rows:[
+  {v:T('Ik ben Elles, een eeuwige optimist.','I am Elles, an eternal optimist.','Soy Elles, una optimista eterna.')},
+  {v:T('Op mijn zesentwintigste kreeg ik de diagnose restrictieve cardiomyopathie, een ernstige hartaandoening. Ik schrijf er open over, maar het bepaalt niet wie ik ben.','At twenty-six I was diagnosed with restrictive cardiomyopathy, a severe heart condition. I write about it openly, but it does not define me.','A los veintiséis años me diagnosticaron miocardiopatía restrictiva, una enfermedad grave del corazón. Escribo sobre ello abiertamente, pero no me define.')},
+ ]},
+ {icon:'id',col:COL.blue,title:T('Mijn werk','My work','Mi trabajo'),rows:[
+  {v:T('Merkstrateeg, naming-specialist en schrijfster.','Brand strategist, naming specialist and author.','Estratega de marca, especialista en naming y autora.')},
+  {k:'Sogo',v:T('Mijn eigen verbal identity studio.','My own verbal identity studio.','Mi propio estudio de identidad verbal.')},
+  {k:'We Are Naming',v:T('Medeoprichter van een wereldwijd netwerk van naming-experts.','Co-founder of a global network of naming experts.','Cofundadora de una red global de expertos en naming.')},
+  {v:T('Eerder ongeveer tien jaar bij brandingbureaus, waaronder Globrands en Interbrand, in Amsterdam en Londen.','Earlier about ten years at branding agencies, including Globrands and Interbrand, in Amsterdam and London.','Antes, unos diez años en agencias de branding, entre ellas Globrands e Interbrand, en Ámsterdam y Londres.')},
+  {v:T('Studie: MSc International Business Communication, Radboud Universiteit (1992–1997).','Studies: MSc International Business Communication, Radboud University (1992–1997).','Estudios: máster en International Business Communication, Universidad Radboud (1992–1997).')},
+ ]},
+ {icon:'book',col:COL.indigo,title:T('Mijn boek: Fifty beats','My book: Fifty beats','Mi libro: Fifty beats'),rows:[
+  {v:T('Fifty beats is mijn boek over een eeuwige optimist die op haar zesentwintigste hoort dat ze een ernstige hartaandoening heeft.','Fifty beats is my book about an eternal optimist who learns at twenty-six that she has a severe heart condition.','Fifty beats es mi libro sobre una optimista eterna que a los veintiséis años descubre que tiene una enfermedad grave del corazón.')},
+  {v:T('Het volgt mijn reis door de drie steden die me hebben gevormd: Amsterdam, Londen en Singapore.','It follows my journey through the three cities that shaped me: Amsterdam, London and Singapore.','Sigue mi viaje por las tres ciudades que me marcaron: Ámsterdam, Londres y Singapur.')},
+  {v:T('Reizen, (gênante) ziekenhuisbezoeken, bergen beklimmen, stadsrondjes rennen, levenskeuzes over werk, leven in het buitenland en mijn gezondheid.','Travels, (embarrassing) hospital visits, mountain climbs, city runs, and life decisions about work, living abroad and my health.','Viajes, visitas (embarazosas) al hospital, ascensiones a montañas, carreras por la ciudad y decisiones de vida sobre el trabajo, vivir en el extranjero y mi salud.')},
+  {v:T('Luchtig geschreven, want er is al te veel duisternis in de wereld.','Written in a lighthearted way, because there is too much darkness in the world already.','Escrito con ligereza, porque ya hay demasiada oscuridad en el mundo.')},
+  {v:T('Te koop op Amazon, wereldwijd. fiftybeats.com','Available on Amazon worldwide. fiftybeats.com','A la venta en Amazon en todo el mundo. fiftybeats.com')},
+ ]},
+ {icon:'pin',col:COL.green,title:T('Waar ik gewoond heb','Where I have lived','Dónde he vivido'),rows:[
+  {v:T('Nederland, Amsterdam, Londen, Parijs, Singapore en Barcelona.','The Netherlands, Amsterdam, London, Paris, Singapore and Barcelona.','Países Bajos, Ámsterdam, Londres, París, Singapur y Barcelona.')},
  ]},
 ];
 
@@ -546,6 +572,7 @@ const CATS_EXTRA={
   med:{icon:'pill',col:COL.purple,title:T('Medicijnen','Medicine','Medicinas')},
   about:{icon:'heart',col:COL.slate,title:T('Over Elles','About Elles','Sobre Elles')},
   info:{icon:'medical',col:COL.slate,title:T('Medische informatie','Medical information','Información médica')},
+  story:{icon:'book',col:COL.indigo,title:T('Mijn verhaal','My story','Mi historia')},
 };
 function cat(id){return CATS[id]||CATS_EXTRA[id]}
 
@@ -571,12 +598,12 @@ function aboutHTML(){
   const c=CATS_EXTRA.about;
   return pageTitle(c.icon,c.col,pick(c.title,lang))+`<div class="grid">${ABOUT.map(o=>tile(o,o.go?COL.slate:COL.slate)).join('')}</div>`;
 }
-function infoHTML(){
-  const c=CATS_EXTRA.info, l=infoLang||lang;
+function infoHTML(key='info'){
+  const c=CATS_EXTRA[key], l=infoLang||lang, data=key==='story'?STORY:INFO;
   let h=pageTitle(c.icon,c.col,pick(c.title,l));
   h+=`<div class="tabs"><div class="seg" id="iseg">${LANGS.map(x=>`<button data-il="${x}" aria-pressed="${x===l}">${x.toUpperCase()}</button>`).join('')}</div></div>`;
-  h+=`<p class="disc">${pick(UI.disc,l)}</p>`;
-  h+=INFO.map(s=>`<section class="card"><h3><span class="chip" style="${grad(s.col)}">${ico(s.icon)}</span>${pick(s.title,l)}</h3>`+
+  if(key==='info')h+=`<p class="disc">${pick(UI.disc,l)}</p>`;
+  h+=data.map(s=>`<section class="card"><h3><span class="chip" style="${grad(s.col)}">${ico(s.icon)}</span>${pick(s.title,l)}</h3>`+
     s.rows.map(r=>`<div class="rowi">${r.y!==undefined&&r.y!==''?`<span class="y">${r.y}</span>`:''}${r.k?`<span class="k">${pick(r.k,l)}</span>`:''}${pick(r.v,l)}</div>`).join('')+'</section>').join('');
   return h;
 }
@@ -596,10 +623,10 @@ function render(){
   REG={};uid=0;
   const id=(location.hash||'').slice(1);
   let h;
-  if(!id||(!CATS[id]&&!['med','about','info'].includes(id))){h=homeHTML();document.body.classList.remove('show-back')}
+  if(!id||(!CATS[id]&&!['med','about','info','story'].includes(id))){h=homeHTML();document.body.classList.remove('show-back')}
   else{
     document.body.classList.add('show-back');
-    h=id==='med'?medHTML():id==='about'?aboutHTML():id==='info'?infoHTML():catHTML(id);
+    h=id==='med'?medHTML():id==='about'?aboutHTML():id==='info'||id==='story'?infoHTML(id):catHTML(id);
   }
   $('#main').innerHTML=h;
   $('#dock').innerHTML=dockHTML();
