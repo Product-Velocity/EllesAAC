@@ -368,6 +368,11 @@ html{--zm:1}html.sz1{--zm:1.15}html.sz2{--zm:1.32}
 .prbar{height:8px;border-radius:4px;background:var(--glass-b);margin:0 0 10px;overflow:hidden;visibility:hidden}.prbar i{display:block;height:100%;width:0;background:#ff8a00}
 .prbar.run{visibility:visible}.prbar.run i{width:100%}
 .prend{text-align:center;padding:28px 18px}.prend .big{font-size:clamp(44px,12vw,68px);font-weight:900}.prend p{font-size:clamp(20px,5vw,26px);color:var(--ink2);font-weight:600}
+.prchoose{display:flex;align-items:center;justify-content:center;gap:12px;width:100%;min-height:88px;border-radius:44px;margin:0 0 12px;background:linear-gradient(145deg,#ffb340,#ff8a00);color:#fff;font-size:clamp(24px,6vw,30px);font-weight:900;box-shadow:var(--shadow)}.prchoose svg{width:34px;height:34px}
+.prrow .go{flex:1;min-width:0;width:auto;height:auto;border:0;background:none;border-radius:0;display:block;text-align:left;font:inherit;color:inherit;padding:4px 0}
+.prrow.pick{width:100%;text-align:left}.prrow.pick .tick{flex:none;width:44px;height:44px;border-radius:22px;border:3px solid #c9ccd6;display:grid;place-items:center;color:#fff}.prrow.pick.on{border-color:#1fa84a;background:rgba(76,217,100,.18)}.prrow.pick.on .tick{background:#1fa84a;border-color:#1fa84a}.prrow.pick .tick svg{width:26px;height:26px}
+.prrow small{display:block;font-size:.65em;font-weight:600;color:var(--ink2)}
+.prcats{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:14px}.prcats button{display:flex;align-items:center;gap:10px;min-height:76px;padding:8px 14px;border-radius:26px;background:var(--glass-b);border:1px solid var(--line);font-size:clamp(18px,4.6vw,22px);font-weight:800;text-align:left;box-shadow:var(--shadow)}.prcats .chip{flex:none;width:48px;height:48px;border-radius:16px;display:grid;place-items:center;color:#fff}.prcats svg{width:26px;height:26px}
 </style>
 </head>
 <body>
@@ -451,6 +456,9 @@ const UI={
   prLangL:T('Taal om te oefenen','Language to practise','Idioma para practicar'), prLast:T('Laatste keer','Last time','Última vez'),
   prNoMic:T('Geen microfoon beschikbaar.','No microphone available.','Micrófono no disponible.'),
   prPraise:[T('Goed zo!','Good!','¡Bien!'),T('Mooi!','Nice!','¡Genial!'),T('Super!','Great!','¡Estupendo!'),T('Zo kan het!','That is it!','¡Así es!')],
+  prPick:T('Kies zelf wat je wilt oefenen','Choose what you want to practise','Elige qué quieres practicar'),
+  prDoneBtn:T('Klaar','Done','Listo'), prTap:T('Tik op een zin om alleen die te oefenen.','Tap a phrase to practise just that one.','Toca una frase para practicar solo esa.'),
+  prSel:T('gekozen','chosen','elegidas'),
   prHint:T('1. Luister  2. Nu jij','1. Listen  2. Now you','1. Escucha  2. Ahora tú'),
   todayTitle:T('Vandaag','Today','Hoy'),
   numTitle:T('Cijfers','Numbers','Números'),
@@ -1019,6 +1027,7 @@ const CATS_EXTRA={
   settings:{icon:'sliders',col:COL.gray,title:T('Instellingen','Settings','Ajustes')},
   today:{icon:'calendar',col:COL.orange,title:T('Vandaag','Today','Hoy')},
   practice:{icon:'speaker',col:COL.green,title:T('Oefenen','Practice','Practicar')},
+  practicepick:{icon:'star',col:COL.orange,title:T('Kies zinnen','Choose phrases','Elegir frases')},
   practicerun:{icon:'speaker',col:COL.green,title:T('Oefenen','Practice','Practicar')},
   numpad:{icon:'plus',col:COL.indigo,title:T('Cijfers','Numbers','Números')},
   painmap:{icon:'bolt',col:COL.red,title:T('Pijnkaart','Pain map','Mapa del dolor')},
@@ -1222,15 +1231,31 @@ function prChunks(text){
   for(let k=0;k<w.length;k++)out.push(w.slice(w.length-1-k).join(' '));
   return out;
 }
+let pickCat=null;
+const catItems=id=>{const out=[];(CATS[id].sections||[]).forEach(s=>{if(s.items)s.items.forEach(o=>{if(o&&o.say&&o.say.nl)out.push(o)})});return out};
+function practicepickHTML(){
+  const l=lang,c=CATS_EXTRA.practicepick;
+  let h=pageTitle(c.icon,c.col,pick(c.title,l));
+  if(!pickCat){
+    h+=`<div class="prcats">`+HOME.filter(id=>CATS[id]&&catItems(id).length).map(id=>{const k=CATS[id];return `<button data-pkc="${id}"><span class="chip" style="${grad(k.col)}">${ico(k.icon)}</span><span>${pick(k.title,l)}</span></button>`}).join('')+`</div>`;
+  }else{
+    const k=CATS[pickCat];
+    h+=`<h2 class="sec">${pick(k.title,l)}</h2>`+catItems(pickCat).map((o,i)=>`<button class="prrow pick${inPset(o)?' on':''}" data-pk="${i}"><span>${o.say[pLang]}${pLang!==l?`<small>${pick(o.label,l)}</small>`:''}</span><i class="tick">${inPset(o)?ico('check'):''}</i></button>`).join('');
+    h+=`<button class="prbtn" style="width:100%;margin-top:10px" data-pkc="">${ico('chevron')}<span>${pick(UI.back,l)}</span></button>`;
+  }
+  h+=`<button class="prstart" style="min-height:90px;margin-top:14px" data-go="practice">${pick(UI.prDoneBtn,l)}<small>${pset().length} ${pick(UI.prSel,l)}</small></button>`;
+  return h;
+}
 function practiceHTML(){
   const c=CATS_EXTRA.practice,l=lang,a=pset(),last=plog().slice(-1)[0];
   let h=pageTitle(c.icon,c.col,pick(c.title,l));
+  h+=`<button class="prchoose" data-go="practicepick">${ico('star')}<span>${pick(UI.prPick,l)}</span></button>`;
   h+=`<button class="prstart" data-pr="start">${pick(UI.prStart,l)}<small>${a.length} · ${pick(UI.prInfo,l)}</small></button>`;
   if(last){const d=new Date(last.t);h+=`<p class="disc">${pick(UI.prLast,l)}: ${d.getDate()} ${MONTHS[l][d.getMonth()]}, ${last.done} ${pick(UI.prDone,l)}</p>`}
   h+=`<h2 class="sec">${pick(UI.prLangL,l)}</h2><div class="tabs"><div class="seg">${LANGS.map(x=>`<button data-plang="${x}" aria-pressed="${x===pLang}">${x.toUpperCase()}</button>`).join('')}</div></div>`;
   h+=`<h2 class="sec">${pick(UI.prRec,l)}</h2><div class="tabs"><div class="seg"><button data-prec="0" aria-pressed="${!ls.get('elles.prec',0)}">${pick(UI.off,l)}</button><button data-prec="1" aria-pressed="${!!ls.get('elles.prec',0)}">${pick(UI.on,l)}</button></div></div><p class="disc">${pick(UI.prRecD,l)}</p>`;
-  h+=`<h2 class="sec">${pick(UI.prMy,l)}</h2>`+a.map((o,i)=>`<div class="prrow"><span>${o.say[pLang]}</span><button data-prm="${i}" aria-label="x">${ico('x')}</button></div>`).join('');
-  h+=`<p class="disc">${pick(UI.prHowAdd,l)}</p>`;
+  h+=`<h2 class="sec">${pick(UI.prMy,l)}</h2>`+a.map((o,i)=>`<div class="prrow"><button class="go" data-prgo="${i}">${o.say[pLang]}</button><button data-prm="${i}" aria-label="x">${ico('x')}</button></div>`).join('');
+  h+=`<p class="disc">${pick(UI.prTap,l)} ${pick(UI.prHowAdd,l)}</p>`;
   return h;
 }
 function prCur(){const o=PR.items[PR.i];const text=o.say[pLang];const ch=prChunks(text);return{o,text,ch,cur:ch[Math.min(PR.c,ch.length-1)]}}
@@ -1346,10 +1371,10 @@ function render(){
   const id=(location.hash||'').slice(1);
   let h;
   const isHome=!id||(!CATS[id]&&!CATS_EXTRA[id]);
-  if(!id||(!CATS[id]&&!['med','about','info','story','painmap','staff','settings','numpad','today','practice','practicerun'].includes(id))){h=homeHTML();document.body.classList.remove('show-back')}
+  if(!id||(!CATS[id]&&!['med','about','info','story','painmap','staff','settings','numpad','today','practice','practicepick','practicerun'].includes(id))){h=homeHTML();document.body.classList.remove('show-back')}
   else{
     document.body.classList.add('show-back');
-    h=id==='med'?medHTML():id==='about'?aboutHTML():id==='info'||id==='story'?infoHTML(id):id==='painmap'?painmapHTML():id==='staff'?staffHTML():id==='settings'?settingsHTML():id==='numpad'?numpadHTML():id==='today'?todayHTML():id==='practice'?practiceHTML():id==='practicerun'?practiceRunHTML():catHTML(id);
+    h=id==='med'?medHTML():id==='about'?aboutHTML():id==='info'||id==='story'?infoHTML(id):id==='painmap'?painmapHTML():id==='staff'?staffHTML():id==='settings'?settingsHTML():id==='numpad'?numpadHTML():id==='today'?todayHTML():id==='practice'?practiceHTML():id==='practicepick'?practicepickHTML():id==='practicerun'?practiceRunHTML():catHTML(id);
   }
   if(isHome)h=`<div id="repslot">${repeatBar()}</div><div id="favslot">${favRowHTML()}</div>`+h;else if(CATS[id])h=`<div id="repslot">${repeatBar()}</div>`+h;
   document.body.classList.toggle('has-fav',isHome&&!!favItems().length);
@@ -1427,6 +1452,9 @@ document.addEventListener('click',e=>{
   if(t.dataset.l&&t.parentElement.id==='seg'){lang=t.dataset.l;infoLang=null;try{localStorage.setItem('elles.lang',lang)}catch(_){}
     const y=window.scrollY;render();window.scrollTo(0,y);return}
   if(t.dataset.pr){prAct(t.dataset.pr);return}
+  if(t.dataset.prgo!==undefined){const o=pset()[+t.dataset.prgo];if(o){PR={items:[o],i:0,c:0,start:Date.now(),done:0,ok:0,url:null,msg:'',busy:false,over:false};location.hash='practicerun'}return}
+  if(t.dataset.pkc!==undefined){pickCat=t.dataset.pkc||null;render();return}
+  if(t.dataset.pk!==undefined){const o=catItems(pickCat)[+t.dataset.pk];if(o){psetToggle(o);const y=window.scrollY;render();window.scrollTo(0,y)}return}
   if(t.dataset.plang){pLang=t.dataset.plang;const y=window.scrollY;render();window.scrollTo(0,y);return}
   if(t.dataset.prec!==undefined){ls.set('elles.prec',+t.dataset.prec);const y=window.scrollY;render();window.scrollTo(0,y);return}
   if(t.dataset.prm!==undefined){const a=pset();a.splice(+t.dataset.prm,1);ls.set('elles.pset',a);const y=window.scrollY;render();window.scrollTo(0,y);return}
@@ -1478,7 +1506,7 @@ document.addEventListener('visibilitychange',()=>{
   if(document.hidden||$('#ov').classList.contains('open')||$('#pin').classList.contains('open'))return;
   const id=(location.hash||'').slice(1);if(!id||id==='today')render();
 });
-window.addEventListener('hashchange',()=>{closeOv();closePin();infoLang=null;if(PR&&location.hash!=='#practicerun'&&!PR.over){PR=null}pmSel.clear();pmView='front';render()});
+window.addEventListener('hashchange',()=>{closeOv();closePin();infoLang=null;if(location.hash!=='#practicepick')pickCat=null;if(PR&&location.hash!=='#practicerun'&&!PR.over){PR=null}pmSel.clear();pmView='front';render()});
 render();
 vaultAuto().then(ok=>{if(ok)render()});
 /* offline support (only when served over http/https) */
