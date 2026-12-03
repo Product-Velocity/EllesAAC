@@ -735,7 +735,23 @@ CATS.friends={icon:'people',col:COL.teal,title:T('Vrienden','Friends','Amigos'),
     it('question',T('Hoe gaat het met je?','How are you?','¿Cómo estás?'),T('Hoe gaat het met je?','How are you?','¿Cómo estás?')),
   ]},
 ]};
-const HOME=['hello','food','bathroom','feel','health','med','sleep','need','ask','friends','about'];
+
+const FAMILY=['Mama','Daddy','Riekie','Anja','Robbie'];
+const ROSE=['#ff8fb1','#e0457b'];
+CATS.family={icon:'heart',col:ROSE,title:T('Familie','Family','Familia'),sections:[
+  {title:T('Wie?','Who?','¿Quién?'),items:FAMILY.map((n,i)=>it('person',T(n,n,n),T(`Ik wil graag ${n} zien.`,`I would like to see ${n}.`,`Me gustaría ver a ${n}.`),{init:n[0],col:FCOL[(i+1)%FCOL.length]}))},
+  {title:T('Wat wil ik zeggen?','What do I want to say?','¿Qué quiero decir?'),items:[
+    it('heart',T('Ik hou van je','I love you','Te quiero'),T('Ik hou van je.','I love you.','Te quiero.')),
+    it('heart',T('Ik mis je','I miss you','Te echo de menos'),T('Ik mis je.','I miss you.','Te echo de menos.')),
+    it('smile',T('Fijn dat je er bent','Glad you are here','Qué bien que estés'),T('Fijn dat je er bent.','I am glad you are here.','Me alegra que estés aquí.')),
+    it('heart',T('Dank voor je bezoek','Thanks for visiting','Gracias por venir'),T('Dank je voor je bezoek.','Thank you for visiting.','Gracias por venir a verme.')),
+    it('people',T('Blijf nog even','Stay a bit','Quédate un rato'),T('Blijf nog even, alsjeblieft.','Please stay a little longer.','Quédate un ratito, por favor.')),
+    it('heart',T('Geen zorgen','Don\'t worry','No te preocupes'),T('Maak je alsjeblieft geen zorgen om mij.','Please don\'t worry about me.','Por favor, no te preocupes por mí.')),
+    it('tired',T('Ik ben moe','I am tired','Estoy cansada'),T('Ik ben moe. Kom later terug, alsjeblieft.','I am tired. Please come back later.','Estoy cansada. Vuelve más tarde, por favor.')),
+    it('chat',T('Praat tegen me','Talk to me','Háblame'),T('Praat gerust tegen me. Ik versta alles.','Feel free to talk to me. I understand everything.','Háblame con confianza. Lo entiendo todo.')),
+  ]},
+]};
+const HOME=['hello','food','bathroom','feel','health','med','sleep','need','ask','family','friends','about'];
 
 /* MEDS and INFO live in the encrypted vault (see tools/vault.mjs) */
 let MEDS=[],INFO=[],VAULT_OPEN=false;
