@@ -308,6 +308,7 @@ html{--zm:1}html.sz1{--zm:1.15}html.sz2{--zm:1.32}
 /* numpad, initials, header number button */
 @media (max-width:430px){.top{gap:8px}.seg button{min-width:46px}.numbtn{min-width:50px;padding:0 8px;font-size:18px}}
 .numbtn{flex:none;height:48px;min-width:58px;padding:0 14px;border-radius:24px;background:var(--glass-b);border:1px solid var(--line);font-weight:850;font-size:20px;letter-spacing:.04em}
+.lbl small{display:block;font-size:.62em;font-weight:600;color:var(--ink2);margin-top:2px}
 .init{font-size:44px;font-weight:850;line-height:1}
 .ov-ico .init{font-size:64px}
 .numdisp{min-height:96px;display:flex;align-items:center;justify-content:space-between;gap:12px;padding:8px 24px;border-radius:30px;background:var(--glass-b);border:1px solid var(--line);font-size:clamp(48px,14vw,72px);font-weight:850;letter-spacing:.02em;margin:0 auto 14px;max-width:520px;overflow:hidden;font-variant-numeric:tabular-nums;word-break:break-all}
@@ -736,10 +737,11 @@ CATS.friends={icon:'people',col:COL.teal,title:T('Vrienden','Friends','Amigos'),
   ]},
 ]};
 
-const FAMILY=['Mama','Daddy','Riekie','Anja','Robbie'];
+const REL={mother:T('moeder','mother','madre'),father:T('vader','father','padre'),sister:T('zus','sister','hermana')};
+const FAMILY=[{n:'Mama',rel:REL.mother},{n:'Daddy',rel:REL.father},{n:'Riekie',rel:REL.sister,sis:1},{n:'Anja',rel:REL.sister,sis:1},{n:'Robbie'}];
 const ROSE=['#ff8fb1','#e0457b'];
 CATS.family={icon:'heart',col:ROSE,title:T('Familie','Family','Familia'),sections:[
-  {title:T('Wie?','Who?','¿Quién?'),items:FAMILY.map((n,i)=>it('person',T(n,n,n),T(`Ik wil graag ${n} zien.`,`I would like to see ${n}.`,`Me gustaría ver a ${n}.`),{init:n[0],col:FCOL[(i+1)%FCOL.length]}))},
+  {title:T('Wie?','Who?','¿Quién?'),items:FAMILY.map((f,i)=>{const n=f.n;return it('person',T(n,n,n),f.sis?T(`Ik wil graag mijn zus ${n} zien.`,`I would like to see my sister ${n}.`,`Me gustaría ver a mi hermana ${n}.`):T(`Ik wil graag ${n} zien.`,`I would like to see ${n}.`,`Me gustaría ver a ${n}.`),{init:n[0],col:FCOL[(i+1)%FCOL.length],rel:f.rel})})},
   {title:T('Wat wil ik zeggen?','What do I want to say?','¿Qué quiero decir?'),items:[
     it('heart',T('Ik hou van je','I love you','Te quiero'),T('Ik hou van je.','I love you.','Te quiero.')),
     it('heart',T('Ik mis je','I miss you','Te echo de menos'),T('Ik mis je.','I miss you.','Te echo de menos.')),
@@ -887,7 +889,7 @@ let SET=Object.assign({left:0,size:0},ls.get('elles.set',{}));
 function applySet(){const c=document.documentElement.classList;c.toggle('lefty',!!SET.left);c.remove('sz1','sz2');if(SET.size>0)c.add('sz'+SET.size)}
 applySet();
 const phraseKey=o=>o.say.nl+'|'+o.say.en;
-const slim=o=>({icon:o.icon,col:o.col,label:o.label,say:o.say,note:o.note,tel:o.tel,init:o.init});
+const slim=o=>({rel:o.rel,icon:o.icon,col:o.col,label:o.label,say:o.say,note:o.note,tel:o.tel,init:o.init});
 const getFav=()=>ls.get('elles.fav',[]), getHist=()=>ls.get('elles.hist',[]);
 const isFav=o=>getFav().some(x=>phraseKey(x)===phraseKey(o));
 function favToggle(o){let f=getFav();const k=phraseKey(o);f=f.some(x=>phraseKey(x)===k)?f.filter(x=>phraseKey(x)!==k):[slim(o),...f].slice(0,8);ls.set('elles.fav',f)}
@@ -900,7 +902,7 @@ const $=s=>document.querySelector(s);
 function tile(o,col,cls=''){
   const c=o.col||col;
   const id=reg(Object.assign({},o,{col:c}));
-  return `<button class="tile ${cls}" data-i="${id}" style="${grad(c)}"><span class="ico">${o.init?`<span class="init">${o.init}</span>`:ico(o.icon)}</span><span class="lbl">${pick(o.label,lang)}</span></button>`;
+  return `<button class="tile ${cls}" data-i="${id}" style="${grad(c)}"><span class="ico">${o.init?`<span class="init">${o.init}</span>`:ico(o.icon)}</span><span class="lbl">${pick(o.label,lang)}${o.rel?`<small>${pick(o.rel,lang)}</small>`:''}</span></button>`;
 }
 function scaleTiles(){
   const cs=['#34c759','#5bd25a','#8fd94a','#c4d93a','#f0cd2c','#ffb21f','#ff9317','#ff7022','#ff4d2e','#ee2a34','#c8102e'];
