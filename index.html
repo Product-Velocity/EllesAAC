@@ -277,6 +277,33 @@ button{touch-action:manipulation;-webkit-user-select:none;user-select:none}
 .stline svg{flex:none;width:34px;height:34px;color:var(--accent)}
 .stbtn{display:flex;align-items:center;justify-content:center;gap:12px;width:100%;height:72px;border-radius:36px;margin:6px 0 12px;font-size:clamp(20px,5.4vw,26px);font-weight:850;background:linear-gradient(145deg,#ff6b5e,#e01e1e);color:#fff}
 .stbtn svg{width:30px;height:30px}
+
+/* settings: left-hand rail, text size, repeat bar, favourites row */
+html{--zm:1}html.sz1{--zm:1.15}html.sz2{--zm:1.32}
+.lbl,.rowi,.stline span,.pmsum,.lrow .tx,.sec,.disc,.med-n,.med-k,.act span,.lockp,.repbar span{zoom:var(--zm)}
+.sz1 .home .tile .lbl{zoom:1.05}.sz2 .home .tile .lbl{zoom:1.05}
+.sz1 .dbtn{height:96px}.sz2 .dbtn{height:108px}
+.dhome{display:none}
+.lefty .dock{left:0;right:auto;justify-content:flex-start;padding:8px 0 calc(8px + env(safe-area-inset-bottom)) 8px}
+.lefty .dock-in{grid-template-columns:1fr;width:104px;max-width:none;padding:6px;border-radius:34px;gap:6px}
+.lefty .dbtn{height:74px;border-radius:26px;font-size:15px}
+.lefty.sz1 .dbtn{height:82px}.lefty.sz2 .dbtn{height:90px}
+.lefty .dhome{display:flex}
+.lefty #main{margin-left:120px;margin-right:0;max-width:none;padding-left:8px}
+.lefty .ov-bar{flex-direction:row-reverse}
+.lefty body{padding-bottom:30px}
+.repbar{display:flex;align-items:center;gap:12px;width:100%;height:68px;padding:0 20px;border-radius:34px;margin-bottom:14px;background:var(--glass-b);border:1px solid var(--line);box-shadow:var(--shadow);font-size:20px;font-weight:800;text-align:left}
+.repbar svg{flex:none;width:30px;height:30px;color:var(--accent)}
+.repbar span{min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.favrow{display:flex;gap:12px;overflow-x:auto;padding:2px 2px 14px;margin:0 -2px 6px;scroll-snap-type:x proximity;-webkit-overflow-scrolling:touch}
+.favrow .tile{flex:0 0 auto;min-width:150px;max-width:210px;min-height:104px;flex-direction:row;gap:12px;padding:12px 16px;scroll-snap-align:start;text-align:left}
+.favrow .tile .ico{width:52px;height:52px;border-radius:17px}.favrow .tile .ico svg{width:32px;height:32px}
+.favrow .tile .lbl{font-size:19px;font-weight:750}
+.favsec{margin:4px 4px 8px}
+.favbtn{display:flex;align-items:center;justify-content:center;gap:10px;height:60px;border-radius:30px;margin-top:10px;padding:0 24px;font-size:20px;font-weight:800;background:var(--glass-b);color:var(--ink);border:1px solid var(--line);align-self:center}
+.favbtn svg{width:26px;height:26px}.favbtn.on svg{fill:#ffb21f;color:#ffb21f}
+@media (min-width:700px) and (orientation:portrait){.has-fav .grid.home{grid-auto-rows:max(140px,calc((100dvh - 375px - 160px) / 3))}.lefty #main{margin-left:140px}.lefty .dock-in{width:118px}}
+@media (min-width:900px) and (orientation:landscape){.has-fav .grid.home{grid-auto-rows:max(150px,calc((100dvh - 365px - 160px) / 2))}.lefty #main{margin-left:140px}.lefty .dock-in{width:118px}}
 </style>
 </head>
 <body>
@@ -332,6 +359,18 @@ const UI={
   staffTitle:T('Voor zorgverleners','For healthcare staff','Para el personal sanitario'),
   staffMap:T('Pijnkaart: laat zien waar het pijn doet','Pain map: shows where it hurts','Mapa del dolor: muestra dónde duele'),
   staffTap:T('Tik op een zin om hem hardop te laten spreken.','Tap a sentence to have it spoken aloud.','Toca una frase para que se diga en voz alta.'),
+  repeat:T('Herhaal','Repeat','Repetir'),
+  favTitle:T('Mijn favorieten en recent','My favourites and recent','Mis favoritos y recientes'),
+  favAdd:T('Favoriet','Favourite','Favorito'), favOn:T('Favoriet ✓','Favourite ✓','Favorito ✓'),
+  setTitle:T('Instellingen','Settings','Ajustes'),
+  setLeft:T('Linkerhand-modus','Left-hand mode','Modo mano izquierda'),
+  setLeftD:T('Zet Ja / Nee / Hulp en Home aan de linkerkant.','Puts Yes / No / Help and Home on the left side.','Pone Sí / No / Ayuda e Inicio en el lado izquierdo.'),
+  setSize:T('Tekstgrootte','Text size','Tamaño del texto'),
+  setSizeD:T('Grotere tekst en grotere knoppen.','Larger text and bigger buttons.','Texto más grande y botones más grandes.'),
+  off:T('Uit','Off','No'), on:T('Aan','On','Sí'),
+  sz0:T('Normaal','Normal','Normal'), sz1:T('Groot','Large','Grande'), sz2:T('Extra groot','Extra large','Muy grande'),
+  setClear:T('Wis recente en favorieten','Clear recent and favourites','Borrar recientes y favoritos'),
+  setClearAsk:T('Recente zinnen en favorieten wissen?','Clear recent phrases and favourites?','¿Borrar frases recientes y favoritos?'),
   disc:T('Samenvatting uit het medisch dossier. Controleer altijd met de behandelend arts.','Summary of the medical record. Always confirm with the treating doctor.','Resumen del historial médico. Confirma siempre con el médico tratante.'),
 };
 
@@ -413,6 +452,9 @@ const I={
   book:'<path d="M5 4h10a3 3 0 0 1 3 3v13H8a3 3 0 0 1-3-3V4z"/><path d="M5 17a3 3 0 0 1 3-3h10"/>',
   turnl:'<path d="M9 14 4 9l5-5"/><path d="M4 9h10a6 6 0 0 1 6 6v4"/>',
   turnr:'<path d="M15 14l5-5-5-5"/><path d="M20 9H10a6 6 0 0 0-6 6v4"/>',
+  star:'<path d="M12 3l2.700 5.600 6.100.9-4.400 4.300 1 6.100L12 17l-5.400 2.900 1-6.100L3.200 9.500l6.100-.9z"/>',
+  repeat:'<path d="M17 2l4 4-4 4"/><path d="M3 11V9a3 3 0 0 1 3-3h15"/><path d="M7 22l-4-4 4-4"/><path d="M21 13v2a3 3 0 0 1-3 3H3"/>',
+  sliders:'<path d="M4 7h10M18 7h2M4 17h2M10 17h10"/><circle cx="16" cy="7" r="2"/><circle cx="8" cy="17" r="2"/>',
   home:'<path d="M3 11l9-8 9 8"/><path d="M5 10v10h5v-6h4v6h5V10"/>',
   poop:'<path d="M12 3c1.500 1 2 2.500 1 4"/><path d="M8 7h8c1.500 0 2.500 1 2.500 2.500S17.500 12 16 12H8c-1.500 0-2.500-1-2.500-2.500S6.500 7 8 7z"/><path d="M5.500 12h13c1.500 0 2.500 1.200 2.500 3s-1 3-2.500 3h-13C4 18 3 16.800 3 15s1-3 2.500-3z"/><path d="M3 21h18"/>',
   lock:'<rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/>',
@@ -628,6 +670,7 @@ const ABOUT=[
   it('question',T('Niet raden','Don\'t guess','No adivines'),T('Raad alsjeblieft niet. Stel ja/nee-vragen.','Please don\'t guess. Ask yes/no questions.','Por favor, no adivines. Haz preguntas de sí o no.')),
   it('id',T('Mijn naam','My name','Mi nombre'),T('Mijn naam is Elles.','My name is Elles.','Me llamo Elles.')),
   it('phone',T('Mijn man: Ashu','My husband: Ashu','Mi marido: Ashu'),T('Mijn man heet Ashu.','My husband is Ashu.','Mi marido se llama Ashu.'),{tel:true}),
+  it('sliders',T('Instellingen','Settings','Ajustes'),T('Instellingen','Settings','Ajustes'),{go:'settings',col:COL.gray}),
   it('book',T('Mijn verhaal','My story','Mi historia'),T('Mijn verhaal','My story','Mi historia'),{go:'story',col:COL.indigo}),
   it('medical',T('Medische info','Medical info','Info médica'),T('Medische informatie','Medical information','Información médica'),{go:'info'}),
 ];
@@ -722,7 +765,18 @@ function speak(text,l){
 }
 
 /* ---------- rendering ---------- */
-let REG={},uid=0,infoLang=null;
+let REG={},uid=0,infoLang=null,LAST=null;
+const ls={get(k,d){try{const v=JSON.parse(localStorage.getItem(k));return v==null?d:v}catch(e){return d}},set(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}}};
+let SET=Object.assign({left:0,size:0},ls.get('elles.set',{}));
+function applySet(){const c=document.documentElement.classList;c.toggle('lefty',!!SET.left);c.remove('sz1','sz2');if(SET.size>0)c.add('sz'+SET.size)}
+applySet();
+const phraseKey=o=>o.say.nl+'|'+o.say.en;
+const slim=o=>({icon:o.icon,col:o.col,label:o.label,say:o.say,note:o.note,tel:o.tel});
+const getFav=()=>ls.get('elles.fav',[]), getHist=()=>ls.get('elles.hist',[]);
+const isFav=o=>getFav().some(x=>phraseKey(x)===phraseKey(o));
+function favToggle(o){let f=getFav();const k=phraseKey(o);f=f.some(x=>phraseKey(x)===k)?f.filter(x=>phraseKey(x)!==k):[slim(o),...f].slice(0,8);ls.set('elles.fav',f)}
+function histAdd(o){const k=phraseKey(o);const hs=getHist().filter(x=>phraseKey(x)!==k);hs.unshift(slim(o));ls.set('elles.hist',hs.slice(0,12))}
+function favItems(){const f=getFav(),ks=new Set(f.map(phraseKey));return [...f,...getHist().filter(x=>!ks.has(phraseKey(x)))].slice(0,6)}
 const reg=o=>{const id='i'+(++uid);REG[id]=o;return id};
 const grad=c=>`--c1:${c[0]};--c2:${c[1]}`;
 const $=s=>document.querySelector(s);
@@ -737,7 +791,7 @@ function scaleTiles(){
   let h='<div class="grid nums">';
   for(let n=0;n<=10;n++){
     const c=[cs[n],cs[n]];
-    const id=reg({icon:'bolt',col:c,label:T(String(n),String(n),String(n)),say:T(`Mijn pijn is ${n} op 10.`,`My pain is ${n} out of 10.`,`Mi dolor es ${n} de 10.`)});
+    const id=reg({nohist:1,icon:'bolt',col:c,label:T(String(n),String(n),String(n)),say:T(`Mijn pijn is ${n} op 10.`,`My pain is ${n} out of 10.`,`Mi dolor es ${n} de 10.`)});
     h+=`<button class="tile num" data-i="${id}" style="${grad(c)}"><span class="lbl">${n}</span></button>`;
   }
   return h+'</div>';
@@ -763,6 +817,7 @@ const CATS_EXTRA={
   about:{icon:'heart',col:COL.slate,title:T('Over Elles','About Elles','Sobre Elles')},
   info:{icon:'medical',col:COL.slate,title:T('Medische informatie','Medical information','Información médica')},
   story:{icon:'book',col:COL.indigo,title:T('Mijn verhaal','My story','Mi historia')},
+  settings:{icon:'sliders',col:COL.gray,title:T('Instellingen','Settings','Ajustes')},
   painmap:{icon:'bolt',col:COL.red,title:T('Pijnkaart','Pain map','Mapa del dolor')},
   staff:{icon:'medical',col:COL.teal,title:T('Voor zorgverleners','For healthcare staff','Para el personal sanitario')},
 };
@@ -782,7 +837,7 @@ function medHTML(){
   if(!VAULT_OPEN)h+=lockCard();
   h+='<div class="meds">'+MEDS.map(m=>{
     const acts=MEDACT.map(a=>{
-      const id=reg({icon:a.icon,col:a.c,label:T(pick(m.name,'nl')+' · '+a.lab.nl,pick(m.name,'en')+' · '+a.lab.en,pick(m.name,'es')+' · '+a.lab.es),say:a.say(m.name),note:'medNote'});
+      const id=reg({icon:a.icon,col:a.c,label:T(pick(m.name,'nl')+' · '+a.lab.nl,pick(m.name,'en')+' · '+a.lab.en,pick(m.name,'es')+' · '+a.lab.es),say:a.say(m.name),note:'medNote',nohist:1});
       return `<button class="act" data-i="${id}" style="${grad(a.c)}">${ico(a.icon)}<span>${pick(a.lab,lang)}</span></button>`;
     }).join('');
     return `<div class="med"><div class="med-h"><span class="chip" style="${grad(m.c)}">${ico('pill')}</span><div><div class="med-n">${pick(m.name,lang)}</div><div class="med-k">${pick(m.kind,lang)}</div></div></div><div class="acts">${acts}</div></div>`;
@@ -882,6 +937,23 @@ function staffHTML(){
   else h+=lockCard();
   return h;
 }
+function settingsHTML(){
+  const c=CATS_EXTRA.settings;
+  const seg=(key,opts)=>`<div class="tabs"><div class="seg">${opts.map(([v,lab])=>`<button data-set="${key}" data-v="${v}" aria-pressed="${+SET[key]===v}">${pick(lab,lang)}</button>`).join('')}</div></div>`;
+  const card=(ic,t,d,body)=>`<section class="card"><h3><span class="chip" style="${grad(COL.slate)}">${ico(ic)}</span>${pick(t,lang)}</h3><p class="lockp">${pick(d,lang)}</p>${body}</section>`;
+  return pageTitle(c.icon,c.col,pick(c.title,lang))
+    +card('hello',UI.setLeft,UI.setLeftD,seg('left',[[0,UI.off],[1,UI.on]]))
+    +card('chat',UI.setSize,UI.setSizeD,seg('size',[[0,UI.sz0],[1,UI.sz1],[2,UI.sz2]]))
+    +`<button class="lockbtn" data-clrhist="1">${ico('x')}<span>${pick(UI.setClear,lang)}</span></button>`;
+}
+function repeatBar(){
+  if(!LAST)return '';
+  return `<button class="repbar" data-rep="1">${ico('repeat')}<span>${pick(UI.repeat,lang)}: ${pick(LAST.label,lang)}</span></button>`;
+}
+function favRowHTML(){
+  const f=favItems();if(!f.length)return '';
+  return `<h2 class="sec favsec">${pick(UI.favTitle,lang)}</h2><div class="favrow">${f.map(o=>tile(o,o.col||COL.blue,'fav')).join('')}</div>`;
+}
 function aboutHTML(){
   const c=CATS_EXTRA.about;
   return pageTitle(c.icon,c.col,pick(c.title,lang))+`<div class="grid">${ABOUT.map(o=>tile(o,o.go?COL.slate:COL.slate)).join('')}</div>`;
@@ -900,10 +972,11 @@ function infoHTML(key='info'){
 
 function dockHTML(){
   const mk=(key,icon,col,say,extra={})=>{
-    const id=reg(Object.assign({icon,col,label:UI[key],say},extra));
+    const id=reg(Object.assign({icon,col,label:UI[key],say,nohist:1},extra));
     return `<button class="dbtn" data-i="${id}" style="${grad(col)}">${ico(icon)}<span>${pick(UI[key],lang)}</span></button>`;
   };
-  return mk('yes','check',COL.green,T('Ja','Yes','Sí'))+
+  const hm=location.hash?`<button class="dbtn dhome" id="dhome" style="${grad(COL.blue)}">${ico('home')}<span>${pick(UI.home,lang)}</span></button>`:'';
+  return hm+mk('yes','check',COL.green,T('Ja','Yes','Sí'))+
          mk('no','cross',COL.red,T('Nee','No','No'))+
          mk('maybe','question',COL.gray,T('Ik weet het niet.','I don\'t know.','No lo sé.'))+
          mk('help','sos',['#ff453a','#b3121a'],T('Help, alsjeblieft! Ik heb hulp nodig.','Help, please! I need help.','¡Ayuda, por favor! Necesito ayuda.'),{tel:true});
@@ -913,11 +986,14 @@ function render(){
   REG={};uid=0;
   const id=(location.hash||'').slice(1);
   let h;
-  if(!id||(!CATS[id]&&!['med','about','info','story','painmap','staff'].includes(id))){h=homeHTML();document.body.classList.remove('show-back')}
+  const isHome=!id||(!CATS[id]&&!CATS_EXTRA[id]);
+  if(!id||(!CATS[id]&&!['med','about','info','story','painmap','staff','settings'].includes(id))){h=homeHTML();document.body.classList.remove('show-back')}
   else{
     document.body.classList.add('show-back');
-    h=id==='med'?medHTML():id==='about'?aboutHTML():id==='info'||id==='story'?infoHTML(id):id==='painmap'?painmapHTML():id==='staff'?staffHTML():catHTML(id);
+    h=id==='med'?medHTML():id==='about'?aboutHTML():id==='info'||id==='story'?infoHTML(id):id==='painmap'?painmapHTML():id==='staff'?staffHTML():id==='settings'?settingsHTML():catHTML(id);
   }
+  if(isHome)h=`<div id="repslot">${repeatBar()}</div><div id="favslot">${favRowHTML()}</div>`+h;else if(CATS[id])h=`<div id="repslot">${repeatBar()}</div>`+h;
+  document.body.classList.toggle('has-fav',isHome&&!!favItems().length);
   $('#main').innerHTML=h;
   $('#dock').innerHTML=dockHTML();
   $('#back').innerHTML=ico('chevron')+`<span>${pick(UI.back,lang)}</span>`;
@@ -932,11 +1008,13 @@ function openOv(o){
   const order=[lang,...LANGS.filter(l=>l!==lang)];
   const c=o.col||COL.blue;
   const ov=$('#ov');
+  if(!o.nohist){LAST=o;histAdd(o);const rs=$('#repslot'),fs=$('#favslot');if(rs)rs.innerHTML=repeatBar();if(fs){fs.innerHTML=favRowHTML();document.body.classList.toggle('has-fav',!!favItems().length)}}
   ov.style.cssText=grad(c);
   ov.innerHTML=`<div class="ov-bar"><button class="ov-close" id="ovx">${ico('x')}<span>${pick(UI.close,lang)}</span></button><button class="ov-close" id="ovh">${ico('home')}<span>${pick(UI.home,lang)}</span></button></div>
    <div class="ov-card"><div class="ov-ico">${ico(o.icon)}</div>`+
    order.map((l,i)=>`<button class="lrow r${i?1:0}" data-sp="${l}"><span class="lc">${l.toUpperCase()}</span><span class="tx">${o.say[l]}</span><span class="sp">${ico('speaker')}</span></button>`).join('')+
    (o.tel?`<a class="call" href="tel:${PHONE}">${ico('phone')}<span>${pick(UI.call,lang)} ${PHONE_SHOW}</span></a>`:'')+
+   (o.nohist?'':`<button class="favbtn${isFav(o)?' on':''}" data-fav="1">${ico('star')}<span>${pick(isFav(o)?UI.favOn:UI.favAdd,lang)}</span></button>`)+
    (o.note?`<div class="ov-note">${LANGS.map(l=>UI[o.note][l]).join(' · ')}</div>`:'')+
    `<div class="ov-note" id="vn"></div></div>`;
   ov._o=o;
@@ -989,10 +1067,15 @@ document.addEventListener('click',e=>{
   if(t.dataset.sp){const o=$('#ov')._o;speak(o.say[t.dataset.sp],t.dataset.sp);return}
   if(t.dataset.l&&t.parentElement.id==='seg'){lang=t.dataset.l;infoLang=null;try{localStorage.setItem('elles.lang',lang)}catch(_){}
     const y=window.scrollY;render();window.scrollTo(0,y);return}
+  if(t.id==='dhome'){location.hash='';return}
+  if(t.dataset.rep){if(LAST)openOv(LAST);return}
+  if(t.dataset.fav){const o=$('#ov')._o;favToggle(o);const on=isFav(o);const fs=$('#favslot');if(fs){fs.innerHTML=favRowHTML();document.body.classList.toggle('has-fav',!!favItems().length)}t.classList.toggle('on',on);t.querySelector('span').textContent=pick(on?UI.favOn:UI.favAdd,lang);return}
+  if(t.dataset.set){SET[t.dataset.set]=+t.dataset.v;ls.set('elles.set',SET);applySet();const y=window.scrollY;render();window.scrollTo(0,y);return}
+  if(t.dataset.clrhist){if(confirm(pick(UI.setClearAsk,lang))){ls.set('elles.fav',[]);ls.set('elles.hist',[]);LAST=null}return}
   if(t.dataset.pv){pmView=t.dataset.pv;pmRefresh();return}
   if(t.dataset.pc){pmSel.clear();pmRefresh();return}
-  if(t.dataset.ps){openOv({icon:'bolt',col:COL.red,say:pmText(null)});return}
-  if(t.dataset.pn!==undefined){openOv({icon:'bolt',col:COL.red,say:pmText(+t.dataset.pn)});return}
+  if(t.dataset.ps){openOv({icon:'bolt',col:COL.red,say:pmText(null),nohist:1});return}
+  if(t.dataset.pn!==undefined){openOv({icon:'bolt',col:COL.red,say:pmText(+t.dataset.pn),nohist:1});return}
   if(t.dataset.sl){staffLang=t.dataset.sl;const y=window.scrollY;render();window.scrollTo(0,y);return}
   if(t.dataset.ss){speak(STAFF[+t.dataset.ss][1][staffLang],staffLang);return}
   if(t.dataset.il){infoLang=t.dataset.il;const y=window.scrollY;render();window.scrollTo(0,y);return}
