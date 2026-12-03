@@ -335,6 +335,39 @@ html{--zm:1}html.sz1{--zm:1.15}html.sz2{--zm:1.32}
 .nk{height:clamp(64px,9.5vh,104px);border-radius:28px;font-size:clamp(36px,10vw,48px);font-weight:800;background:var(--glass-b);border:1px solid var(--line);box-shadow:var(--shadow);display:grid;place-items:center;transition:transform .1s}
 .nk:active{transform:scale(.95)}.nk svg{width:40px;height:40px}
 .numacts{display:grid;grid-template-columns:1fr 1fr;gap:10px;max-width:520px;margin:0 auto 18px}.numacts .pmbtn{min-width:0;height:68px;font-size:18px;padding:0 8px}
+
+/* practice */
+.homebars{display:flex;gap:10px;margin-bottom:14px}
+.homebars .datebar{flex:1;min-width:0;margin:0;height:64px;font-size:16px;line-height:1.15;padding:0 14px;gap:8px}
+.homebars .datebar span{white-space:normal}.homebars .datebar svg{width:26px;height:26px;flex:none}
+.practbar{flex:none;display:flex;align-items:center;gap:10px;height:64px;padding:0 20px;border-radius:32px;background:linear-gradient(145deg,#4cd964,#1fa84a);color:#fff;font-size:20px;font-weight:850;box-shadow:var(--shadow)}
+.practbar svg{width:28px;height:28px}
+.ov-btns{display:flex;gap:10px;flex-wrap:wrap;justify-content:center;margin-top:10px}.ov-btns .favbtn{margin-top:0}
+.favbtn.pa.on{color:#1fa84a}.favbtn.pa.on svg{fill:none;color:#1fa84a}
+.prstart{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px;width:100%;min-height:120px;border-radius:36px;margin:6px 0 16px;background:linear-gradient(145deg,#4cd964,#1fa84a);color:#fff;font-size:clamp(28px,7vw,36px);font-weight:900;box-shadow:var(--shadow)}
+.prstart small{font-size:clamp(16px,4vw,20px);font-weight:600;opacity:.92}
+.prrow{display:flex;align-items:center;gap:12px;padding:14px 16px;border-radius:22px;margin-bottom:8px;background:var(--glass-b);border:1px solid var(--line);font-size:clamp(20px,5vw,26px);font-weight:700}
+.prrow span{flex:1;min-width:0}.prrow button{flex:none;width:52px;height:52px;border-radius:26px;display:grid;place-items:center;background:var(--glass);border:1px solid var(--line);color:var(--ink2)}
+.prrow svg{width:26px;height:26px}
+.prtop{display:flex;align-items:center;gap:12px;margin-bottom:12px;font-size:18px;font-weight:800;color:var(--ink2)}
+.prtime{flex:1;height:10px;border-radius:5px;background:var(--glass-b);overflow:hidden}.prtime i{display:block;height:100%;background:linear-gradient(90deg,#4cd964,#1fa84a);border-radius:5px}
+.prcard{text-align:center;padding:22px 16px;margin-bottom:14px}
+.prtxt{font-size:clamp(40px,11vw,64px);font-weight:900;line-height:1.1;letter-spacing:-.02em;overflow-wrap:anywhere}
+.prfull{margin-top:8px;font-size:clamp(18px,4.6vw,24px);font-weight:600;color:var(--ink2)}
+.prsteps{display:flex;justify-content:center;gap:8px;margin-top:14px}.prsteps i{width:14px;height:14px;border-radius:7px;background:var(--glass-b);border:1px solid var(--line)}.prsteps i.on{background:#1fa84a;border-color:#1fa84a}
+.pdots{display:flex;justify-content:center;gap:14px;margin-top:16px;min-height:30px}
+.pdots i{width:26px;height:26px;border-radius:13px;background:var(--glass-b);border:3px solid #c9ccd6;transition:all .15s}
+.pdots i.on{background:#ff8a00;border-color:#ff8a00;transform:scale(1.25)}
+.prbtns{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:10px}
+.prbtn{display:flex;align-items:center;justify-content:center;gap:10px;min-height:76px;padding:6px 10px;border-radius:38px;font-size:clamp(20px,5vw,26px);font-weight:850;background:var(--glass-b);border:1px solid var(--line);box-shadow:var(--shadow);text-align:center}
+.prbtn svg{width:30px;height:30px;flex:none}
+.prbtn.big{grid-column:1/-1;min-height:100px;font-size:clamp(28px,7vw,38px);background:linear-gradient(145deg,#ffb340,#ff8a00);color:#fff;border:0}
+.prbtn.good{background:linear-gradient(145deg,#4cd964,#1fa84a);color:#fff;border:0}
+.prbtn.dis{opacity:.45;pointer-events:none}
+.prmsg{text-align:center;min-height:34px;font-size:24px;font-weight:800;color:#1fa84a;margin:4px 0 8px}
+.prbar{height:8px;border-radius:4px;background:var(--glass-b);margin:0 0 10px;overflow:hidden;visibility:hidden}.prbar i{display:block;height:100%;width:0;background:#ff8a00}
+.prbar.run{visibility:visible}.prbar.run i{width:100%}
+.prend{text-align:center;padding:28px 18px}.prend .big{font-size:clamp(44px,12vw,68px);font-weight:900}.prend p{font-size:clamp(20px,5vw,26px);color:var(--ink2);font-weight:600}
 </style>
 </head>
 <body>
@@ -403,6 +436,22 @@ const UI={
   sz0:T('Normaal','Normal','Normal'), sz1:T('Groot','Large','Grande'), sz2:T('Extra groot','Extra large','Muy grande'),
   setClear:T('Wis recente en favorieten','Clear recent and favourites','Borrar recientes y favoritos'),
   setClearAsk:T('Recente zinnen en favorieten wissen?','Clear recent phrases and favourites?','¿Borrar frases recientes y favoritos?'),
+  prTitle:T('Oefenen','Practice','Practicar'),
+  prStart:T('Start oefenen','Start practice','Empezar'),
+  prInfo:T('Korte sessie, ongeveer 5 tot 10 minuten.','A short session, about 5 to 10 minutes.','Sesión corta, unos 5 a 10 minutos.'),
+  prListen:T('Luister','Listen','Escuchar'), prSlow:T('Langzaam','Slow','Despacio'), prYou:T('Nu jij','Now you','Ahora tú'),
+  prMine:T('Luister naar mij','Hear myself','Escucharme'), prOk:T('Gelukt','Got it','Lo logré'), prAgain:T('Nog een keer','Again','Otra vez'),
+  prNext:T('Volgende','Next','Siguiente'), prFull:T('Hele zin','Whole phrase','Frase entera'), prEnd:T('Stoppen','Stop','Terminar'),
+  prGreat:T('Goed gedaan!','Well done!','¡Muy bien!'),
+  prRest:T('Genoeg voor nu. Even rusten en iets drinken.','Enough for now. Take a rest and a drink.','Suficiente por ahora. Descansa y bebe algo.'),
+  prDone:T('zinnen geoefend','phrases practised','frases practicadas'),
+  prRec:T('Neem mijn stem op','Record my voice','Grabar mi voz'), prRecD:T('Je hoort jezelf terug. De opname blijft alleen op de iPad.','You hear yourself back. The recording stays on this iPad only.','Te escuchas después. La grabación se queda solo en este iPad.'),
+  prMy:T('Mijn oefenzinnen','My practice phrases','Mis frases'), prHowAdd:T('Voeg zinnen toe met de knop "Oefenen +" bij elke zin.','Add phrases with the "Practice +" button on any phrase.','Añade frases con el botón "Practicar +" en cada frase.'),
+  prAdd:T('Oefenen +','Practice +','Practicar +'), prOn:T('Oefenen ✓','Practice ✓','Practicar ✓'),
+  prLangL:T('Taal om te oefenen','Language to practise','Idioma para practicar'), prLast:T('Laatste keer','Last time','Última vez'),
+  prNoMic:T('Geen microfoon beschikbaar.','No microphone available.','Micrófono no disponible.'),
+  prPraise:[T('Goed zo!','Good!','¡Bien!'),T('Mooi!','Nice!','¡Genial!'),T('Super!','Great!','¡Estupendo!'),T('Zo kan het!','That is it!','¡Así es!')],
+  prHint:T('1. Luister  2. Nu jij','1. Listen  2. Now you','1. Escucha  2. Ahora tú'),
   todayTitle:T('Vandaag','Today','Hoy'),
   numTitle:T('Cijfers','Numbers','Números'),
   numSay:T('Zeg het getal','Say the number','Decir el número'),
@@ -772,6 +821,19 @@ CATS.family={icon:'heart',col:ROSE,title:T('Familie','Family','Familia'),section
     it('chat',T('Praat tegen me','Talk to me','Háblame'),T('Praat gerust tegen me. Ik versta alles.','Feel free to talk to me. I understand everything.','Háblame con confianza. Lo entiendo todo.')),
   ]},
 ]};
+
+const STARTER=[
+  it('hello',T('Hallo','Hello','Hola'),T('Hallo.','Hello.','Hola.')),
+  it('heart',T('Dank je','Thank you','Gracias'),T('Dank je wel.','Thank you.','Gracias.')),
+  it('water',T('Dorst','Thirsty','Sed'),T('Ik heb dorst.','I am thirsty.','Tengo sed.')),
+  it('food',T('Honger','Hungry','Hambre'),T('Ik heb honger.','I am hungry.','Tengo hambre.')),
+  it('tired',T('Moe','Tired','Cansada'),T('Ik ben moe.','I am tired.','Estoy cansada.')),
+  it('heart',T('Ik hou van je','I love you','Te quiero'),T('Ik hou van je.','I love you.','Te quiero.')),
+  it('sunrise',T('Goedemorgen','Good morning','Buenos días'),T('Goedemorgen.','Good morning.','Buenos días.')),
+  it('water',T('Water, alsjeblieft','Water, please','Agua, por favor'),T('Mag ik water, alsjeblieft?','Could I have water, please?','¿Me das agua, por favor?')),
+  it('bolt',T('Pijn','Pain','Dolor'),T('Ik heb pijn.','I am in pain.','Tengo dolor.')),
+  it('sos',T('Help me','Help me','Ayúdame'),T('Help me alsjeblieft.','Please help me.','Ayúdame, por favor.')),
+];
 const HOME=['hello','food','bathroom','feel','health','med','sleep','need','ask','family','friends','about'];
 
 /* MEDS and INFO live in the encrypted vault (see tools/vault.mjs) */
@@ -882,13 +944,13 @@ function unlockTTS(){
 }
 ['touchstart','pointerdown','click'].forEach(ev=>document.addEventListener(ev,unlockTTS,{passive:true}));
 if(hasTTS){try{speechSynthesis.getVoices();speechSynthesis.addEventListener('voiceschanged',()=>{})}catch(e){}}
-function speak(text,l){
+function speak(text,l,rate){
   if(!hasTTS)return;
   const ss=speechSynthesis;
   const run=()=>{
     try{
       const u=new SpeechSynthesisUtterance(text);
-      u.lang=CODE[l];u.rate=.9;u.volume=1;
+      u.lang=CODE[l];u.rate=rate||.9;u.volume=1;
       const v=voiceFor(l);if(v)u.voice=v;
       window.__utt=u; /* keep a reference: Safari may drop it otherwise */
       try{ss.resume()}catch(e){}
@@ -944,7 +1006,7 @@ function pageTitle(icon,col,title){
 }
 
 function homeHTML(){
-  return `<button class="datebar" data-go="today">${ico('calendar')}<span>${dateShort(lang)}</span></button><div class="grid home">`+HOME.map(id=>{
+  return `<div class="homebars"><button class="datebar" data-go="today">${ico('calendar')}<span>${dateShort(lang)}</span></button><button class="practbar" data-go="practice">${ico('speaker')}<span>${pick(UI.prTitle,lang)}</span></button></div><div class="grid home">`+HOME.map(id=>{
     const c=cat(id);
     return `<button class="tile" data-go="${id}" style="${grad(c.col)}"><span class="ico">${ico(c.icon)}</span><span class="lbl">${pick(c.title,lang)}</span></button>`;
   }).join('')+'</div>';
@@ -956,6 +1018,8 @@ const CATS_EXTRA={
   story:{icon:'book',col:COL.indigo,title:T('Mijn verhaal','My story','Mi historia')},
   settings:{icon:'sliders',col:COL.gray,title:T('Instellingen','Settings','Ajustes')},
   today:{icon:'calendar',col:COL.orange,title:T('Vandaag','Today','Hoy')},
+  practice:{icon:'speaker',col:COL.green,title:T('Oefenen','Practice','Practicar')},
+  practicerun:{icon:'speaker',col:COL.green,title:T('Oefenen','Practice','Practicar')},
   numpad:{icon:'plus',col:COL.indigo,title:T('Cijfers','Numbers','Números')},
   painmap:{icon:'bolt',col:COL.red,title:T('Pijnkaart','Pain map','Mapa del dolor')},
   staff:{icon:'medical',col:COL.teal,title:T('Voor zorgverleners','For healthcare staff','Para el personal sanitario')},
@@ -1145,6 +1209,110 @@ function todayHTML(){
   for(let i=1;i<=dim;i++)h+=`<span class="${i===n?'today':i<n?'past':''}">${i}</span>`;
   return h+'</div>';
 }
+
+/* ---------- practice (speech training) ---------- */
+const pset=()=>ls.get('elles.pset',null)||STARTER.slice(0,6).map(slim);
+const inPset=o=>pset().some(x=>phraseKey(x)===phraseKey(o));
+function psetToggle(o){let a=pset();const k=phraseKey(o);a=a.some(x=>phraseKey(x)===k)?a.filter(x=>phraseKey(x)!==k):[...a,slim(o)].slice(0,12);ls.set('elles.pset',a)}
+const plog=()=>ls.get('elles.plog',[]);
+let pLang='nl',PR=null,PRMAX=8*60*1000;
+const sylCount=t=>Math.max(1,(t.match(/[aeiouyàáâäèéêëìíîïòóôöùúûü]+/gi)||[]).length);
+function prChunks(text){
+  const w=text.split(/\s+/).filter(Boolean),out=[];
+  for(let k=0;k<w.length;k++)out.push(w.slice(w.length-1-k).join(' '));
+  return out;
+}
+function practiceHTML(){
+  const c=CATS_EXTRA.practice,l=lang,a=pset(),last=plog().slice(-1)[0];
+  let h=pageTitle(c.icon,c.col,pick(c.title,l));
+  h+=`<button class="prstart" data-pr="start">${pick(UI.prStart,l)}<small>${a.length} · ${pick(UI.prInfo,l)}</small></button>`;
+  if(last){const d=new Date(last.t);h+=`<p class="disc">${pick(UI.prLast,l)}: ${d.getDate()} ${MONTHS[l][d.getMonth()]}, ${last.done} ${pick(UI.prDone,l)}</p>`}
+  h+=`<h2 class="sec">${pick(UI.prLangL,l)}</h2><div class="tabs"><div class="seg">${LANGS.map(x=>`<button data-plang="${x}" aria-pressed="${x===pLang}">${x.toUpperCase()}</button>`).join('')}</div></div>`;
+  h+=`<h2 class="sec">${pick(UI.prRec,l)}</h2><div class="tabs"><div class="seg"><button data-prec="0" aria-pressed="${!ls.get('elles.prec',0)}">${pick(UI.off,l)}</button><button data-prec="1" aria-pressed="${!!ls.get('elles.prec',0)}">${pick(UI.on,l)}</button></div></div><p class="disc">${pick(UI.prRecD,l)}</p>`;
+  h+=`<h2 class="sec">${pick(UI.prMy,l)}</h2>`+a.map((o,i)=>`<div class="prrow"><span>${o.say[pLang]}</span><button data-prm="${i}" aria-label="x">${ico('x')}</button></div>`).join('');
+  h+=`<p class="disc">${pick(UI.prHowAdd,l)}</p>`;
+  return h;
+}
+function prCur(){const o=PR.items[PR.i];const text=o.say[pLang];const ch=prChunks(text);return{o,text,ch,cur:ch[Math.min(PR.c,ch.length-1)]}}
+function practiceRunHTML(){
+  if(!PR)return practiceHTML();
+  const l=lang;
+  if(PR.over){
+    return `<section class="card prend"><div class="big">${pick(UI.prGreat,l)}</div><p>${PR.done} ${pick(UI.prDone,l)}</p><p>${pick(UI.prRest,l)}</p></section>
+     <button class="prbtn good" style="width:100%" data-pr="close">${ico('check')}<span>OK</span></button>`;
+  }
+  const {text,ch,cur}=prCur(),syl=sylCount(cur),pct=Math.min(100,(Date.now()-PR.start)/PRMAX*100);
+  const dots=Array.from({length:syl},()=>'<i></i>').join('');
+  const steps=ch.length>1?`<div class="prsteps">${ch.map((_,i)=>`<i class="${i<=PR.c?'on':''}"></i>`).join('')}</div>`:'';
+  return `<div class="prtop"><span>${PR.i+1} / ${PR.items.length}</span><div class="prtime"><i style="width:${pct}%"></i></div><button class="back" style="display:flex;height:44px" data-pr="end">${pick(UI.prEnd,l)}</button></div>
+   <section class="card prcard"><div class="prtxt">${cur}</div>${ch.length>1&&PR.c<ch.length-1?`<div class="prfull">${text}</div>`:''}${steps}<div class="pdots" id="pdots">${dots}</div></section>
+   <div class="prmsg" id="prmsg">${PR.msg||''}</div><div class="prbar" id="prbar"><i></i></div>
+   <div class="prbtns">
+    <button class="prbtn" data-pr="listen">${ico('speaker')}<span>${pick(UI.prListen,l)}</span></button>
+    <button class="prbtn" data-pr="slow">${ico('hourglass')}<span>${pick(UI.prSlow,l)}</span></button>
+    <button class="prbtn big" id="pyou" data-pr="you">${ico('chat')}<span>${pick(UI.prYou,l)}</span></button>
+    ${PR.url?`<button class="prbtn" data-pr="mine" style="grid-column:1/-1">${ico('speaker')}<span>${pick(UI.prMine,l)}</span></button>`:''}
+    <button class="prbtn good" data-pr="ok">${ico('check')}<span>${pick(UI.prOk,l)}</span></button>
+    <button class="prbtn" data-pr="again">${ico('repeat')}<span>${pick(UI.prAgain,l)}</span></button>
+    ${ch.length>1&&PR.c<ch.length-1?`<button class="prbtn" data-pr="full">${ico('up')}<span>${pick(UI.prFull,l)}</span></button>`:''}
+    <button class="prbtn" data-pr="skip" ${ch.length>1&&PR.c<ch.length-1?'':'style="grid-column:1/-1"'}>${ico('turnr')}<span>${pick(UI.prNext,l)}</span></button>
+   </div>`;
+}
+const prRender=()=>{const m=$('#main');if(m){m.innerHTML=practiceRunHTML();window.scrollTo(0,0)}};
+function prFinish(){
+  if(!PR)return;
+  const log=plog();log.push({t:Date.now(),done:PR.done,ok:PR.ok});ls.set('elles.plog',log.slice(-30));
+  if(PR.url){try{URL.revokeObjectURL(PR.url)}catch(e){}}
+  PR.over=true;prRender();
+}
+function prAdvance(success){
+  if(success)PR.ok++;
+  const {ch}=prCur();
+  PR.msg='';if(PR.url){try{URL.revokeObjectURL(PR.url)}catch(e){}PR.url=null}
+  if(success&&PR.c<ch.length-1)PR.c++;
+  else if(success||PR.skipNow){PR.done++;PR.i++;PR.c=0;PR.skipNow=false;}
+  if(PR.i>=PR.items.length||Date.now()-PR.start>PRMAX){prFinish();return}
+  prRender();
+}
+async function prRecStart(){
+  if(!ls.get('elles.prec',0))return null;
+  try{
+    const st=await navigator.mediaDevices.getUserMedia({audio:true});
+    const mr=new MediaRecorder(st),parts=[];
+    mr.ondataavailable=e=>{if(e.data&&e.data.size)parts.push(e.data)};
+    const done=new Promise(r=>{mr.onstop=()=>{st.getTracks().forEach(t=>t.stop());r(new Blob(parts,{type:mr.mimeType||'audio/mp4'}))}});
+    mr.start();return{mr,done};
+  }catch(e){const m=$('#prmsg');if(m)m.textContent=pick(UI.prNoMic,lang);return null}
+}
+async function prYou(){
+  if(PR.busy)return;PR.busy=true;
+  try{if(hasTTS)speechSynthesis.cancel()}catch(e){}
+  const {cur}=prCur(),syl=sylCount(cur),dur=Math.max(3000,600+syl*650+1000);
+  const btn=$('#pyou'),bar=$('#prbar'),msg=$('#prmsg');
+  if(btn)btn.classList.add('dis');if(msg)msg.textContent='';
+  const rec=await prRecStart();
+  if(bar){bar.classList.remove('run');void bar.offsetWidth;bar.querySelector('i').style.transition=`width ${dur}ms linear`;bar.classList.add('run')}
+  document.querySelectorAll('#pdots i').forEach((d,i)=>{d.classList.remove('on');setTimeout(()=>d.classList.add('on'),400+i*650)});
+  await new Promise(r=>setTimeout(r,dur));
+  if(rec){rec.mr.stop();const blob=await rec.done;if(PR.url){try{URL.revokeObjectURL(PR.url)}catch(e){}}PR.url=URL.createObjectURL(blob)}
+  PR.busy=false;
+  PR.msg=pick(UI.prPraise[Math.floor(Math.random()*UI.prPraise.length)],lang);
+  if(PR&&!PR.over)prRender();
+}
+function prAct(a){
+  if(a==='start'){const items=pset();if(!items.length)return;PR={items,i:0,c:0,start:Date.now(),done:0,ok:0,url:null,msg:'',busy:false,over:false};location.hash='practicerun';return}
+  if(a==='close'){PR=null;location.hash='practice';return}
+  if(!PR)return;
+  if(a==='end'){prFinish();return}
+  if(a==='listen'){speak(prCur().cur,pLang);return}
+  if(a==='slow'){speak(prCur().cur,pLang,.5);return}
+  if(a==='you'){prYou();return}
+  if(a==='mine'){if(PR.url)try{new Audio(PR.url).play()}catch(e){}return}
+  if(a==='ok'){prAdvance(true);return}
+  if(a==='again'){PR.msg='';if(PR.url){try{URL.revokeObjectURL(PR.url)}catch(e){}PR.url=null}prRender();speak(prCur().cur,pLang);return}
+  if(a==='full'){PR.c=prCur().ch.length-1;prRender();return}
+  if(a==='skip'){PR.skipNow=true;prAdvance(false);return}
+}
 function aboutHTML(){
   const c=CATS_EXTRA.about;
   return pageTitle(c.icon,c.col,pick(c.title,lang))+`<div class="grid">${ABOUT.map(o=>tile(o,o.go?COL.slate:COL.slate)).join('')}</div>`;
@@ -1178,10 +1346,10 @@ function render(){
   const id=(location.hash||'').slice(1);
   let h;
   const isHome=!id||(!CATS[id]&&!CATS_EXTRA[id]);
-  if(!id||(!CATS[id]&&!['med','about','info','story','painmap','staff','settings','numpad','today'].includes(id))){h=homeHTML();document.body.classList.remove('show-back')}
+  if(!id||(!CATS[id]&&!['med','about','info','story','painmap','staff','settings','numpad','today','practice','practicerun'].includes(id))){h=homeHTML();document.body.classList.remove('show-back')}
   else{
     document.body.classList.add('show-back');
-    h=id==='med'?medHTML():id==='about'?aboutHTML():id==='info'||id==='story'?infoHTML(id):id==='painmap'?painmapHTML():id==='staff'?staffHTML():id==='settings'?settingsHTML():id==='numpad'?numpadHTML():id==='today'?todayHTML():catHTML(id);
+    h=id==='med'?medHTML():id==='about'?aboutHTML():id==='info'||id==='story'?infoHTML(id):id==='painmap'?painmapHTML():id==='staff'?staffHTML():id==='settings'?settingsHTML():id==='numpad'?numpadHTML():id==='today'?todayHTML():id==='practice'?practiceHTML():id==='practicerun'?practiceRunHTML():catHTML(id);
   }
   if(isHome)h=`<div id="repslot">${repeatBar()}</div><div id="favslot">${favRowHTML()}</div>`+h;else if(CATS[id])h=`<div id="repslot">${repeatBar()}</div>`+h;
   document.body.classList.toggle('has-fav',isHome&&!!favItems().length);
@@ -1205,7 +1373,7 @@ function openOv(o){
    <div class="ov-card"><div class="ov-ico">${o.init?`<span class="init">${o.init}</span>`:ico(o.icon)}</div>`+
    order.map((l,i)=>`<button class="lrow r${i?1:0}" data-sp="${l}"><span class="lc">${l.toUpperCase()}</span><span class="tx">${o.say[l]}</span><span class="sp">${ico('speaker')}</span></button>`).join('')+
    (o.tel?`<a class="call" href="tel:${PHONE}">${ico('phone')}<span>${pick(UI.call,lang)} ${PHONE_SHOW}</span></a>`:'')+
-   (o.nohist?'':`<button class="favbtn${isFav(o)?' on':''}" data-fav="1">${ico('star')}<span>${pick(isFav(o)?UI.favOn:UI.favAdd,lang)}</span></button>`)+
+   (o.nohist?'':`<div class="ov-btns"><button class="favbtn${isFav(o)?' on':''}" data-fav="1">${ico('star')}<span>${pick(isFav(o)?UI.favOn:UI.favAdd,lang)}</span></button><button class="favbtn pa${inPset(o)?' on':''}" data-padd="1">${ico('speaker')}<span>${pick(inPset(o)?UI.prOn:UI.prAdd,lang)}</span></button></div>`)+
    (o.note?`<div class="ov-note">${LANGS.map(l=>UI[o.note][l]).join(' · ')}</div>`:'')+
    `<div class="ov-note" id="vn"></div></div>`;
   ov._o=o;
@@ -1258,6 +1426,11 @@ document.addEventListener('click',e=>{
   if(t.dataset.sp){const o=$('#ov')._o;speak(o.say[t.dataset.sp],t.dataset.sp);return}
   if(t.dataset.l&&t.parentElement.id==='seg'){lang=t.dataset.l;infoLang=null;try{localStorage.setItem('elles.lang',lang)}catch(_){}
     const y=window.scrollY;render();window.scrollTo(0,y);return}
+  if(t.dataset.pr){prAct(t.dataset.pr);return}
+  if(t.dataset.plang){pLang=t.dataset.plang;const y=window.scrollY;render();window.scrollTo(0,y);return}
+  if(t.dataset.prec!==undefined){ls.set('elles.prec',+t.dataset.prec);const y=window.scrollY;render();window.scrollTo(0,y);return}
+  if(t.dataset.prm!==undefined){const a=pset();a.splice(+t.dataset.prm,1);ls.set('elles.pset',a);const y=window.scrollY;render();window.scrollTo(0,y);return}
+  if(t.dataset.padd){const o=$('#ov')._o;psetToggle(o);const on=inPset(o);t.classList.toggle('on',on);t.querySelector('span').textContent=pick(on?UI.prOn:UI.prAdd,lang);return}
   if(t.dataset.today){openOv({icon:'calendar',col:COL.orange,say:daySay(),nohist:1});return}
   if(t.dataset.nk!==undefined){numKey(t.dataset.nk);return}
   if(t.dataset.na){numAct(t.dataset.na);return}
@@ -1305,7 +1478,7 @@ document.addEventListener('visibilitychange',()=>{
   if(document.hidden||$('#ov').classList.contains('open')||$('#pin').classList.contains('open'))return;
   const id=(location.hash||'').slice(1);if(!id||id==='today')render();
 });
-window.addEventListener('hashchange',()=>{closeOv();closePin();infoLang=null;pmSel.clear();pmView='front';render()});
+window.addEventListener('hashchange',()=>{closeOv();closePin();infoLang=null;if(PR&&location.hash!=='#practicerun'&&!PR.over){PR=null}pmSel.clear();pmView='front';render()});
 render();
 vaultAuto().then(ok=>{if(ok)render()});
 /* offline support (only when served over http/https) */
