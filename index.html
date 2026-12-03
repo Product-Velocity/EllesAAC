@@ -209,7 +209,7 @@ button{touch-action:manipulation;-webkit-user-select:none;user-select:none}
   .tile .lbl{font-size:28px}
   .tile.num{min-height:120px}.tile.num .lbl{font-size:54px}
   /* home screen fills the screen: no scrolling */
-  .grid.home{grid-template-columns:repeat(3,1fr);gap:22px;grid-auto-rows:max(124px,calc((100dvh - 395px) / 4))}
+  .grid.home{grid-template-columns:repeat(3,1fr);gap:22px;grid-auto-rows:max(124px,calc((100dvh - 425px) / 4))}
   .home .tile{min-height:0;gap:16px}
   .home .tile .ico{width:104px;height:104px;border-radius:34px}
   .home .tile .ico svg{width:64px;height:64px}
@@ -245,7 +245,7 @@ button{touch-action:manipulation;-webkit-user-select:none;user-select:none}
   .grid.nums{grid-template-columns:repeat(4,1fr)}
 }
 @media (min-width:900px) and (orientation:landscape){
-  .grid.home{grid-template-columns:repeat(6,1fr);grid-auto-rows:max(150px,calc((100dvh - 365px) / 2))}
+  .grid.home{grid-template-columns:repeat(6,1fr);grid-auto-rows:max(150px,calc((100dvh - 395px) / 2))}
   .grid:not(.home):not(.nums){grid-template-columns:repeat(4,1fr)}
   .grid.nums{grid-template-columns:repeat(6,1fr)}
   .home .tile{gap:8px;padding:10px 8px}
@@ -302,9 +302,26 @@ html{--zm:1}html.sz1{--zm:1.15}html.sz2{--zm:1.32}
 .favsec{margin:4px 4px 8px}
 .favbtn{display:flex;align-items:center;justify-content:center;gap:10px;height:60px;border-radius:30px;margin-top:10px;padding:0 24px;font-size:20px;font-weight:800;background:var(--glass-b);color:var(--ink);border:1px solid var(--line);align-self:center}
 .favbtn svg{width:26px;height:26px}.favbtn.on svg{fill:#ffb21f;color:#ffb21f}
-@media (min-width:700px) and (orientation:portrait){.has-fav .grid.home{grid-auto-rows:max(110px,calc((100dvh - 375px - 160px) / 4))}.lefty #main{margin-left:140px}.lefty .dock-in{width:118px}}
-@media (min-width:900px) and (orientation:landscape){.has-fav .grid.home{grid-auto-rows:max(150px,calc((100dvh - 365px - 160px) / 2))}.lefty #main{margin-left:140px}.lefty .dock-in{width:118px}}
+@media (min-width:700px) and (orientation:portrait){.has-fav .grid.home{grid-auto-rows:max(110px,calc((100dvh - 405px - 160px) / 4))}.lefty #main{margin-left:140px}.lefty .dock-in{width:118px}}
+@media (min-width:900px) and (orientation:landscape){.has-fav .grid.home{grid-auto-rows:max(150px,calc((100dvh - 395px - 160px) / 2))}.lefty #main{margin-left:140px}.lefty .dock-in{width:118px}}
 
+/* today view */
+.datebar{display:flex;align-items:center;gap:12px;width:100%;height:60px;padding:0 20px;border-radius:30px;margin-bottom:14px;background:var(--glass-b);border:1px solid var(--line);box-shadow:var(--shadow);font-size:22px;font-weight:800;text-align:left}
+.datebar svg{flex:none;width:28px;height:28px;color:#ff8a00}
+.datebar span{min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.daycard{text-align:center;padding:22px 16px}
+.dc-wd{font-size:clamp(40px,11vw,60px);font-weight:850;letter-spacing:-.02em;line-height:1.1}
+.dc-day{font-size:clamp(110px,34vw,170px);font-weight:900;line-height:1;color:#ff8a00;margin:4px 0}
+.dc-mo{font-size:clamp(34px,9vw,52px);font-weight:800;line-height:1.1}
+.dc-part{display:flex;align-items:center;justify-content:center;gap:10px;margin-top:14px;font-size:24px;font-weight:700;color:var(--ink2)}
+.dc-part svg{width:32px;height:32px}
+.dc-other{margin:14px 4px 4px;display:grid;gap:8px;font-size:clamp(20px,5vw,26px);font-weight:700;color:var(--ink2)}
+.dc-other .lc{display:inline-block;min-width:2.2em;padding:2px 8px;margin-right:10px;border-radius:10px;background:var(--glass-b);font-size:.75em;font-weight:850;color:var(--ink)}
+.cal{display:grid;grid-template-columns:repeat(7,1fr);gap:6px;margin-bottom:18px}
+.cal span{aspect-ratio:1;display:grid;place-items:center;border-radius:14px;font-size:clamp(18px,5vw,26px);font-weight:700}
+.cal .h{aspect-ratio:auto;font-size:15px;font-weight:800;color:var(--ink2);padding:4px 0}
+.cal .past{color:var(--ink2);opacity:.45}
+.cal .today{background:linear-gradient(145deg,#ffb340,#ff8a00);color:#fff;font-weight:900;box-shadow:0 6px 16px rgba(255,138,0,.45)}
 /* numpad, initials, header number button */
 @media (max-width:430px){.top{gap:8px}.seg button{min-width:46px}.numbtn{min-width:50px;padding:0 8px;font-size:18px}}
 .numbtn{flex:none;height:48px;min-width:58px;padding:0 14px;border-radius:24px;background:var(--glass-b);border:1px solid var(--line);font-weight:850;font-size:20px;letter-spacing:.04em}
@@ -386,6 +403,7 @@ const UI={
   sz0:T('Normaal','Normal','Normal'), sz1:T('Groot','Large','Grande'), sz2:T('Extra groot','Extra large','Muy grande'),
   setClear:T('Wis recente en favorieten','Clear recent and favourites','Borrar recientes y favoritos'),
   setClearAsk:T('Recente zinnen en favorieten wissen?','Clear recent phrases and favourites?','¿Borrar frases recientes y favoritos?'),
+  todayTitle:T('Vandaag','Today','Hoy'),
   numTitle:T('Cijfers','Numbers','Números'),
   numSay:T('Zeg het getal','Say the number','Decir el número'),
   numDigits:T('Cijfer voor cijfer','Digit by digit','Dígito a dígito'),
@@ -588,6 +606,7 @@ const CATS={
  ]}]},
  ask:{icon:'question',col:COL.indigo,title:T('Vragen','Questions','Preguntas'),sections:[{items:[
    it('clock',T('Hoe laat?','What time?','¿Qué hora?'),T('Kun je me zeggen hoe laat het is?','Could you tell me what time it is, please?','¿Me dices qué hora es, por favor?')),
+   it('calendar',T('Vandaag','Today','Hoy'),T('Welke dag is het vandaag?','What day is it today?','¿Qué día es hoy?'),{go:'today'}),
    it('calendar',T('Welke dag?','What day?','¿Qué día?'),T('Kun je me zeggen welke dag het is?','Could you tell me what day it is, please?','¿Me dices qué día es, por favor?')),
    it('pin',T('Waar is Ashu?','Where is Ashu?','¿Dónde está Ashu?'),T('Kun je me zeggen waar Ashu is?','Could you tell me where Ashu is, please?','¿Me dices dónde está Ashu, por favor?')),
    it('people',T('Wie komt er?','Who is coming?','¿Quién viene?'),T('Kun je me zeggen wie er komt?','Could you tell me who is coming, please?','¿Me dices quién viene, por favor?')),
@@ -737,11 +756,11 @@ CATS.friends={icon:'people',col:COL.teal,title:T('Vrienden','Friends','Amigos'),
   ]},
 ]};
 
-const REL={mother:T('moeder','mother','madre'),father:T('vader','father','padre'),sister:T('zus','sister','hermana')};
-const FAMILY=[{n:'Mama',rel:REL.mother},{n:'Daddy',rel:REL.father},{n:'Riekie',rel:REL.sister,sis:1},{n:'Anja',rel:REL.sister,sis:1},{n:'Robbie'}];
+const REL={mother:T('moeder','mother','madre'),father:T('vader','father','padre'),sister:T('zus','sister','hermana'),brother:T('broer','brother','hermano')};
+const FAMILY=[{n:'Mama',rel:REL.mother},{n:'Daddy',rel:REL.father},{n:'Riekie',rel:REL.sister,sis:1},{n:'Anja',rel:REL.sister,sis:1},{n:'Robbie',rel:REL.brother,bro:1}];
 const ROSE=['#ff8fb1','#e0457b'];
 CATS.family={icon:'heart',col:ROSE,title:T('Familie','Family','Familia'),sections:[
-  {title:T('Wie?','Who?','¿Quién?'),items:FAMILY.map((f,i)=>{const n=f.n;return it('person',T(n,n,n),f.sis?T(`Ik wil graag mijn zus ${n} zien.`,`I would like to see my sister ${n}.`,`Me gustaría ver a mi hermana ${n}.`):T(`Ik wil graag ${n} zien.`,`I would like to see ${n}.`,`Me gustaría ver a ${n}.`),{init:n[0],col:FCOL[(i+1)%FCOL.length],rel:f.rel})})},
+  {title:T('Wie?','Who?','¿Quién?'),items:FAMILY.map((f,i)=>{const n=f.n;return it('person',T(n,n,n),f.bro?T(`Ik wil graag mijn broer ${n} zien.`,`I would like to see my brother ${n}.`,`Me gustaría ver a mi hermano ${n}.`):f.sis?T(`Ik wil graag mijn zus ${n} zien.`,`I would like to see my sister ${n}.`,`Me gustaría ver a mi hermana ${n}.`):T(`Ik wil graag ${n} zien.`,`I would like to see ${n}.`,`Me gustaría ver a ${n}.`),{init:n[0],col:FCOL[(i+1)%FCOL.length],rel:f.rel})})},
   {title:T('Wat wil ik zeggen?','What do I want to say?','¿Qué quiero decir?'),items:[
     it('heart',T('Ik hou van je','I love you','Te quiero'),T('Ik hou van je.','I love you.','Te quiero.')),
     it('heart',T('Ik mis je','I miss you','Te echo de menos'),T('Ik mis je.','I miss you.','Te echo de menos.')),
@@ -925,7 +944,7 @@ function pageTitle(icon,col,title){
 }
 
 function homeHTML(){
-  return `<p class="hint">${pick(UI.hint,lang)}</p><div class="grid home">`+HOME.map(id=>{
+  return `<button class="datebar" data-go="today">${ico('calendar')}<span>${dateShort(lang)}</span></button><div class="grid home">`+HOME.map(id=>{
     const c=cat(id);
     return `<button class="tile" data-go="${id}" style="${grad(c.col)}"><span class="ico">${ico(c.icon)}</span><span class="lbl">${pick(c.title,lang)}</span></button>`;
   }).join('')+'</div>';
@@ -936,6 +955,7 @@ const CATS_EXTRA={
   info:{icon:'medical',col:COL.slate,title:T('Medische informatie','Medical information','Información médica')},
   story:{icon:'book',col:COL.indigo,title:T('Mijn verhaal','My story','Mi historia')},
   settings:{icon:'sliders',col:COL.gray,title:T('Instellingen','Settings','Ajustes')},
+  today:{icon:'calendar',col:COL.orange,title:T('Vandaag','Today','Hoy')},
   numpad:{icon:'plus',col:COL.indigo,title:T('Cijfers','Numbers','Números')},
   painmap:{icon:'bolt',col:COL.red,title:T('Pijnkaart','Pain map','Mapa del dolor')},
   staff:{icon:'medical',col:COL.teal,title:T('Voor zorgverleners','For healthcare staff','Para el personal sanitario')},
@@ -1102,6 +1122,29 @@ function numAct(a){
   }
   openOv({icon:'plus',init:'123',col:COL.indigo,say,nohist:1});
 }
+
+/* ---------- today ---------- */
+const DAYS={nl:['zondag','maandag','dinsdag','woensdag','donderdag','vrijdag','zaterdag'],en:['Sunday','Monday','Tuesday','Wednesday','Thursday','Friday','Saturday'],es:['domingo','lunes','martes','miércoles','jueves','viernes','sábado']};
+const MONTHS={nl:['januari','februari','maart','april','mei','juni','juli','augustus','september','oktober','november','december'],en:['January','February','March','April','May','June','July','August','September','October','November','December'],es:['enero','febrero','marzo','abril','mayo','junio','julio','agosto','septiembre','octubre','noviembre','diciembre']};
+const DOW={nl:['ma','di','wo','do','vr','za','zo'],en:['Mo','Tu','We','Th','Fr','Sa','Su'],es:['L','M','X','J','V','S','D']};
+const cap=s=>s.charAt(0).toUpperCase()+s.slice(1);
+function dateLong(l,d){const wd=DAYS[l][d.getDay()],m=MONTHS[l][d.getMonth()],n=d.getDate(),y=d.getFullYear();
+  return l==='nl'?`${wd} ${n} ${m} ${y}`:l==='en'?`${wd}, ${n} ${m} ${y}`:`${wd}, ${n} de ${m} de ${y}`}
+function dateShort(l,d=new Date()){const m=MONTHS[l][d.getMonth()],n=d.getDate();return `${cap(DAYS[l][d.getDay()])} ${n} ${l==='es'?'de ':''}${m}`}
+function daySay(d=new Date()){return {nl:`Vandaag is het ${dateLong('nl',d)}.`,en:`Today is ${dateLong('en',d)}.`,es:`Hoy es ${dateLong('es',d)}.`}}
+function dayPart(d=new Date()){const h=d.getHours();
+  return h>=5&&h<12?{icon:'sunrise',t:T('Ochtend','Morning','Mañana')}:h>=12&&h<19?{icon:'sun',t:T('Middag','Afternoon','Tarde')}:h>=19&&h<23?{icon:'moon',t:T('Avond','Evening','Noche')}:{icon:'moon',t:T('Nacht','Night','Madrugada')}}
+function todayHTML(){
+  const c=CATS_EXTRA.today,d=new Date(),y=d.getFullYear(),m=d.getMonth(),n=d.getDate(),l=lang,part=dayPart(d);
+  let h=pageTitle(c.icon,c.col,pick(c.title,l));
+  h+=`<section class="card daycard"><div class="dc-wd">${cap(DAYS[l][d.getDay()])}</div><div class="dc-day">${n}</div><div class="dc-mo">${cap(MONTHS[l][m])} ${y}</div><div class="dc-part">${ico(part.icon)}<span>${pick(part.t,l)}</span></div>
+   <div class="dc-other">${LANGS.filter(x=>x!==l).map(x=>`<div><span class="lc">${x.toUpperCase()}</span>${cap(dateLong(x,d))}</div>`).join('')}</div></section>`;
+  h+=`<div class="numacts" style="grid-template-columns:1fr"><button class="pmbtn" data-today="say">${ico('speaker')}<span>${pick(UI.pmSay,l)}</span></button></div>`;
+  const off=(new Date(y,m,1).getDay()+6)%7,dim=new Date(y,m+1,0).getDate();
+  h+=`<h2 class="sec">${cap(MONTHS[l][m])} ${y}</h2><div class="cal">`+DOW[l].map(x=>`<span class="h">${x}</span>`).join('')+'<span></span>'.repeat(off);
+  for(let i=1;i<=dim;i++)h+=`<span class="${i===n?'today':i<n?'past':''}">${i}</span>`;
+  return h+'</div>';
+}
 function aboutHTML(){
   const c=CATS_EXTRA.about;
   return pageTitle(c.icon,c.col,pick(c.title,lang))+`<div class="grid">${ABOUT.map(o=>tile(o,o.go?COL.slate:COL.slate)).join('')}</div>`;
@@ -1135,10 +1178,10 @@ function render(){
   const id=(location.hash||'').slice(1);
   let h;
   const isHome=!id||(!CATS[id]&&!CATS_EXTRA[id]);
-  if(!id||(!CATS[id]&&!['med','about','info','story','painmap','staff','settings','numpad'].includes(id))){h=homeHTML();document.body.classList.remove('show-back')}
+  if(!id||(!CATS[id]&&!['med','about','info','story','painmap','staff','settings','numpad','today'].includes(id))){h=homeHTML();document.body.classList.remove('show-back')}
   else{
     document.body.classList.add('show-back');
-    h=id==='med'?medHTML():id==='about'?aboutHTML():id==='info'||id==='story'?infoHTML(id):id==='painmap'?painmapHTML():id==='staff'?staffHTML():id==='settings'?settingsHTML():id==='numpad'?numpadHTML():catHTML(id);
+    h=id==='med'?medHTML():id==='about'?aboutHTML():id==='info'||id==='story'?infoHTML(id):id==='painmap'?painmapHTML():id==='staff'?staffHTML():id==='settings'?settingsHTML():id==='numpad'?numpadHTML():id==='today'?todayHTML():catHTML(id);
   }
   if(isHome)h=`<div id="repslot">${repeatBar()}</div><div id="favslot">${favRowHTML()}</div>`+h;else if(CATS[id])h=`<div id="repslot">${repeatBar()}</div>`+h;
   document.body.classList.toggle('has-fav',isHome&&!!favItems().length);
@@ -1215,6 +1258,7 @@ document.addEventListener('click',e=>{
   if(t.dataset.sp){const o=$('#ov')._o;speak(o.say[t.dataset.sp],t.dataset.sp);return}
   if(t.dataset.l&&t.parentElement.id==='seg'){lang=t.dataset.l;infoLang=null;try{localStorage.setItem('elles.lang',lang)}catch(_){}
     const y=window.scrollY;render();window.scrollTo(0,y);return}
+  if(t.dataset.today){openOv({icon:'calendar',col:COL.orange,say:daySay(),nohist:1});return}
   if(t.dataset.nk!==undefined){numKey(t.dataset.nk);return}
   if(t.dataset.na){numAct(t.dataset.na);return}
   if(t.id==='dhome'){location.hash='';return}
@@ -1257,6 +1301,10 @@ document.addEventListener('keydown',e=>{
   ov.addEventListener('mouseup',e=>{if(!md)return;md=false;done(e.clientX-sx,e.clientY-sy)});
   document.addEventListener('click',e=>{if(Date.now()-swiped<250){e.stopPropagation();e.preventDefault()}},true);
 })();
+document.addEventListener('visibilitychange',()=>{
+  if(document.hidden||$('#ov').classList.contains('open')||$('#pin').classList.contains('open'))return;
+  const id=(location.hash||'').slice(1);if(!id||id==='today')render();
+});
 window.addEventListener('hashchange',()=>{closeOv();closePin();infoLang=null;pmSel.clear();pmView='front';render()});
 render();
 vaultAuto().then(ok=>{if(ok)render()});
