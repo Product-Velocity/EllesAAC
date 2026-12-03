@@ -256,6 +256,27 @@ button{touch-action:manipulation;-webkit-user-select:none;user-select:none}
   .meds .med{margin:0}
   .ov-card{flex-direction:column}
 }
+
+/* pain map + staff card */
+.pmwrap{display:grid;gap:18px}
+@media (min-width:700px){.pmwrap{grid-template-columns:minmax(260px,1fr) 1.2fr;align-items:start}}
+.pmfig{display:flex;flex-direction:column;align-items:center;gap:12px}
+.pmfig .seg{width:100%;max-width:340px}.pmfig .seg button{flex:1}
+.pmsvg{width:auto;max-width:100%;height:min(46vh,430px);touch-action:manipulation}
+.pmside .tile.num{min-height:84px}.pmside .tile.num .lbl{font-size:38px;white-space:nowrap}
+.pmp{fill:rgba(130,140,160,.38);stroke:rgba(80,90,110,.75);stroke-width:1.6;cursor:pointer;transition:fill .12s;-webkit-tap-highlight-color:transparent}
+.pmp.on{fill:#e0301c;stroke:#9c1408}
+.pmlab{fill:var(--ink2);font-size:11px;font-weight:700}
+.pmsum{padding:18px 20px;border-radius:26px;background:var(--glass-b);border:1px solid var(--line);font-size:clamp(22px,5.6vw,28px);font-weight:750;line-height:1.3;margin-bottom:12px}
+.pmsum.dim{color:var(--ink2);font-weight:600}
+.pmacts{display:flex;gap:10px;flex-wrap:wrap;margin-bottom:6px}
+.pmbtn{flex:1;min-width:140px;height:64px;border-radius:32px;font-size:20px;font-weight:800;display:flex;align-items:center;justify-content:center;gap:10px;background:linear-gradient(145deg,#ff6b5e,#e01e1e);color:#fff}
+.pmbtn.alt{background:var(--glass-b);color:var(--ink);border:1px solid var(--line)}
+.pmbtn svg{width:26px;height:26px}
+.stline{display:flex;align-items:center;gap:14px;width:100%;text-align:left;padding:18px 20px;border-radius:26px;margin-bottom:12px;font-size:clamp(24px,6vw,32px);font-weight:750;line-height:1.25;background:var(--glass-b);border:1px solid var(--line);box-shadow:var(--shadow);color:var(--ink)}
+.stline svg{flex:none;width:34px;height:34px;color:var(--accent)}
+.stbtn{display:flex;align-items:center;justify-content:center;gap:12px;width:100%;height:72px;border-radius:36px;margin:6px 0 12px;font-size:clamp(20px,5.4vw,26px);font-weight:850;background:linear-gradient(145deg,#ff6b5e,#e01e1e);color:#fff}
+.stbtn svg{width:30px;height:30px}
 </style>
 </head>
 <body>
@@ -302,6 +323,15 @@ const UI={
   call:T('Bel Ashu','Call Ashu','Llama a Ashu'),
   hint:T('Tik op een plaatje om te spreken','Tap a picture to speak','Toca una imagen para hablar'),
   medNote:T('Bespreek dit met de arts.','Discuss this with the doctor.','Habla de esto con el médico.'),
+  pmTitle:T('Pijnkaart','Pain map','Mapa del dolor'),
+  pmHint:T('Tik op de plek waar het pijn doet.','Tap where it hurts.','Toca donde duele.'),
+  pmFront:T('Voorkant','Front','Delante'), pmBack:T('Achterkant','Back','Detrás'),
+  pmSay:T('Zeg het','Say it','Dilo'), pmClear:T('Wissen','Clear','Borrar'),
+  pmHow:T('Hoeveel pijn? (0 = geen, 10 = ergst)','How much pain? (0 = none, 10 = worst)','¿Cuánto dolor? (0 = nada, 10 = lo peor)'),
+  pmL:T('Links','Left','Izquierda'), pmR:T('Rechts','Right','Derecha'),
+  staffTitle:T('Voor zorgverleners','For healthcare staff','Para el personal sanitario'),
+  staffMap:T('Pijnkaart: laat zien waar het pijn doet','Pain map: shows where it hurts','Mapa del dolor: muestra dónde duele'),
+  staffTap:T('Tik op een zin om hem hardop te laten spreken.','Tap a sentence to have it spoken aloud.','Toca una frase para que se diga en voz alta.'),
   disc:T('Samenvatting uit het medisch dossier. Controleer altijd met de behandelend arts.','Summary of the medical record. Always confirm with the treating doctor.','Resumen del historial médico. Confirma siempre con el médico tratante.'),
 };
 
@@ -549,6 +579,7 @@ const CATS={
  ]},
  pain:{icon:'bolt',col:COL.red,title:T('Pijn','Pain','Dolor'),sections:[
    {title:T('Waar?','Where?','¿Dónde?'),items:[
+     it('person',T('Wijs aan op het lichaam','Point on the body','Señalar en el cuerpo'),T('Ik wijs aan waar het pijn doet.','I will point to where it hurts.','Voy a señalar dónde me duele.'),{go:'painmap'}),
      it('person',T('Nek, schouder, rug','Neck, shoulder, back','Cuello, hombro, espalda'),T('Ik heb pijn in mijn nek, schouder en rug.','I have pain in my neck, shoulder and back.','Me duelen el cuello, el hombro y la espalda.')),
      it('head',T('Nek','Neck','Cuello'),T('Ik heb nekpijn.','I have neck pain.','Me duele el cuello.')),
      it('person',T('Schouder','Shoulder','Hombro'),T('Ik heb schouderpijn.','I have shoulder pain.','Me duele el hombro.')),
@@ -589,6 +620,7 @@ const MEDGEN={title:T('Medicijnen','Medicine','Medicinas'),items:[
 ]};
 
 const ABOUT=[
+  it('medical',T('Voor zorgverleners','For healthcare staff','Para el personal sanitario'),T('Voor zorgverleners','For healthcare staff','Para el personal sanitario'),{go:'staff',col:COL.teal}),
   it('brain',T('Beroerte','Stroke','Ictus'),T('Ik heb een beroerte gehad. Daarom vind ik de woorden niet.','I had a stroke. That is why I can\'t find the words.','Tuve un ictus. Por eso no encuentro las palabras.')),
   it('brain',T('Ik begrijp je','I understand you','Te entiendo'),T('Ik begrijp alles wat je zegt.','I understand everything you say.','Entiendo todo lo que dices.')),
   it('chat',T('Geen woorden','No words','Sin palabras'),T('Ik kan de woorden niet vinden.','I can\'t find the words.','No encuentro las palabras.')),
@@ -731,6 +763,8 @@ const CATS_EXTRA={
   about:{icon:'heart',col:COL.slate,title:T('Over Elles','About Elles','Sobre Elles')},
   info:{icon:'medical',col:COL.slate,title:T('Medische informatie','Medical information','Información médica')},
   story:{icon:'book',col:COL.indigo,title:T('Mijn verhaal','My story','Mi historia')},
+  painmap:{icon:'bolt',col:COL.red,title:T('Pijnkaart','Pain map','Mapa del dolor')},
+  staff:{icon:'medical',col:COL.teal,title:T('Voor zorgverleners','For healthcare staff','Para el personal sanitario')},
 };
 function cat(id){return CATS[id]||CATS_EXTRA[id]}
 
@@ -754,6 +788,98 @@ function medHTML(){
     return `<div class="med"><div class="med-h"><span class="chip" style="${grad(m.c)}">${ico('pill')}</span><div><div class="med-n">${pick(m.name,lang)}</div><div class="med-k">${pick(m.kind,lang)}</div></div></div><div class="acts">${acts}</div></div>`;
   }).join('')+'</div>';
   h+=sectionHTML(MEDGEN,c.col);
+  return h;
+}
+
+/* ---------- pain map ---------- */
+let pmSel=new Set(),pmView='front',staffLang='es';
+const PM={
+  head:T('mijn hoofd','my head','la cabeza'), neck:T('mijn nek','my neck','el cuello'),
+  chest:T('mijn borst','my chest','el pecho'), belly:T('mijn buik','my stomach','el estómago'),
+  upperback:T('mijn bovenrug','my upper back','la espalda alta'), lowerback:T('mijn onderrug','my lower back','la zona lumbar'),
+};
+[['shoulder','schouder','shoulder','el hombro','m'],['arm','arm','arm','el brazo','m'],['hand','hand','hand','la mano','f'],['leg','been','leg','la pierna','f'],['foot','voet','foot','el pie','m']]
+.forEach(([k,nl,en,es,g])=>{
+  PM[k+'_L']=T('mijn linker'+nl,'my left '+en,es+(g==='m'?' izquierdo':' izquierda'));
+  PM[k+'_R']=T('mijn rechter'+nl,'my right '+en,es+(g==='m'?' derecho':' derecha'));
+});
+const joinList=(a,l)=>a.length<2?(a[0]||''):a.slice(0,-1).join(', ')+' '+({nl:'en',en:'and',es:'y'})[l]+' '+a[a.length-1];
+function pmText(n){
+  const sel=[...pmSel],out={};
+  for(const l of LANGS){
+    let s='';
+    if(sel.length){const list=joinList(sel.map(id=>PM[id][l]),l);
+      s=l==='nl'?`Ik heb pijn in ${list}.`:l==='en'?`I have pain in ${list}.`:`${sel.length>1?'Me duelen':'Me duele'} ${list}.`}
+    if(n!==null)s+=(s?' ':'')+({nl:`Mijn pijn is ${n} op 10.`,en:`My pain is ${n} out of 10.`,es:`Mi dolor es ${n} de 10.`})[l];
+    out[l]=s;
+  }
+  return out;
+}
+function pmSvg(){
+  const front=pmView==='front';
+  const sx=side=>(side==='R')===front?-1:1;
+  const on=id=>pmSel.has(id)?' on':'';
+  const el=(tag,id,attrs)=>`<${tag} class="pmp${on(id)}" data-pp="${id}" role="button" aria-label="${PM[id][lang]}" ${attrs}/>`;
+  let s=el('circle','head','cx="100" cy="38" r="28"')+el('rect','neck','x="88" y="64" width="24" height="22" rx="8"');
+  s+=front?el('rect','chest','x="70" y="84" width="60" height="50" rx="14"')+el('rect','belly','x="72" y="136" width="56" height="56" rx="14"')
+          :el('rect','upperback','x="70" y="84" width="60" height="50" rx="14"')+el('rect','lowerback','x="72" y="136" width="56" height="56" rx="14"');
+  for(const side of ['R','L']){
+    const d=sx(side);
+    s+=el('circle','shoulder_'+side,`cx="${100+d*52}" cy="96" r="20"`);
+    s+=el('rect','arm_'+side,`x="${100+d*64-11}" y="116" width="22" height="88" rx="11"`);
+    s+=el('circle','hand_'+side,`cx="${100+d*64}" cy="220" r="14"`);
+    s+=el('rect','leg_'+side,`x="${100+d*20-18}" y="198" width="36" height="150" rx="16"`);
+    s+=el('ellipse','foot_'+side,`cx="${100+d*22}" cy="370" rx="20" ry="14"`);
+  }
+  const leftLab=front?UI.pmR:UI.pmL, rightLab=front?UI.pmL:UI.pmR;
+  return `<svg class="pmsvg" viewBox="0 0 200 392" role="group">${s}<text class="pmlab" x="4" y="12">${pick(leftLab,lang)}</text><text class="pmlab" x="196" y="12" text-anchor="end">${pick(rightLab,lang)}</text></svg>`;
+}
+const PAINCOL=['#34c759','#5bd25a','#8fd94a','#c4d93a','#f0cd2c','#ffb21f','#ff9317','#ff7022','#ff4d2e','#ee2a34','#c8102e'];
+function pmInner(){
+  const sel=[...pmSel];
+  const sum=sel.length?`<div class="pmsum">${joinList(sel.map(id=>PM[id][lang]),lang)}</div>`:`<div class="pmsum dim">${pick(UI.pmHint,lang)}</div>`;
+  const acts=sel.length?`<div class="pmacts"><button class="pmbtn" data-ps="1">${ico('speaker')}<span>${pick(UI.pmSay,lang)}</span></button><button class="pmbtn alt" data-pc="1">${ico('x')}<span>${pick(UI.pmClear,lang)}</span></button></div>`:'';
+  let nums='<div class="grid nums">';
+  for(let n=0;n<=10;n++)nums+=`<button class="tile num" data-pn="${n}" style="${grad([PAINCOL[n],PAINCOL[n]])}"><span class="lbl">${n}</span></button>`;
+  nums+='</div>';
+  return `<div class="pmwrap"><div class="pmfig"><div class="seg">
+    <button data-pv="front" aria-pressed="${pmView==='front'}">${pick(UI.pmFront,lang)}</button>
+    <button data-pv="back" aria-pressed="${pmView==='back'}">${pick(UI.pmBack,lang)}</button></div>${pmSvg()}</div>
+    <div class="pmside">${sum}${acts}<h2 class="sec">${pick(UI.pmHow,lang)}</h2>${nums}</div></div>`;
+}
+function painmapHTML(){
+  const c=CATS_EXTRA.painmap;
+  return pageTitle(c.icon,c.col,pick(c.title,lang))+`<div id="pm">${pmInner()}</div>`;
+}
+const pmRefresh=()=>{const e=$('#pm');if(e)e.innerHTML=pmInner()};
+document.addEventListener('click',e=>{
+  const p=e.target.closest('[data-pp]');if(!p)return;
+  const id=p.dataset.pp;pmSel.has(id)?pmSel.delete(id):pmSel.add(id);pmRefresh();
+});
+
+/* ---------- staff card ---------- */
+const STAFF=[
+  ['brain',T('Ik begrijp alles wat u zegt.','I understand everything you say.','Entiendo todo lo que dice.')],
+  ['chat',T('Ik heb een beroerte gehad en kan de woorden niet vinden (afasie).','I have had a stroke and cannot find the words (aphasia).','He tenido un ictus y no encuentro las palabras (afasia).')],
+  ['hourglass',T('Praat langzaam en geef me tijd, alstublieft.','Please speak slowly and give me time.','Hable despacio y deme tiempo, por favor.')],
+  ['question',T('Stel ja/nee-vragen. Raad alstublieft niet.','Please ask yes/no questions. Do not guess.','Haga preguntas de sí o no. No adivine, por favor.')],
+  ['person',T('Mijn rechterkant is zwak.','My right side is weak.','Tengo debilidad en el lado derecho.')],
+];
+const STAFF_SECS=['Now','My doctors','Medicine I use','Medicine I do not tolerate'];
+function cardHTML(s,l){
+  return `<section class="card"><h3><span class="chip" style="${grad(s.col)}">${ico(s.icon)}</span>${pick(s.title,l)}</h3>`+
+    s.rows.map(r=>`<div class="rowi">${r.k?`<span class="k">${pick(r.k,l)}</span>`:''}${pick(r.v,l)}</div>`).join('')+'</section>';
+}
+function staffHTML(){
+  const c=CATS_EXTRA.staff,l=staffLang;
+  let h=pageTitle(c.icon,c.col,pick(UI.staffTitle,l));
+  h+=`<div class="tabs"><div class="seg" id="sseg">${LANGS.map(x=>`<button data-sl="${x}" aria-pressed="${x===l}">${x.toUpperCase()}</button>`).join('')}</div></div>`;
+  h+=`<p class="disc">${pick(UI.staffTap,l)}</p>`;
+  h+=STAFF.map(([ic,t],i)=>`<button class="stline" data-ss="${i}">${ico(ic)}<span>${pick(t,l)}</span></button>`).join('');
+  h+=`<button class="stbtn" data-go="painmap">${ico('bolt')}<span>${pick(UI.staffMap,l)}</span></button>`;
+  h+=`<a class="call" href="tel:${PHONE}">${ico('phone')}<span>${pick(UI.call,l)} ${PHONE_SHOW}</span></a><div style="height:18px"></div>`;
+  if(VAULT_OPEN)h+=INFO.filter(s=>STAFF_SECS.includes(s.title.en)).map(s=>cardHTML(s,l)).join('');
+  else h+=lockCard();
   return h;
 }
 function aboutHTML(){
@@ -787,10 +913,10 @@ function render(){
   REG={};uid=0;
   const id=(location.hash||'').slice(1);
   let h;
-  if(!id||(!CATS[id]&&!['med','about','info','story'].includes(id))){h=homeHTML();document.body.classList.remove('show-back')}
+  if(!id||(!CATS[id]&&!['med','about','info','story','painmap','staff'].includes(id))){h=homeHTML();document.body.classList.remove('show-back')}
   else{
     document.body.classList.add('show-back');
-    h=id==='med'?medHTML():id==='about'?aboutHTML():id==='info'||id==='story'?infoHTML(id):catHTML(id);
+    h=id==='med'?medHTML():id==='about'?aboutHTML():id==='info'||id==='story'?infoHTML(id):id==='painmap'?painmapHTML():id==='staff'?staffHTML():catHTML(id);
   }
   $('#main').innerHTML=h;
   $('#dock').innerHTML=dockHTML();
@@ -863,6 +989,12 @@ document.addEventListener('click',e=>{
   if(t.dataset.sp){const o=$('#ov')._o;speak(o.say[t.dataset.sp],t.dataset.sp);return}
   if(t.dataset.l&&t.parentElement.id==='seg'){lang=t.dataset.l;infoLang=null;try{localStorage.setItem('elles.lang',lang)}catch(_){}
     const y=window.scrollY;render();window.scrollTo(0,y);return}
+  if(t.dataset.pv){pmView=t.dataset.pv;pmRefresh();return}
+  if(t.dataset.pc){pmSel.clear();pmRefresh();return}
+  if(t.dataset.ps){openOv({icon:'bolt',col:COL.red,say:pmText(null)});return}
+  if(t.dataset.pn!==undefined){openOv({icon:'bolt',col:COL.red,say:pmText(+t.dataset.pn)});return}
+  if(t.dataset.sl){staffLang=t.dataset.sl;const y=window.scrollY;render();window.scrollTo(0,y);return}
+  if(t.dataset.ss){speak(STAFF[+t.dataset.ss][1][staffLang],staffLang);return}
   if(t.dataset.il){infoLang=t.dataset.il;const y=window.scrollY;render();window.scrollTo(0,y);return}
   if(t.id==='back'){if(history.length>1&&location.hash)history.back();else location.hash='';return}
   if(t.dataset.go){location.hash=t.dataset.go;return}
@@ -892,7 +1024,7 @@ document.addEventListener('keydown',e=>{
   ov.addEventListener('mouseup',e=>{if(!md)return;md=false;done(e.clientX-sx,e.clientY-sy)});
   document.addEventListener('click',e=>{if(Date.now()-swiped<250){e.stopPropagation();e.preventDefault()}},true);
 })();
-window.addEventListener('hashchange',()=>{closeOv();closePin();infoLang=null;render()});
+window.addEventListener('hashchange',()=>{closeOv();closePin();infoLang=null;pmSel.clear();pmView='front';render()});
 render();
 vaultAuto().then(ok=>{if(ok)render()});
 /* offline support (only when served over http/https) */
