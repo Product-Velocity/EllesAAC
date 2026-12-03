@@ -2,7 +2,7 @@
    Strategy: serve from cache instantly, refresh the cache in the background
    (so a bad connection never blocks the app, and updates arrive on the next open).
    Bump VERSION when you want to force a clean cache. */
-const VERSION = 'elles-v9';
+const VERSION = 'elles-v10';
 const FILES = ['./', './index.html', './manifest.webmanifest', './icon.svg', './icon-180.png', './icon-192.png', './icon-512.png'];
 
 self.addEventListener('install', e => {
