@@ -1762,8 +1762,8 @@ const GMAXLV={pairs:6,seq:8,miss:6,who:4,num:6},GCAP=10*60*1000;
 const glv=k=>(ls.get('elles.glev',{})[k]||{lv:1}).lv;
 function gadj(k,ok){const A=ls.get('elles.glev',{}),r=A[k]||{lv:1,s:0};r.s=ok?(r.s>0?r.s+1:1):(r.s<0?r.s-1:-1);if(r.s>=2){r.lv=Math.min(GMAXLV[k]||8,r.lv+1);r.s=0}else if(r.s<=-2){r.lv=Math.max(1,r.lv-1);r.s=0}A[k]=r;ls.set('elles.glev',A)}
 const photos=()=>ls.get('elles.photos',{});
-const ALLNAMES=()=>[...FAMILY.map(f=>f.n),...FRIENDS];
-function whoPool(){const ph=photos();return [...FAMILY.filter(f=>ph[f.n]||(!f.sis&&!f.amb)).map(f=>({n:f.n,rel:f.rel,photo:ph[f.n]})),...FRIENDS.filter(n=>ph[n]).map(n=>({n,photo:ph[n]}))]}
+const ALLNAMES=()=>['Ashu',...FAMILY.map(f=>f.n),...FRIENDS];
+function whoPool(){const ph=photos();return [...(ph.Ashu?[{n:'Ashu',photo:ph.Ashu}]:[]),...FAMILY.filter(f=>ph[f.n]||(!f.sis&&!f.amb)).map(f=>({n:f.n,rel:f.rel,photo:ph[f.n]})),...FRIENDS.filter(n=>ph[n]).map(n=>({n,photo:ph[n]}))]}
 let G=null,GT=[];
 const gT=(f,ms)=>{const id=setTimeout(()=>{if(G)f()},ms);GT.push(id);return id};
 const gClear=()=>{GT.forEach(clearTimeout);GT=[]};
