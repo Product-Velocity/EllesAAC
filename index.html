@@ -944,7 +944,7 @@ CATS.friends={icon:'people',col:COL.teal,title:T('Vrienden','Friends','Amigos'),
 ]};
 
 const REL={mother:T('moeder','mother','madre'),father:T('vader','father','padre'),sister:T('zus','sister','hermana'),brother:T('broer','brother','hermano'),nibling:T('neefje/nichtje','nephew/niece','sobrino/sobrina')};
-const FAMILY=[{n:'Mama',rel:REL.mother},{n:'Daddy',rel:REL.father},{n:'Riekie',rel:REL.sister,sis:1},{n:'Anja',rel:REL.sister,sis:1},{n:'Robbie',rel:REL.brother,bro:1},...['Julia','Lara','Sven','Marit','Nikki'].map(n=>({n,rel:REL.nibling,amb:1}))];
+const FAMILY=[{n:'Mama',rel:REL.mother},{n:'Papa',rel:REL.father},{n:'Riekie',rel:REL.sister,sis:1},{n:'Anja',rel:REL.sister,sis:1},{n:'Robbie',rel:REL.brother,bro:1},...['Julia','Lara','Sven','Marit','Nikki'].map(n=>({n,rel:REL.nibling,amb:1}))];
 const ROSE=['#ff8fb1','#e0457b'];
 CATS.family={icon:'heart',col:ROSE,title:T('Familie','Family','Familia'),sections:[
   {title:T('Wie?','Who?','¿Quién?'),items:FAMILY.map((f,i)=>{const n=f.n;return it('person',T(n,n,n),f.bro?T(`Ik wil graag mijn broer ${n} zien.`,`I would like to see my brother ${n}.`,`Me gustaría ver a mi hermano ${n}.`):f.sis?T(`Ik wil graag mijn zus ${n} zien.`,`I would like to see my sister ${n}.`,`Me gustaría ver a mi hermana ${n}.`):T(`Ik wil graag ${n} zien.`,`I would like to see ${n}.`,`Me gustaría ver a ${n}.`),{init:n[0],col:FCOL[(i+1)%FCOL.length],rel:f.rel})})},
@@ -1761,7 +1761,7 @@ const OBJ=[['sun',T('zon','sun','sol'),COL.orange],['moon',T('maan','moon','luna
 const GMAXLV={pairs:6,seq:8,miss:6,who:4,num:6},GCAP=10*60*1000;
 const glv=k=>(ls.get('elles.glev',{})[k]||{lv:1}).lv;
 function gadj(k,ok){const A=ls.get('elles.glev',{}),r=A[k]||{lv:1,s:0};r.s=ok?(r.s>0?r.s+1:1):(r.s<0?r.s-1:-1);if(r.s>=2){r.lv=Math.min(GMAXLV[k]||8,r.lv+1);r.s=0}else if(r.s<=-2){r.lv=Math.max(1,r.lv-1);r.s=0}A[k]=r;ls.set('elles.glev',A)}
-const photos=()=>ls.get('elles.photos',{});
+const photos=()=>{const p=ls.get('elles.photos',{});if(p.Daddy){if(!p.Papa)p.Papa=p.Daddy;delete p.Daddy;ls.set('elles.photos',p)}return p};
 const ALLNAMES=()=>['Ashu',...FAMILY.map(f=>f.n),...FRIENDS];
 function whoPool(){const ph=photos();return [...(ph.Ashu?[{n:'Ashu',photo:ph.Ashu}]:[]),...FAMILY.filter(f=>ph[f.n]||(!f.sis&&!f.amb)).map(f=>({n:f.n,rel:f.rel,photo:ph[f.n]})),...FRIENDS.filter(n=>ph[n]).map(n=>({n,photo:ph[n]}))]}
 let G=null,GT=[];
