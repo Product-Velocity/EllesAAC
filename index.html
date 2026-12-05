@@ -361,7 +361,7 @@ html{--zm:1}html.sz1{--zm:1.15}html.sz2{--zm:1.32}
 .prbtns{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:10px}
 .prbtn{display:flex;align-items:center;justify-content:center;gap:10px;min-height:76px;padding:6px 10px;border-radius:38px;font-size:clamp(20px,5vw,26px);font-weight:850;background:var(--glass-b);border:1px solid var(--line);box-shadow:var(--shadow);text-align:center}
 .prbtn svg{width:30px;height:30px;flex:none}
-.prbtn.big{grid-column:1/-1;min-height:100px;font-size:clamp(28px,7vw,38px);background:linear-gradient(145deg,#ffb340,#ff8a00);color:#fff;border:0}
+.prbtn.big{grid-column:1/-1;min-height:84px;font-size:clamp(28px,7vw,38px);background:linear-gradient(145deg,#ffb340,#ff8a00);color:#fff;border:0}
 .prbtn.good{background:linear-gradient(145deg,#4cd964,#1fa84a);color:#fff;border:0}
 .prbtn.dis{opacity:.45;pointer-events:none}
 .prmsg{text-align:center;min-height:34px;font-size:24px;font-weight:800;color:#1fa84a;margin:4px 0 8px}
@@ -373,6 +373,37 @@ html{--zm:1}html.sz1{--zm:1.15}html.sz2{--zm:1.32}
 .prrow.pick{width:100%;text-align:left}.prrow.pick .tick{flex:none;width:44px;height:44px;border-radius:22px;border:3px solid #c9ccd6;display:grid;place-items:center;color:#fff}.prrow.pick.on{border-color:#1fa84a;background:rgba(76,217,100,.18)}.prrow.pick.on .tick{background:#1fa84a;border-color:#1fa84a}.prrow.pick .tick svg{width:26px;height:26px}
 .prrow small{display:block;font-size:.65em;font-weight:600;color:var(--ink2)}
 .prcats{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:14px}.prcats button{display:flex;align-items:center;gap:10px;min-height:76px;padding:8px 14px;border-radius:26px;background:var(--glass-b);border:1px solid var(--line);font-size:clamp(18px,4.6vw,22px);font-weight:800;text-align:left;box-shadow:var(--shadow)}.prcats .chip{flex:none;width:48px;height:48px;border-radius:16px;display:grid;place-items:center;color:#fff}.prcats svg{width:26px;height:26px}
+
+/* speech training */
+.modeseg{display:flex;gap:4px;padding:5px;border-radius:34px;background:var(--glass-b);border:1px solid var(--line);flex:none}
+.modeseg button{display:flex;align-items:center;justify-content:center;gap:8px;height:54px;padding:0 18px;border-radius:29px;font-size:19px;font-weight:850;color:var(--ink2)}
+.modeseg button svg{width:24px;height:24px}
+.modeseg button[aria-pressed=true]{color:#fff;background:linear-gradient(145deg,#4dabff,#0a6cff)}
+.modeseg button:nth-child(2)[aria-pressed=true]{background:linear-gradient(145deg,#4cd964,#1fa84a)}
+.modeseg.full{width:100%;margin-bottom:14px}.modeseg.full button{flex:1}
+@media (max-width:430px){.modeseg button{padding:0 12px;font-size:17px}.modeseg button svg{display:none}}
+.sphero{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px;width:100%;min-height:128px;border-radius:38px;margin:0 0 14px;background:linear-gradient(145deg,#4cd964,#1fa84a);color:#fff;font-size:clamp(28px,7vw,38px);font-weight:900;box-shadow:var(--shadow);text-align:center;padding:10px}
+.sphero small{font-size:clamp(16px,4vw,20px);font-weight:600;opacity:.95}
+.spsteps{display:grid;gap:12px;margin-bottom:14px}
+@media (min-width:700px){.spsteps{grid-template-columns:repeat(3,1fr)}}
+.spstep{display:flex;align-items:center;gap:14px;text-align:left;padding:14px 16px;border-radius:28px;background:var(--glass-b);border:1px solid var(--line);box-shadow:var(--shadow);min-height:96px}
+.spstep .chip{flex:none;width:64px;height:64px;border-radius:21px;display:grid;place-items:center;color:#fff;font-size:30px;font-weight:900}
+.spstep b{display:block;font-size:clamp(22px,5.4vw,28px);font-weight:850}.spstep small{display:block;font-size:clamp(15px,3.8vw,18px);color:var(--ink2);font-weight:600}
+.sdays{display:flex;gap:8px;justify-content:center;margin:6px 0 14px}.sdays i{font-style:normal;width:38px;height:38px;border-radius:19px;display:grid;place-items:center;font-size:14px;font-weight:800;background:var(--glass-b);border:2px solid var(--line);color:var(--ink2)}.sdays i.on{background:#1fa84a;border-color:#1fa84a;color:#fff}
+.sgrp{margin:6px 0 4px;font-size:15px;font-weight:800;letter-spacing:.06em;text-transform:uppercase;color:var(--ink2)}
+.stiles{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-bottom:12px}
+@media (min-width:700px){.stiles{grid-template-columns:repeat(5,1fr)}}
+.stile{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;min-height:104px;padding:8px 4px;border-radius:26px;background:var(--glass-b);border:1px solid var(--line);box-shadow:var(--shadow)}
+.stile b{font-size:clamp(34px,9vw,44px);font-weight:900;line-height:1}.stile small{font-size:15px;font-weight:700;color:var(--ink2)}
+.stile.word b{font-size:clamp(20px,5vw,26px);overflow-wrap:anywhere;text-align:center}
+.stile.full{border-color:#1fa84a;background:rgba(76,217,100,.2)}
+.lvlbtn{display:flex;align-items:center;justify-content:center;gap:10px;min-height:64px;width:100%;border-radius:32px;margin:2px 0 10px;background:linear-gradient(145deg,#4cd964,#1fa84a);color:#fff;font-size:21px;font-weight:850}
+.trsteps{display:flex;justify-content:center;gap:8px;margin-bottom:10px}.trsteps span{padding:6px 14px;border-radius:18px;font-size:16px;font-weight:800;background:var(--glass-b);border:1px solid var(--line);color:var(--ink2)}.trsteps span.on{background:#ff8a00;border-color:#ff8a00;color:#fff}
+.mouth{display:block;margin:0 auto 2px;width:min(130px,34vw);height:auto}
+.trcue{margin-top:8px;font-size:clamp(17px,4.4vw,22px);font-weight:600;color:var(--ink2)}
+.trins{text-align:center;font-size:clamp(16px,4vw,20px);font-weight:700;color:var(--ink2);margin:0 4px 6px}
+.mthd h3{font-size:clamp(20px,5vw,24px);margin:18px 0 6px}.mthd p,.mthd li{font-size:clamp(17px,4.2vw,20px);line-height:1.45}.mthd ul{padding-left:20px}
+.mthd .ref{font-size:14px;color:var(--ink2);line-height:1.4}
 </style>
 </head>
 <body>
@@ -456,6 +487,24 @@ const UI={
   prLangL:T('Taal om te oefenen','Language to practise','Idioma para practicar'), prLast:T('Laatste keer','Last time','Última vez'),
   prNoMic:T('Geen microfoon beschikbaar.','No microphone available.','Micrófono no disponible.'),
   prPraise:[T('Goed zo!','Good!','¡Bien!'),T('Mooi!','Nice!','¡Genial!'),T('Super!','Great!','¡Estupendo!'),T('Zo kan het!','That is it!','¡Así es!')],
+  modeTalk:T('Praten','Talk','Hablar'), modeSpeech:T('Spraak','Speech','Habla'),
+  spTitle:T('Spraaktraining','Speech training','Entrenamiento del habla'),
+  spToday:T('Vandaag oefenen','Practise today','Practicar hoy'), spTodayD:T('6 korte oefeningen, 5 tot 10 minuten','6 short exercises, 5 to 10 minutes','6 ejercicios cortos, 5 a 10 minutos'),
+  spStep1:T('Klanken','Sounds','Sonidos'), spStep2:T('Woorden','Words','Palabras'), spStep3:T('Zinnen','Phrases','Frases'),
+  spStep1D:T('Eerst de klanken, met de mond te zien','First the sounds, shown on the mouth','Primero los sonidos, con la boca a la vista'),
+  spStep2D:T('Korte woorden, dan langere en namen','Short words, then longer ones and names','Palabras cortas, luego largas y nombres'),
+  spStep3D:T('Hele zinnen, zelf gekozen','Whole phrases, chosen by you','Frases completas, elegidas por ti'),
+  spWeek:T('Deze week','This week','Esta semana'), spMethod:T('Hoe werkt dit? (onderzoek)','How does this work? (research)','¿Cómo funciona? (investigación)'),
+  spMastered:T('beheerst','mastered','dominados'), spStartLvl:T('Oefen dit niveau','Practise this level','Practicar este nivel'),
+  trS0:T('Samen met de stem','Together with the voice','Junto con la voz'), trS1:T('Luister, dan jij','Listen, then you','Escucha, luego tú'), trS2:T('Nu zelf','Now on my own','Ahora sola'),
+  trC0:T('Samen','Together','Juntas'), trC1:T('Na','After','Después'), trC2:T('Alleen','Alone','Sola'),
+  trI0:T('Kijk naar de mond. Zeg het tegelijk met de stem, langzaam.','Watch the mouth. Say it at the same time as the voice, slowly.','Mira la boca. Dilo a la vez que la voz, despacio.'),
+  trI1:T('Luister eerst. Zeg het daarna zelf.','Listen first. Then say it yourself.','Escucha primero. Luego dilo tú.'),
+  trI2:T('Zonder voorbeeld. Probeer het zelf.','No example. Try it yourself.','Sin ejemplo. Inténtalo tú.'),
+  trAlmost:T('Bijna','Almost','Casi'), trHow:T('Hoe ging het?','How did it go?','¿Cómo fue?'),
+  trMixed:T('Nu door elkaar','Now mixed up','Ahora mezclado'),
+  trBack:T('Terug naar Spraak','Back to Speech','Volver a Habla'),
+  trWait:T('Goed gedaan. Kom later vandaag nog een keer, korte sessies werken het best.','Well done. Come back later today, short sessions work best.','Muy bien. Vuelve más tarde hoy; las sesiones cortas funcionan mejor.'),
   prPick:T('Kies zelf wat je wilt oefenen','Choose what you want to practise','Elige qué quieres practicar'),
   prDoneBtn:T('Klaar','Done','Listo'), prTap:T('Tik op een zin om alleen die te oefenen.','Tap a phrase to practise just that one.','Toca una frase para practicar solo esa.'),
   prSel:T('gekozen','chosen','elegidas'),
@@ -952,7 +1001,7 @@ function unlockTTS(){
 }
 ['touchstart','pointerdown','click'].forEach(ev=>document.addEventListener(ev,unlockTTS,{passive:true}));
 if(hasTTS){try{speechSynthesis.getVoices();speechSynthesis.addEventListener('voiceschanged',()=>{})}catch(e){}}
-function speak(text,l,rate){
+function speak(text,l,rate,cb){
   if(!hasTTS)return;
   const ss=speechSynthesis;
   const run=()=>{
@@ -960,7 +1009,8 @@ function speak(text,l,rate){
       const u=new SpeechSynthesisUtterance(text);
       u.lang=CODE[l];u.rate=rate||.9;u.volume=1;
       const v=voiceFor(l);if(v)u.voice=v;
-      window.__utt=u; /* keep a reference: Safari may drop it otherwise */
+      if(cb){u.onend=cb;u.onerror=cb}
+           window.__utt=u; /* keep a reference: Safari may drop it otherwise */
       try{ss.resume()}catch(e){}
       ss.speak(u);
     }catch(e){}
@@ -1014,7 +1064,7 @@ function pageTitle(icon,col,title){
 }
 
 function homeHTML(){
-  return `<div class="homebars"><button class="datebar" data-go="today">${ico('calendar')}<span>${dateShort(lang)}</span></button><button class="practbar" data-go="practice">${ico('speaker')}<span>${pick(UI.prTitle,lang)}</span></button></div><div class="grid home">`+HOME.map(id=>{
+  return `<div class="homebars"><button class="datebar" data-go="today">${ico('calendar')}<span>${dateShort(lang)}</span></button>${modeSeg('talk')}</div><div class="grid home">`+HOME.map(id=>{
     const c=cat(id);
     return `<button class="tile" data-go="${id}" style="${grad(c.col)}"><span class="ico">${ico(c.icon)}</span><span class="lbl">${pick(c.title,lang)}</span></button>`;
   }).join('')+'</div>';
@@ -1026,8 +1076,13 @@ const CATS_EXTRA={
   story:{icon:'book',col:COL.indigo,title:T('Mijn verhaal','My story','Mi historia')},
   settings:{icon:'sliders',col:COL.gray,title:T('Instellingen','Settings','Ajustes')},
   today:{icon:'calendar',col:COL.orange,title:T('Vandaag','Today','Hoy')},
-  practice:{icon:'speaker',col:COL.green,title:T('Oefenen','Practice','Practicar')},
+  practice:{icon:'speaker',col:COL.green,title:T('Zinnen','Phrases','Frases')},
   practicepick:{icon:'star',col:COL.orange,title:T('Kies zinnen','Choose phrases','Elegir frases')},
+  speech:{icon:'brain',col:COL.teal,title:T('Spraaktraining','Speech training','Entrenamiento del habla')},
+  tsounds:{icon:'speaker',col:COL.pink,title:T('Klanken','Sounds','Sonidos')},
+  twords:{icon:'chat',col:COL.orange,title:T('Woorden','Words','Palabras')},
+  train:{icon:'speaker',col:COL.teal,title:T('Oefenen','Practice','Practicar')},
+  tabout:{icon:'book',col:COL.slate,title:T('Hoe werkt dit?','How does this work?','¿Cómo funciona?')},
   practicerun:{icon:'speaker',col:COL.green,title:T('Oefenen','Practice','Practicar')},
   numpad:{icon:'plus',col:COL.indigo,title:T('Cijfers','Numbers','Números')},
   painmap:{icon:'bolt',col:COL.red,title:T('Pijnkaart','Pain map','Mapa del dolor')},
@@ -1338,6 +1393,230 @@ function prAct(a){
   if(a==='full'){PR.c=prCur().ch.length-1;prRender();return}
   if(a==='skip'){PR.skipNow=true;prAdvance(false);return}
 }
+
+/* ---------- speech training (Spraak): sounds, then words, then phrases ---------- */
+const SPN='nl',TRMAX=10*60*1000;
+const modeSeg=(on,full)=>`<div class="modeseg${full?' full':''}"><button data-home="1" aria-pressed="${on==='talk'}">${ico('chat')}<span>${pick(UI.modeTalk,lang)}</span></button><button data-go="speech" aria-pressed="${on==='speech'}">${ico('speaker')}<span>${pick(UI.modeSpeech,lang)}</span></button></div>`;
+const tlog=()=>ls.get('elles.tlog',{});
+const tmark=(id,ok)=>{const L=tlog(),r=L[id]||{ok:0,n:0,t:0};r.n++;if(ok)r.ok++;r.t=Date.now();L[id]=r;ls.set('elles.tlog',L)};
+const tdone=id=>((tlog()[id]||{}).ok||0)>=3;
+const tdayKey=d=>{d=d||new Date();return d.getFullYear()+'-'+(d.getMonth()+1)+'-'+d.getDate()};
+const shuffle=a=>{a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
+const sylN=s=>Math.max(1,s.split(/[\s·-]+/).filter(Boolean).length);
+
+const SGRP={v:T('Klinkers','Vowels','Vocales'),l:T('Lippen','Lips','Labios'),f:T('Tanden en lip','Teeth and lip','Dientes y labio'),t:T('Tongpunt','Tongue tip','Punta de la lengua'),k:T('Achterin de mond','Back of the mouth','Parte trasera'),s:T('Sissende klanken','Hissing sounds','Sonidos silbantes'),r:T('De r','The r','La r')};
+const SDEF=[
+ ['v','aa','open','Mond wijd open','Mouth wide open','Boca bien abierta',['aa','aa aa aa']],
+ ['v','oe','round','Lippen rond en vooruit, klein gaatje','Lips rounded and forward, small hole','Labios redondos y hacia delante',['oe','oe oe oe']],
+ ['v','ie','wide','Lippen breed, zoals lachen','Lips wide, like smiling','Labios anchos, como sonreír',['ie','ie ie ie']],
+ ['v','oo','round','Lippen rond, iets groter dan bij oe','Lips round, a bit bigger than for oe','Labios redondos, un poco más abiertos',['oo','oo oo oo']],
+ ['v','ee','wide','Lippen iets breed, mond half open','Lips slightly wide, mouth half open','Labios algo anchos, boca entreabierta',['ee','ee ee ee']],
+ ['l','m','closed','Lippen dicht, zoem door je neus','Lips closed, hum through your nose','Labios cerrados, zumba por la nariz'],
+ ['l','p','closed','Lippen dicht, dan een klein plofje lucht','Lips closed, then a small puff of air','Labios cerrados, luego un pequeño soplo'],
+ ['l','b','closed','Lippen dicht, stem aan, zacht plofje','Lips closed, voice on, soft pop','Labios cerrados, con voz, suave'],
+ ['f','f','teeth','Boventanden op de onderlip, blaas zacht','Top teeth on lower lip, blow softly','Dientes de arriba sobre el labio, sopla suave'],
+ ['f','w','teeth','Boventanden bijna op de onderlip, met stem','Top teeth near lower lip, with voice','Dientes casi sobre el labio, con voz'],
+ ['t','t','tip','Tongpunt achter de boventanden, klein tikje','Tongue tip behind top teeth, small tap','Punta de la lengua tras los dientes, toque pequeño'],
+ ['t','d','tip','Tongpunt achter de boventanden, met stem','Tongue tip behind top teeth, with voice','Punta tras los dientes, con voz'],
+ ['t','n','tip','Tongpunt boven, zoem door je neus','Tongue tip up, hum through your nose','Punta arriba, zumba por la nariz'],
+ ['t','l','tip','Tongpunt boven, lucht langs de zijkant','Tongue tip up, air along the sides','Punta arriba, aire por los lados'],
+ ['k','k','back','Achterkant van de tong omhoog, dan los','Back of the tongue up, then release','Parte trasera de la lengua arriba, y suelta'],
+ ['k','g','back','Achterin de mond, zacht wrijvend, met stem','Back of the mouth, soft friction, with voice','Al fondo de la boca, con fricción suave'],
+ ['k','h','open','Mond open, blaas zacht lucht uit','Mouth open, breathe out softly','Boca abierta, suelta aire suave'],
+ ['s','s','hiss','Tanden bijna dicht, de lucht sist','Teeth almost together, the air hisses','Dientes casi juntos, el aire silba'],
+ ['s','z','hiss','Zoals s, maar met stem (zoemen)','Like s but with voice (buzzing)','Como la s pero con voz (zumbido)'],
+ ['s','sj','sh','Lippen rond en vooruit, zacht sissen','Lips rounded forward, soft hush','Labios redondos hacia delante, suave'],
+ ['r','r','r','Tong trilt of rolt achter de tanden','Tongue vibrates behind the teeth','La lengua vibra tras los dientes'],
+];
+const SOUNDS=[],SITEMS=[],IT={};
+SDEF.forEach(([g,sym,mouth,nl,en,es,items])=>{
+  const list=items||[sym+'a',sym+'oe',sym+'ie',[sym+'a',sym+'a',sym+'a'].join(' ')];
+  const snd={id:'s-'+sym,g,sym,mouth,cue:T(nl,en,es),items:[]};
+  list.forEach((tx,i)=>{const o={id:'s-'+sym+'-'+i,type:'s',text:tx,n:sylN(tx),snd};IT[o.id]=o;snd.items.push(o);SITEMS.push(o)});
+  SOUNDS.push(snd);
+});
+const WDEF=[
+ [1,'ja','yes','sí'],[1,'nee','no','no'],[1,'hoi','hi','hola'],[1,'dag','bye','adiós'],[1,'thee','tea','té'],[1,'melk','milk','leche'],[1,'bed','bed','cama'],[1,'pijn','pain','dolor'],[1,'moe','tired','cansada'],[1,'hulp','help','ayuda'],
+ [2,'ma-ma','mum','mamá'],[2,'pa-pa','dad','papá'],[2,'wa-ter','water','agua'],[2,'kof-fie','coffee','café'],[2,'ap-pel','apple','manzana'],[2,'bo-ter','butter','mantequilla'],[2,'lek-ker','tasty','rico'],[2,'dank-je','thanks','gracias'],[2,'hon-ger','hunger','hambre'],[2,'ta-fel','table','mesa'],
+ [3,'El-les'],[3,'Rie-kie'],[3,'An-ja'],[3,'Rob-bie'],[3,'San-der'],[3,'Le-o-ra'],[3,'Ru-ben'],[3,'Tjien-ta'],[3,'Al-co'],[3,'An-to-nel-la'],
+ [4,'als-je-blieft','please','por favor'],[4,'dank-je-wel','thank you','gracias'],[4,'goe-de-mor-gen','good morning','buenos días'],[4,'zie-ken-huis','hospital','hospital'],[4,'me-di-cijn','medicine','medicina'],[4,'dok-ter','doctor','médico'],[4,'te-le-vi-sie','television','televisión'],[4,'koel-kast','fridge','nevera'],[4,'ver-pleeg-ster','nurse','enfermera'],
+];
+const WLVL={1:T('Niveau 1: korte woorden','Level 1: short words','Nivel 1: palabras cortas'),2:T('Niveau 2: twee lettergrepen','Level 2: two syllables','Nivel 2: dos sílabas'),3:T('Niveau 3: namen','Level 3: names','Nivel 3: nombres'),4:T('Niveau 4: langere woorden','Level 4: longer words','Nivel 4: palabras largas')};
+const WITEMS=WDEF.map(([lv,d,en,es])=>{const parts=d.split('-'),text=parts.join('');const o={id:'w-'+text,type:'w',lvl:lv,text,parts,n:parts.length,gloss:en?T(text,en,es):null};IT[o.id]=o;return o});
+
+function mouthSvg(k){
+  const L='#e8576b',D='#4a1424',TG='#ff8fa3',W='#fff';
+  const o={
+   closed:`<path d="M18 46 Q38 34 60 40 Q82 34 102 46 Q82 64 60 61 Q38 64 18 46Z" fill="${L}"/><path d="M20 47 Q60 54 100 47" stroke="${D}" stroke-width="3" fill="none"/>`,
+   open:`<ellipse cx="60" cy="45" rx="36" ry="28" fill="${L}"/><ellipse cx="60" cy="45" rx="25" ry="18" fill="${D}"/><ellipse cx="60" cy="55" rx="15" ry="7" fill="${TG}"/>`,
+   wide:`<path d="M8 45 Q60 24 112 45 Q60 68 8 45Z" fill="${L}"/><path d="M22 45 Q60 33 98 45 Q60 57 22 45Z" fill="${D}"/><path d="M28 44 Q60 36 92 44 L92 47 Q60 40 28 47Z" fill="${W}"/>`,
+   round:`<circle cx="60" cy="45" r="25" fill="${L}"/><circle cx="60" cy="45" r="11" fill="${D}"/>`,
+   teeth:`<path d="M16 45 Q60 24 104 45 Q60 70 16 45Z" fill="${L}"/><path d="M34 40 Q60 35 86 40 L84 51 Q60 55 36 51Z" fill="${W}"/><path d="M28 52 Q60 66 92 52 Q60 76 28 52Z" fill="${L}"/>`,
+   tip:`<ellipse cx="60" cy="45" rx="34" ry="26" fill="${L}"/><ellipse cx="60" cy="45" rx="23" ry="16" fill="${D}"/><rect x="42" y="30" width="36" height="6" rx="3" fill="${W}"/><ellipse cx="60" cy="37" rx="8" ry="5" fill="${TG}"/>`,
+   back:`<ellipse cx="60" cy="45" rx="34" ry="26" fill="${L}"/><ellipse cx="60" cy="45" rx="23" ry="16" fill="${D}"/><ellipse cx="60" cy="55" rx="16" ry="8" fill="${TG}"/><path d="M60 22 v10 m-5 -4 l5 5 l5 -5" stroke="${W}" stroke-width="3" fill="none" stroke-linecap="round"/>`,
+   hiss:`<path d="M12 45 Q60 28 108 45 Q60 62 12 45Z" fill="${L}"/><rect x="30" y="39" width="60" height="12" rx="4" fill="${W}"/><path d="M30 45 H90" stroke="${D}" stroke-width="2"/>`,
+   sh:`<ellipse cx="60" cy="45" rx="28" ry="19" fill="${L}"/><ellipse cx="60" cy="45" rx="17" ry="9" fill="${D}"/><rect x="48" y="40" width="24" height="9" rx="3" fill="${W}"/>`,
+   r:`<ellipse cx="60" cy="45" rx="34" ry="26" fill="${L}"/><ellipse cx="60" cy="45" rx="23" ry="16" fill="${D}"/><path d="M42 44 q6 -8 12 0 t12 0 t12 0" stroke="${TG}" stroke-width="5" fill="none" stroke-linecap="round"/>`
+  }[k]||'';
+  return `<svg class="mouth" viewBox="0 0 120 90" aria-hidden="true">${o}</svg>`;
+}
+
+function speechHTML(){
+  const l=lang,c=CATS_EXTRA.speech,L=tlog();
+  const sm=SITEMS.filter(x=>tdone(x.id)).length,wm=WITEMS.filter(x=>tdone(x.id)).length;
+  const days=ls.get('elles.tdays',{});
+  let h=modeSeg('speech',1)+pageTitle(c.icon,c.col,pick(UI.spTitle,l));
+  h+=`<button class="sphero" data-tplan="1">${pick(UI.spToday,l)}<small>${pick(UI.spTodayD,l)}</small></button>`;
+  const dd=[];for(let i=6;i>=0;i--){const d=new Date();d.setDate(d.getDate()-i);dd.push(`<i class="${days[tdayKey(d)]?'on':''}">${d.getDate()}</i>`)}
+  h+=`<div class="disc" style="text-align:center">${pick(UI.spWeek,l)}</div><div class="sdays">${dd.join('')}</div>`;
+  h+=`<div class="spsteps">
+   <button class="spstep" data-go="tsounds"><span class="chip" style="${grad(COL.pink)}">1</span><span><b>${pick(UI.spStep1,l)}</b><small>${pick(UI.spStep1D,l)}</small><small>${sm}/${SITEMS.length} ${pick(UI.spMastered,l)}</small></span></button>
+   <button class="spstep" data-go="twords"><span class="chip" style="${grad(COL.orange)}">2</span><span><b>${pick(UI.spStep2,l)}</b><small>${pick(UI.spStep2D,l)}</small><small>${wm}/${WITEMS.length} ${pick(UI.spMastered,l)}</small></span></button>
+   <button class="spstep" data-go="practice"><span class="chip" style="${grad(COL.green)}">3</span><span><b>${pick(UI.spStep3,l)}</b><small>${pick(UI.spStep3D,l)}</small></span></button>
+  </div>`;
+  h+=`<h2 class="sec">${pick(UI.prRec,l)}</h2><div class="tabs"><div class="seg"><button data-prec="0" aria-pressed="${!ls.get('elles.prec',0)}">${pick(UI.off,l)}</button><button data-prec="1" aria-pressed="${!!ls.get('elles.prec',0)}">${pick(UI.on,l)}</button></div></div><p class="disc">${pick(UI.prRecD,l)}</p>`;
+  h+=`<button class="prbtn" style="width:100%;margin-top:8px" data-go="tabout">${ico('book')}<span>${pick(UI.spMethod,l)}</span></button>`;
+  return h;
+}
+function tsoundsHTML(){
+  const l=lang,c=CATS_EXTRA.tsounds;let h=pageTitle(c.icon,c.col,pick(c.title,l));
+  Object.keys(SGRP).forEach(g=>{
+    h+=`<div class="sgrp">${pick(SGRP[g],l)}</div><div class="stiles">`+SOUNDS.filter(s=>s.g===g).map(s=>{
+      const m=s.items.filter(x=>tdone(x.id)).length;
+      return `<button class="stile${m===s.items.length?' full':''}" data-tsound="${s.id}"><b>${s.sym}</b><small>${m}/${s.items.length}${m===s.items.length?' ★':''}</small></button>`}).join('')+`</div>`;
+  });
+  return h;
+}
+function twordsHTML(){
+  const l=lang,c=CATS_EXTRA.twords;let h=pageTitle(c.icon,c.col,pick(c.title,l));
+  [1,2,3,4].forEach(lv=>{
+    h+=`<h2 class="sec">${pick(WLVL[lv],l)}</h2><button class="lvlbtn" data-tlvl="${lv}">${ico('play')}<span>${pick(UI.spStartLvl,l)}</span></button><div class="stiles">`+WITEMS.filter(w=>w.lvl===lv).map(w=>`<button class="stile word${tdone(w.id)?' full':''}" data-tword="${w.id}"><b>${w.parts.join('·')}</b><small>${tdone(w.id)?'★':(w.gloss&&l!=='nl'?pick(w.gloss,l):'')}</small></button>`).join('')+`</div>`;
+  });
+  return h;
+}
+function trCur(){return TR.q[TR.i]}
+function trainHTML(){
+  if(!TR)return speechHTML();
+  const l=lang;
+  if(TR.over)return `<section class="card prend"><div class="big">${pick(UI.prGreat,l)}</div><p>${TR.done} ${pick(UI.prDone,l)}</p><p>${pick(UI.trWait,l)}</p></section><button class="prbtn good" style="width:100%" data-tr="close">${ico('check')}<span>${pick(UI.trBack,l)}</span></button>`;
+  const it=trCur(),pct=Math.min(100,(Date.now()-TR.start)/TRMAX*100);
+  const chips=[UI.trC0,UI.trC1,UI.trC2].map((x,i)=>`<span class="${i===TR.st?'on':''}">${pick(x,l)}</span>`).join('');
+  const dots=Array.from({length:it.n},()=>'<i></i>').join('');
+  const cue=it.type==='s'?pick(it.snd.cue,l):(it.gloss&&l!=='nl'?pick(it.gloss,l):'');
+  return `<div class="prtop"><span>${Math.min(TR.i+1,TR.q.length)} / ${TR.q.length}${TR.mixed?' · '+pick(UI.trMixed,l):''}</span><div class="prtime"><i style="width:${pct}%"></i></div><button class="back" style="display:flex;height:44px" data-tr="end">${pick(UI.prEnd,l)}</button></div>
+   <div class="trsteps">${TR.mixed?'':chips}</div>
+   <section class="card prcard">${it.type==='s'?mouthSvg(it.snd.mouth):''}<div class="prtxt">${it.type==='w'?it.parts.join('·'):it.text}</div>${cue?`<div class="trcue">${cue}</div>`:''}<div class="pdots" id="pdots">${dots}</div></section>
+   <p class="trins">${pick(UI['trI'+TR.st],l)}</p>
+   <div class="prmsg" id="prmsg">${TR.msg||''}</div><div class="prbar" id="prbar"><i></i></div>
+   <div class="prbtns">
+    <button class="prbtn big" id="pyou" data-tr="go">${ico(TR.st===2?'chat':'speaker')}<span>${pick(UI['trS'+TR.st],l)}</span></button>
+    ${TR.url?`<button class="prbtn" data-tr="mine" style="grid-column:1/-1">${ico('speaker')}<span>${pick(UI.prMine,l)}</span></button>`:''}
+    <button class="prbtn good" data-tr="ok">${ico('check')}<span>${pick(UI.prOk,l)}</span></button>
+    <button class="prbtn" data-tr="almost">${ico('turnr')}<span>${pick(UI.trAlmost,l)}</span></button>
+    <button class="prbtn" data-tr="again">${ico('repeat')}<span>${pick(UI.prAgain,l)}</span></button>
+    <button class="prbtn" data-tr="skip">${ico('turnr')}<span>${pick(UI.prNext,l)}</span></button>
+   </div>`;
+}
+const trRender=()=>{const m=$('#main');if(m){m.innerHTML=trainHTML();window.scrollTo(0,0)}};
+const trUrlClear=()=>{if(TR&&TR.url){try{URL.revokeObjectURL(TR.url)}catch(e){}TR.url=null}};
+function trStart(items){
+  if(!items.length)return;
+  TR={items:items.slice(),q:items.slice(),i:0,st:0,start:Date.now(),done:0,ok:0,mixed:false,busy:false,msg:'',url:null,over:false};
+  location.hash='train';
+}
+function trFinish(){
+  if(!TR)return;trUrlClear();
+  if(TR.done>0){const d=ls.get('elles.tdays',{}),k=tdayKey();d[k]=(d[k]||0)+1;ls.set('elles.tdays',d)}
+  TR.over=true;trRender();
+}
+function trNext(){
+  trUrlClear();TR.msg='';
+  if(TR.i>=TR.q.length||Date.now()-TR.start>TRMAX){
+    if(!TR.mixed&&TR.i>=TR.q.length&&TR.items.length>1&&Date.now()-TR.start<TRMAX-90000){TR.mixed=true;TR.q=shuffle(TR.items);TR.i=0;TR.st=2}
+    else{trFinish();return}
+  }
+  trRender();
+}
+function trRate(r){
+  if(!TR||TR.busy)return;
+  const it=trCur();
+  if(r==='skip'){TR.i++;TR.st=TR.mixed?2:0}
+  else if(r==='ok'){
+    if(TR.st<2)TR.st++;
+    else{tmark(it.id,true);TR.ok++;TR.done++;TR.i++;TR.st=TR.mixed?2:0}
+  }else if(r==='almost'){if(TR.st===2)tmark(it.id,false)}
+  else{if(TR.st===2)tmark(it.id,false);if(TR.st>0&&!TR.mixed)TR.st--}
+  trNext();
+  if((r==='again')&&TR&&!TR.over)trAuto();
+}
+function trAuto(){/* replay the model after "again" */try{const it=trCur();if(it&&TR.st<2)speak(it.text,SPN,TR.st===0?.55:.85)}catch(e){}}
+function trDots(per,delay){document.querySelectorAll('#pdots i').forEach((d,i)=>{d.classList.remove('on');setTimeout(()=>d.classList.add('on'),delay+i*per)})}
+function trBar(ms){const bar=$('#prbar');if(!bar)return;bar.classList.remove('run');void bar.offsetWidth;bar.querySelector('i').style.transition=`width ${ms}ms linear`;bar.classList.add('run')}
+const speakDone=(text,rate,max)=>new Promise(res=>{let d=false;const f=()=>{if(!d){d=true;res()}};try{speak(text,SPN,rate,f)}catch(e){}setTimeout(f,max)});
+async function trGo(){
+  if(!TR||TR.busy)return;TR.busy=true;
+  const it=trCur(),n=it.n,btn=$('#pyou'),msg=$('#prmsg');
+  try{if(hasTTS)speechSynthesis.cancel()}catch(e){}
+  if(btn)btn.classList.add('dis');if(msg)msg.textContent='';
+  if(TR.st===0){
+    const per=900;trDots(per,350);const total=n*per+900;trBar(total);
+    await Promise.all([speakDone(it.text,.55,total+2500),new Promise(r=>setTimeout(r,total))]);
+  }else{
+    if(TR.st===1){await speakDone(it.text,.85,n*900+3500);await new Promise(r=>setTimeout(r,350))}
+    const dur=Math.max(3000,600+n*700+1000);
+    const rec=await prRecStart();
+    trDots(700,400);trBar(dur);
+    await new Promise(r=>setTimeout(r,dur));
+    if(rec){rec.mr.stop();const blob=await rec.done;trUrlClear();if(TR)TR.url=URL.createObjectURL(blob)}
+  }
+  if(!TR)return;
+  TR.busy=false;TR.msg=pick(UI.trHow,lang);
+  if(!TR.over)trRender();
+}
+function trAct(a){
+  if(a==='close'){TR=null;location.hash='speech';return}
+  if(!TR)return;
+  if(a==='end'){trFinish();return}
+  if(a==='go'){trGo();return}
+  if(a==='mine'){if(TR.url)try{new Audio(TR.url).play()}catch(e){}return}
+  trRate(a);
+}
+function trPlan(){
+  const L=tlog(),un=a=>a.filter(x=>!tdone(x.id));
+  const sU=un(SITEMS),wU=un(WITEMS),open=SITEMS.filter(x=>tdone(x.id)).length>=8;
+  let items=open?[...sU.slice(0,2),...wU.slice(0,2)]:sU.slice(0,4);
+  const rev=[...SITEMS,...WITEMS].filter(x=>tdone(x.id)&&!items.includes(x)).sort((a,b)=>L[a.id].t-L[b.id].t);
+  items=[...items,...rev.slice(0,6-items.length)];
+  if(items.length<6)items.push(...[...sU,...wU].filter(x=>!items.includes(x)).slice(0,6-items.length));
+  return items;
+}
+const M=(a,b,c)=>T(a,b,c);
+function taboutHTML(){
+  const l=lang,c=CATS_EXTRA.tabout;
+  const P=[
+   [M('Korte sessies, vaak herhaald','Short sessions, repeated often','Sesiones cortas, repetidas a menudo'),
+    M('Het spraakmotorsysteem herleert door veel herhalingen. Meerdere korte sessies per dag (5 tot 10 minuten) werken beter dan één lange. In onderzoek naar afasie na een beroerte hebben mensen die intensiever oefenen vaker betere resultaten.','The speech motor system relearns through many repetitions. Several short sessions a day (5 to 10 minutes) work better than one long one. In stroke aphasia research, more intensive therapy tends to give better results.','El sistema motor del habla se reaprende con muchas repeticiones. Varias sesiones cortas al día (5 a 10 minutos) funcionan mejor que una larga. En la investigación sobre afasia tras un ictus, la terapia más intensiva suele dar mejores resultados.')],
+   [M('Van klank naar woord naar zin','From sound to word to sentence','De sonido a palabra a frase'),
+    M('Bij spraakapraxie wordt vaak eerst met losse klanken en korte woorden geoefend, daarna met langere woorden en zinnen. We beginnen met klanken die je goed op de mond kunt zien (lippen), en bouwen op naar achterin de mond.','In apraxia of speech, therapy often starts with single sounds and short words, then longer words and sentences. We start with sounds you can see on the lips and build towards the back of the mouth.','En la apraxia del habla se suele empezar con sonidos sueltos y palabras cortas, luego palabras largas y frases. Empezamos con sonidos que se ven en los labios y avanzamos hacia el fondo de la boca.')],
+   [M('Kijk, luister, zeg samen, zeg alleen','Watch, listen, say together, say alone','Mira, escucha, di juntas, di sola'),
+    M('Dit is de "integrale stimulatie"-aanpak: eerst kijken en luisteren, dan samen met de stem spreken, dan zelf. Samen spreken met een voorbeeld ("speech entrainment") hielp mensen met niet-vloeiende spraak na een beroerte vloeiender te spreken.','This is the "integral stimulation" approach: watch and listen first, then speak together with the voice, then alone. Speaking along with a model ("speech entrainment") helped people with non-fluent speech after stroke speak more fluently.','Es el enfoque de "estimulación integral": mirar y escuchar, hablar junto con la voz, y luego sola. Hablar a la vez con un modelo ("speech entrainment") ayudó a personas con habla no fluida tras un ictus.')],
+   [M('Langzaam, met ritme','Slowly, with rhythm','Despacio, con ritmo'),
+    M('De stippen geven de lettergrepen een vaste maat. Een langzaam tempo en een ritme maken klanken makkelijker te plannen. Ritmische en melodische methoden werken het best bij mensen die alles begrijpen maar moeilijk spreken.','The dots give syllables a steady beat. A slow pace and rhythm make sounds easier to plan. Rhythmic and melodic methods work best for people who understand everything but find speaking hard.','Los puntos dan un compás a las sílabas. Un ritmo lento facilita planificar los sonidos. Los métodos rítmicos y melódicos funcionan mejor en personas que lo entienden todo pero hablan con dificultad.')],
+   [M('Eerst blokken, dan door elkaar','First blocks, then mixed','Primero bloques, luego mezclado'),
+    M('Eerst herhaal je één klank of woord een paar keer; daarna komen ze door elkaar. Dit "willekeurig oefenen" maakt het geleerde duurzamer.','First you repeat one sound or word a few times; then they come mixed up. This "random practice" makes learning last longer.','Primero repites un sonido o palabra varias veces; después se mezclan. Esta "práctica aleatoria" hace que lo aprendido dure más.')],
+   [M('Zelf beoordelen en jezelf terughoren','Rate yourself and hear yourself','Valorarte y escucharte'),
+    M('Zelf beoordelen (Gelukt, Bijna, Nog een keer) en optioneel je stem terughoren helpt je eigen spraak te leren controleren. Hulp van Ashu of een therapeut bij het beoordelen is waardevol.','Rating yourself (Got it, Almost, Again) and optionally hearing your voice back helps you learn to monitor your own speech. Help from a partner or therapist with the rating is valuable.','Valorarte (Lo logré, Casi, Otra vez) y escucharte, si quieres, ayuda a aprender a controlar tu propia habla. La ayuda de tu pareja o terapeuta para valorar es valiosa.')],
+   [M('Wat we bewust niet doen','What we deliberately leave out','Lo que dejamos fuera a propósito'),
+    M('Mond- en tongoefeningen zonder te spreken (zoals de tong zo ver mogelijk uitsteken). Het bewijs dat die de spraak verbeteren is zwak. Alle oefeningen hier zijn echte spraakklanken.','Mouth and tongue exercises without speaking (such as sticking the tongue out as far as possible). The evidence that these improve speech is weak. All exercises here are real speech sounds.','Ejercicios de boca y lengua sin hablar (como sacar la lengua al máximo). La evidencia de que mejoran el habla es débil. Todos los ejercicios aquí son sonidos reales del habla.')],
+   [M('Belangrijk','Important','Importante'),
+    M('Deze app oordeelt niet over uitspraak en vervangt geen logopedist. Laat een logopedist bepalen welk type spraakprobleem Elles heeft (apraxie, dysartrie of afasie), welke klanken het meest nodig zijn en hoe vaak te oefenen. Herstel na een beroerte gaat door; de eerste maanden zijn het snelst.','This app does not judge pronunciation and does not replace a speech therapist. Ask a therapist which type of speech problem Elles has (apraxia, dysarthria or aphasia), which sounds matter most and how often to practise. Recovery after stroke continues; the first months are fastest.','Esta app no juzga la pronunciación ni sustituye a un logopeda. Pide a un logopeda que determine qué tipo de problema del habla tiene Elles (apraxia, disartria o afasia), qué sonidos son más importantes y con qué frecuencia practicar. La recuperación tras un ictus continúa; los primeros meses son los más rápidos.')],
+  ];
+  let h=pageTitle(c.icon,c.col,pick(c.title,l))+'<div class="mthd">'+P.map(([a,b])=>`<h3>${pick(a,l)}</h3><p>${pick(b,l)}</p>`).join('');
+  h+=`<h3>${pick(M('Bronnen (zoek op of vraag de logopedist)','Sources (look up or ask the therapist)','Fuentes (búscalas o pregunta al logopeda)'),l)}</h3><ul class="ref"><li>Brady et al. (2016), Cochrane review: speech and language therapy for aphasia following stroke.</li><li>Maas et al. (2008), Principles of motor learning in treatment of motor speech disorders. AJSLP.</li><li>Ballard et al. (2015), Treatment for acquired apraxia of speech: a systematic review. AJSLP.</li><li>Fridriksson et al. (2012), Speech entrainment enables patients with Broca's aphasia to produce fluent speech. Brain.</li><li>Rosenbek et al. (1973), A treatment for apraxia of speech in adults. JSHD.</li><li>Albert, Sparks &amp; Helm (1973), Melodic intonation therapy for aphasia. Arch Neurol.</li></ul></div>`;
+  return h;
+}
+const SPR={speech:speechHTML,tsounds:tsoundsHTML,twords:twordsHTML,train:trainHTML,tabout:taboutHTML};
+let TR=null;
 function aboutHTML(){
   const c=CATS_EXTRA.about;
   return pageTitle(c.icon,c.col,pick(c.title,lang))+`<div class="grid">${ABOUT.map(o=>tile(o,o.go?COL.slate:COL.slate)).join('')}</div>`;
@@ -1371,10 +1650,10 @@ function render(){
   const id=(location.hash||'').slice(1);
   let h;
   const isHome=!id||(!CATS[id]&&!CATS_EXTRA[id]);
-  if(!id||(!CATS[id]&&!['med','about','info','story','painmap','staff','settings','numpad','today','practice','practicepick','practicerun'].includes(id))){h=homeHTML();document.body.classList.remove('show-back')}
+  if(!id||(!CATS[id]&&!['med','about','info','story','painmap','staff','settings','numpad','today','practice','practicepick','practicerun'].includes(id)&&!SPR[id])){h=homeHTML();document.body.classList.remove('show-back')}
   else{
     document.body.classList.add('show-back');
-    h=id==='med'?medHTML():id==='about'?aboutHTML():id==='info'||id==='story'?infoHTML(id):id==='painmap'?painmapHTML():id==='staff'?staffHTML():id==='settings'?settingsHTML():id==='numpad'?numpadHTML():id==='today'?todayHTML():id==='practice'?practiceHTML():id==='practicepick'?practicepickHTML():id==='practicerun'?practiceRunHTML():catHTML(id);
+    h=id==='med'?medHTML():id==='about'?aboutHTML():id==='info'||id==='story'?infoHTML(id):id==='painmap'?painmapHTML():id==='staff'?staffHTML():id==='settings'?settingsHTML():id==='numpad'?numpadHTML():id==='today'?todayHTML():id==='practice'?practiceHTML():SPR[id]?SPR[id]():id==='practicepick'?practicepickHTML():id==='practicerun'?practiceRunHTML():catHTML(id);
   }
   if(isHome)h=`<div id="repslot">${repeatBar()}</div><div id="favslot">${favRowHTML()}</div>`+h;else if(CATS[id])h=`<div id="repslot">${repeatBar()}</div>`+h;
   document.body.classList.toggle('has-fav',isHome&&!!favItems().length);
@@ -1451,6 +1730,12 @@ document.addEventListener('click',e=>{
   if(t.dataset.sp){const o=$('#ov')._o;speak(o.say[t.dataset.sp],t.dataset.sp);return}
   if(t.dataset.l&&t.parentElement.id==='seg'){lang=t.dataset.l;infoLang=null;try{localStorage.setItem('elles.lang',lang)}catch(_){}
     const y=window.scrollY;render();window.scrollTo(0,y);return}
+  if(t.dataset.home){location.hash='';return}
+  if(t.dataset.tr){trAct(t.dataset.tr);return}
+  if(t.dataset.tplan){trStart(trPlan());return}
+  if(t.dataset.tsound){const s=SOUNDS.find(x=>x.id===t.dataset.tsound);if(s)trStart(s.items);return}
+  if(t.dataset.tword){const w=IT[t.dataset.tword];if(w)trStart([w]);return}
+  if(t.dataset.tlvl){const a=WITEMS.filter(w=>w.lvl===+t.dataset.tlvl);const u=a.filter(w=>!tdone(w.id));trStart((u.length?u:a).slice(0,6));return}
   if(t.dataset.pr){prAct(t.dataset.pr);return}
   if(t.dataset.prgo!==undefined){const o=pset()[+t.dataset.prgo];if(o){PR={items:[o],i:0,c:0,start:Date.now(),done:0,ok:0,url:null,msg:'',busy:false,over:false};location.hash='practicerun'}return}
   if(t.dataset.pkc!==undefined){pickCat=t.dataset.pkc||null;render();return}
@@ -1506,7 +1791,7 @@ document.addEventListener('visibilitychange',()=>{
   if(document.hidden||$('#ov').classList.contains('open')||$('#pin').classList.contains('open'))return;
   const id=(location.hash||'').slice(1);if(!id||id==='today')render();
 });
-window.addEventListener('hashchange',()=>{closeOv();closePin();infoLang=null;if(location.hash!=='#practicepick')pickCat=null;if(PR&&location.hash!=='#practicerun'&&!PR.over){PR=null}pmSel.clear();pmView='front';render()});
+window.addEventListener('hashchange',()=>{closeOv();closePin();infoLang=null;if(location.hash!=='#practicepick')pickCat=null;if(PR&&location.hash!=='#practicerun'&&!PR.over){PR=null}if(TR&&location.hash!=='#train'&&!TR.over){TR=null}pmSel.clear();pmView='front';render()});
 render();
 vaultAuto().then(ok=>{if(ok)render()});
 /* offline support (only when served over http/https) */
