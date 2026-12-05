@@ -863,6 +863,8 @@ const CATS={
 
 const FRIENDS=['Sander','Leora','Ruben','Tjienta','Antonella','Alco','Keshen'];
 const FCOL=[COL.blue,COL.orange,COL.pink,COL.purple,COL.green,COL.indigo];
+const friendItem=(n,i)=>it('person',T(n,n,n),T(`Ik wil graag ${n} zien.`,`I would like to see ${n}.`,`Me gustaría ver a ${n}.`),{init:n[0],col:FCOL[i%FCOL.length]});
+const BASEFRIENDS=FRIENDS.length;
 CATS.health={icon:'beat',col:COL.red,title:T('Gezondheid','Health','Salud'),sections:[
   {items:[ it('warn',T('Nieuw of erger!','New or worse!','¡Nuevo o peor!'),T('Dit is nieuw of wordt erger. Roep alsjeblieft direct een verpleegkundige.','This is new or getting worse. Please call a nurse right away.','Esto es nuevo o está empeorando. Por favor, llama enseguida a una enfermera.'),{col:['#ff453a','#b3121a']}) ]},
   {title:T('Hart','Heart','Corazón'),items:[
@@ -931,7 +933,7 @@ CATS.health={icon:'beat',col:COL.red,title:T('Gezondheid','Health','Salud'),sect
   ]},
 ]};
 CATS.friends={icon:'people',col:COL.teal,title:T('Vrienden','Friends','Amigos'),sections:[
-  {title:T('Wie?','Who?','¿Quién?'),items:FRIENDS.map((n,i)=>it('person',T(n,n,n),T(`Ik wil graag ${n} zien.`,`I would like to see ${n}.`,`Me gustaría ver a ${n}.`),{init:n[0],col:FCOL[i%FCOL.length]}))},
+  {title:T('Wie?','Who?','¿Quién?'),items:FRIENDS.map((n,i)=>friendItem(n,i))},
   {title:T('Wat wil ik zeggen?','What do I want to say?','¿Qué quiero decir?'),items:[
     it('smile',T('Fijn dat je er bent','Glad you are here','Qué bien que estés'),T('Fijn dat je er bent.','I am glad you are here.','Me alegra que estés aquí.')),
     it('heart',T('Dank voor je bezoek','Thanks for visiting','Gracias por venir'),T('Dank je voor je bezoek.','Thank you for visiting.','Gracias por venir a verme.')),
@@ -1726,6 +1728,8 @@ const GU={
  rest:T('Goed gedaan. Kom later vandaag nog een keer.','Well done. Come back later today.','Muy bien. Vuelve más tarde hoy.'), more:T('Nog een keer spelen','Play again','Jugar otra vez'),
  needPh:T('Voeg eerst foto\'s toe om dit spel te spelen.','Add some photos first to play this game.','Añade fotos primero para jugar.'),
  phTap:T('Tik op een naam om een foto te kiezen of te maken.','Tap a name to choose or take a photo.','Toca un nombre para elegir o hacer una foto.'),
+ addPerson:T('Iemand toevoegen','Add someone','Añadir a alguien'), addPersonHint:T('Voornaam','First name','Nombre'),
+ addPersonD:T('Typ alleen de voornaam. Daarna tik je op de naam om een foto te maken of te kiezen. De foto blijft op deze iPad.','Type the first name only. Then tap the name to take or choose a photo. The photo stays on this iPad.','Escribe solo el nombre. Luego toca el nombre para hacer o elegir una foto. La foto se queda en este iPad.'),
  phClear:T('Alle foto\'s wissen','Delete all photos','Borrar todas las fotos'), phSure:T('Alle foto\'s wissen?','Delete all photos?','¿Borrar todas las fotos?'),
  tdPlan:T('Wat gebeurt er vandaag?','What is happening today?','¿Qué pasa hoy?'), tdAdd:T('Eigen activiteit','Own activity','Actividad propia'), tdAddB:T('Toevoegen','Add','Añadir'),
  tdQuiz:T('Wat gebeurde er vandaag?','What happened today?','¿Qué pasó hoy?'), tdNeed:T('Kies eerst minstens 2 dingen voor vandaag.','First choose at least 2 things for today.','Elige primero al menos 2 cosas para hoy.'),
@@ -1762,6 +1766,20 @@ const GMAXLV={pairs:6,seq:8,miss:6,who:4,num:6},GCAP=10*60*1000;
 const glv=k=>(ls.get('elles.glev',{})[k]||{lv:1}).lv;
 function gadj(k,ok){const A=ls.get('elles.glev',{}),r=A[k]||{lv:1,s:0};r.s=ok?(r.s>0?r.s+1:1):(r.s<0?r.s-1:-1);if(r.s>=2){r.lv=Math.min(GMAXLV[k]||8,r.lv+1);r.s=0}else if(r.s<=-2){r.lv=Math.max(1,r.lv-1);r.s=0}A[k]=r;ls.set('elles.glev',A)}
 const photos=()=>{const p=ls.get('elles.photos',{});if(p.Daddy){if(!p.Papa)p.Papa=p.Daddy;delete p.Daddy;ls.set('elles.photos',p)}return p};
+const customPeople=()=>ls.get('elles.people',[]);
+function addFriendLocal(n){FRIENDS.push(n);const it=CATS.friends.sections[0].items;it.push(friendItem(n,FRIENDS.length-1))}
+function loadPeople(){customPeople().forEach(n=>{if(!FRIENDS.includes(n)&&!FAMILY.some(f=>f.n===n)&&n!=='Ashu')addFriendLocal(n)})}
+function cleanName(s){s=(s||'').replace(/[<>&"'`]/g,'').trim().replace(/\s+/g,' ').slice(0,20);return s?s[0].toUpperCase()+s.slice(1):''}
+function addPerson(raw){
+  const n=cleanName(raw);if(!n)return false;
+  if(ALLNAMES().some(x=>x.toLowerCase()===n.toLowerCase()))return n;
+  const a=customPeople();a.push(n);ls.set('elles.people',a);addFriendLocal(n);return n;
+}
+function removePerson(n){
+  const a=customPeople().filter(x=>x!==n);ls.set('elles.people',a);
+  const i=FRIENDS.indexOf(n);if(i>=BASEFRIENDS){FRIENDS.splice(i,1);const it=CATS.friends.sections[0].items;const j=it.findIndex(x=>x.label.nl===n);if(j>=0)it.splice(j,1)}
+  const ph=photos();delete ph[n];ls.set('elles.photos',ph);
+}
 const ALLNAMES=()=>['Ashu',...FAMILY.map(f=>f.n),...FRIENDS];
 function whoPool(){const ph=photos();return [...(ph.Ashu?[{n:'Ashu',photo:ph.Ashu}]:[]),...FAMILY.filter(f=>ph[f.n]||(!f.sis&&!f.amb)).map(f=>({n:f.n,rel:f.rel,photo:ph[f.n]})),...FRIENDS.filter(n=>ph[n]).map(n=>({n,photo:ph[n]}))]}
 let G=null,GT=[];
@@ -1910,6 +1928,8 @@ function gphotosHTML(){
   let h=pageTitle(c.icon,c.col,pick(c.title,l))+`<p class="disc">${pick(GU.phTap,l)} ${pick(GU.photosD,l)}.</p><div class="gph">`;
   ALLNAMES().forEach((n,i)=>{h+=`<button data-phf="${n}" style="${grad(FCOL[i%FCOL.length])}">${ph[n]?`<img src="${ph[n]}" alt="">`:`<span class="av">${n[0]}</span>`}<span>${n}</span></button>`});
   h+=`</div><input type="file" id="phfile" accept="image/*" hidden>`;
+  h+=`<h2 class="sec">${pick(GU.addPerson,l)}</h2><input class="gtin" id="pnin" maxlength="20" autocomplete="off" aria-label="${pick(GU.addPersonHint,l)}" placeholder="${pick(GU.addPersonHint,l)}"><button class="gbig green" data-pnadd="1">${ico('plus')}<span>${pick(GU.tdAddB,l)}</span></button><p class="disc">${pick(GU.addPersonD,l)}</p>`;
+  const cp=customPeople();if(cp.length)h+=cp.map(n=>`<div class="gtd"><span>${n}</span><button data-pnrm="${n}" aria-label="x">${ico('x')}</button></div>`).join('');
   if(Object.keys(ph).length)h+=`<button class="prbtn" style="width:100%;margin-top:14px" data-phclear="1">${ico('x')}<span>${pick(GU.phClear,l)}</span></button>`;
   return h;
 }
@@ -2056,6 +2076,8 @@ document.addEventListener('click',e=>{
   if(t.dataset.tdadd){const items=todayItems(),i=items.findIndex(x=>x.id===t.dataset.tdadd);if(i>=0)items.splice(i,1);else{const e=allEv().find(x=>x.id===t.dataset.tdadd);if(e)items.push(evObj(e))}todaySet(items);const y=window.scrollY;render();window.scrollTo(0,y);return}
   if(t.dataset.tdrm!==undefined){const items=todayItems();items.splice(+t.dataset.tdrm,1);todaySet(items);const y=window.scrollY;render();window.scrollTo(0,y);return}
   if(t.dataset.tdcustom){const v=($('#tdin').value||'').trim();if(v){const items=todayItems();items.push({id:'c-'+Date.now(),icon:'star',t:v});todaySet(items);const y=window.scrollY;render();window.scrollTo(0,y)}return}
+  if(t.dataset.pnadd){const r=addPerson(($('#pnin')||{}).value);if(r){const y=window.scrollY;render();window.scrollTo(0,y)}return}
+  if(t.dataset.pnrm){if(confirm(t.dataset.pnrm+' ?')){removePerson(t.dataset.pnrm);const y=window.scrollY;render();window.scrollTo(0,y)}return}
   if(t.dataset.phf){window._phFor=t.dataset.phf;const f=$('#phfile');if(f){f.value='';f.click()}return}
   if(t.dataset.phclear){if(confirm(pick(GU.phSure,lang))){ls.set('elles.photos',{});render()}return}
   if(t.dataset.tr){trAct(t.dataset.tr);return}
@@ -2119,6 +2141,7 @@ document.addEventListener('visibilitychange',()=>{
   const id=(location.hash||'').slice(1);if(!id||id==='today')render();
 });
 window.addEventListener('hashchange',()=>{closeOv();closePin();infoLang=null;if(location.hash!=='#practicepick')pickCat=null;if(PR&&location.hash!=='#practicerun'&&!PR.over){PR=null}if(TR&&location.hash!=='#train'&&!TR.over){TR=null}if(G&&!G.over&&GROUTE[G.k]!==(location.hash||'').slice(1)){gClear();G=null}pmSel.clear();pmView='front';render()});
+loadPeople();
 render();
 vaultAuto().then(ok=>{if(ok)render()});
 /* offline support (only when served over http/https) */
