@@ -2,8 +2,8 @@
    Strategy: serve from cache instantly, refresh the cache in the background
    (so a bad connection never blocks the app, and updates arrive on the next open).
    Bump VERSION when you want to force a clean cache. */
-const VERSION = 'elles-v27';
-const FILES = ['./', './index.html', './manifest.webmanifest', './icon.svg', './icon-180.png', './icon-192.png', './icon-512.png'];
+const VERSION = 'elles-v28';
+const FILES = ['./', './index.html', './manifest.webmanifest', './icon.svg', './decode.js', './lexicon.js', './icon-180.png', './icon-192.png', './icon-512.png'];
 
 self.addEventListener('install', e => {
   e.waitUntil(caches.open(VERSION).then(c => c.addAll(FILES)).then(() => self.skipWaiting()));
