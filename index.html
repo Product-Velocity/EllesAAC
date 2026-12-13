@@ -474,6 +474,10 @@ html{--zm:1}html.sz1{--zm:1.15}html.sz2{--zm:1.32}
 .ov-card.long .lrow.r1{border-top:1px solid var(--line);border-radius:0 0 24px 24px}
 .ov-card.long .lrow.r0 .tx{font-size:clamp(24px,5.6vw,36px);font-weight:750;letter-spacing:0;line-height:1.3}
 .ov-card.long .lrow.r1 .tx{font-size:clamp(19px,4.6vw,27px);line-height:1.3}
+.lt.full{grid-column:span 6;min-height:96px;flex-direction:row;gap:16px}.lt.full .ico{width:64px;height:64px;border-radius:22px}.lt.full .ico svg{width:40px;height:40px}.lt.full .ico b{font-size:30px}
+.lt.full .lbl{font-size:clamp(24px,6vw,32px)}.lt.full small{margin:0}
+@media (min-width:700px){.lt.full{grid-column:span 6;min-height:120px}}
+@media (min-width:900px) and (orientation:landscape){.lt.full{min-height:110px}}
 </style>
 </head>
 <body>
@@ -823,7 +827,8 @@ const CATS={
  doctor:{icon:'medical',col:COL.sky,title:T('Vragen aan de arts','Questions for the doctor','Preguntas para el médico'),sections:[{list:1,items:[
    it('medical',T('Mijn knie en voet zijn gezwollen. Ik merk dat ik minder goed kan bewegen dan in de eerste week op de IC. Wat kan de oorzaak zijn, en hoe kunnen we dit verbeteren?','My knee and foot are swollen, and I can move less easily than in my first week in the ICU. What could be causing this, and how can we improve it?','Tengo la rodilla y el pie hinchados, y noto que me muevo con más dificultad que durante la primera semana en la UCI. ¿Qué puede ser la causa y cómo podemos mejorarlo?'),null,{title:T('Knie en voet','Knee and foot','Rodilla y pie')}),
    it('medical',T('Overweegt u een cardioversie, om mijn hart terug in het normale ritme te brengen? Ik denk dat dit de spanning kan verminderen die ik nu voel. Ik kan niet slapen door het bonzen van mijn hart. Het zou ook het herstel van mijn hart kunnen beginnen. Ik kreeg eerder snel mijn kracht terug, en als mijn hart zo blijft, kan het zwakker worden.','Are you considering a cardioversion to bring my heart back to its normal rhythm? I think it could reduce the stress I feel now. I cannot sleep because of my pounding heart. It could also start the recovery of my heart. I used to regain strength very quickly, and if my heart stays like this, it could become weaker.','¿Está considerando una cardioversión para devolver mi corazón a su ritmo normal? Creo que podría reducir el estrés que siento ahora. No puedo dormir por los latidos fuertes del corazón. También podría empezar la recuperación de mi corazón. Antes recuperaba la fuerza muy rápido, y si mi corazón sigue así, podría debilitarse.'),null,{title:T('Cardioversie','Cardioversion','Cardioversión')}),
-   it('medical',T('Ik merk dat slikken goed en sterk gaat. Hoe snel kunnen we stoppen met de sondevoeding? Hoe eerder, hoe liever: ik heb echt behoefte aan gewoon eten.','I feel that my swallowing is good and strong. How soon can we stop the tube feeding? The sooner the better, I really need real food.','Siento que mi forma de tragar es buena y fuerte. ¿Cuándo podemos quitar la alimentación por sonda? Cuanto antes, mejor: necesito comida de verdad.'),null,{title:T('Sondevoeding','Tube feeding','Alimentación por sonda')})
+   it('medical',T('Ik merk dat slikken goed en sterk gaat. Hoe snel kunnen we stoppen met de sondevoeding? Hoe eerder, hoe liever: ik heb echt behoefte aan gewoon eten.','I feel that my swallowing is good and strong. How soon can we stop the tube feeding? The sooner the better, I really need real food.','Siento que mi forma de tragar es buena y fuerte. ¿Cuándo podemos quitar la alimentación por sonda? Cuanto antes, mejor: necesito comida de verdad.'),null,{title:T('Sondevoeding','Tube feeding','Alimentación por sonda')}),
+   it('medical',T('Ik heb het gevoel dat ik te veel furosemide krijg. Ik voel me heel droog en heb de hele tijd dorst. Mijn huid wordt zo droog dat hij begint te scheuren. Dit voelt buiten mijn normale vochtbalans. Kunnen we samen naar de dosis kijken?','I feel that my dose of furosemide is too high. I feel very dry and thirsty all the time. My skin is so dry that it has started to crack. This feels outside my normal water balance. Could we look at the dose together?','Siento que la dosis de furosemida es demasiado alta. Me siento muy seca y tengo sed todo el tiempo. Mi piel está tan seca que ha empezado a agrietarse. Noto que esto está fuera de mi equilibrio normal de agua. ¿Podemos revisar la dosis juntos?'),null,{title:T('Furosemide','Furosemide','Furosemida')})
   ]}]},
  ask:{icon:'question',col:COL.indigo,title:T('Vragen','Questions','Preguntas'),sections:[{items:[
    it('clock',T('Hoe laat?','What time?','¿Qué hora?'),T('Kun je me zeggen hoe laat het is?','Could you tell me what time it is, please?','¿Me dices qué hora es, por favor?')),
@@ -1008,7 +1013,7 @@ const STARTER=[
   it('bolt',T('Pijn','Pain','Dolor'),T('Ik heb pijn.','I am in pain.','Tengo dolor.')),
   it('sos',T('Help me','Help me','Ayúdame'),T('Help me alsjeblieft.','Please help me.','Ayúdame, por favor.')),
 ];
-const HOME=['hello','food','bathroom','feel','own','health','doctor','med','sleep','need','ask','family','friends','about'];
+const HOME=['hello','food','bathroom','feel','own','health','med','sleep','need','ask','family','friends','about'];
 
 /* MEDS and INFO live in the encrypted vault (see tools/vault.mjs) */
 let MEDS=[],INFO=[],VAULT_OPEN=false;
@@ -1749,7 +1754,7 @@ let TR=null;
 const GU={
  title:T('Spelen','Play','Jugar'), launchTalk:T('Zeggen wat ik wil','Say what I want','Decir lo que quiero'),
  launchSpeech:T('Spraak oefenen','Practise speech','Practicar el habla'), launchPlay:T('Geheugen trainen','Train memory','Entrenar la memoria'), launchNum:T('Getal laten zien','Show a number','Mostrar un número'),
- nTalk:T('Praten','Talk','Hablar'), nWrite:T('Schrijf','Write','Escribir'), nSpeech:T('Oefenen','Practice','Practicar'), nPlay:T('Spelen','Play','Jugar'), nToday:T('Vandaag','Today','Hoy'), nNum:T('Cijfers','Numbers','Números'), nHome:T('Home','Home','Inicio'),
+ nTalk:T('Praten','Talk','Hablar'), launchDoctor:T('Mijn vragen voorlezen','Read out my questions','Leer mis preguntas'), nWrite:T('Schrijf','Write','Escribir'), nSpeech:T('Oefenen','Practice','Practicar'), nPlay:T('Spelen','Play','Jugar'), nToday:T('Vandaag','Today','Hoy'), nNum:T('Cijfers','Numbers','Números'), nHome:T('Home','Home','Inicio'),
  pairs:T('Kaartjes zoeken','Find the pairs','Encuentra las parejas'), pairsD:T('Zoek twee dezelfde plaatjes','Find two matching pictures','Busca dos imágenes iguales'),
  seq:T('Herhaal het patroon','Repeat the pattern','Repite el patrón'), seqD:T('Kijk en tik in dezelfde volgorde','Watch, then tap in the same order','Mira y toca en el mismo orden'),
  miss:T('Wat ontbreekt?','What is missing?','¿Qué falta?'), missD:T('Onthoud de plaatjes, welke is weg?','Remember the pictures, which one is gone?','Recuerda las imágenes, ¿cuál falta?'),
@@ -1775,7 +1780,7 @@ const GKEYS=['launch','nav'];
 const NAVI=[['','home',COL.slate,GU.nHome],['numpad','123',COL.indigo,GU.nNum],['today','calendar',COL.orange,GU.nToday],['talk','chat',COL.blue,GU.nTalk],['write','pencil',COL.teal,GU.nWrite],['speech','speaker',COL.green,GU.nSpeech],['play','puzzle',COL.purple,GU.nPlay]];
 const SPEECHSET=['speech','tsounds','twords','train','tabout','practice','practicepick','practicerun'];
 function navActive(id){
-  if(id==='numpad')return 'numpad';if(id==='today')return 'today';if(id==='write')return 'write';
+  if(id==='numpad')return 'numpad';if(id==='today')return 'today';if(id==='write')return 'write';if(id==='doctor')return 'doctor';
   if(SPEECHSET.includes(id))return 'speech';
   if(id==='play'||(GR&&GR[id]))return 'play';
   return 'talk';
@@ -1789,11 +1794,12 @@ function launchHTML(){
   const t=(r,col,ic,lab,sub,cls)=>`<button class="lt ${cls||''}" data-go="${r}" style="${grad(col)}"><span class="ico">${ic==='123'?'<b>123</b>':ico(ic)}</span><span class="lbl">${pick(lab,l)}</span>${sub?`<small>${sub}</small>`:''}</button>`;
   return `<div class="launch">`+
    t('talk',COL.blue,'chat',GU.nTalk,pick(GU.launchTalk,l),'wide')+
+   t('doctor',COL.sky,'medical',CATS.doctor.title,pick(GU.launchDoctor,l),'wide')+
    t('write',COL.teal,'pencil',WU.title,pick(WU.launch,l))+
    t('speech',COL.green,'speaker',GU.nSpeech,pick(GU.launchSpeech,l))+
    t('play',COL.purple,'puzzle',GU.nPlay,pick(GU.launchPlay,l))+
    t('today',COL.orange,'calendar',GU.nToday,dateShort(l))+
-   t('numpad',COL.indigo,'123',GU.nNum,pick(GU.launchNum,l),'wide')+`</div>`;
+   t('numpad',COL.indigo,'123',GU.nNum,pick(GU.launchNum,l),'full')+`</div>`;
 }
 
 /* ---------- Play (Spelen): memory games ---------- */
