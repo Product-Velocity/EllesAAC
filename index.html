@@ -460,6 +460,20 @@ html{--zm:1}html.sz1{--zm:1.15}html.sz2{--zm:1.32}
 .wc{display:flex;gap:8px;margin-bottom:10px}.wcb{flex:1;min-height:72px;border-radius:36px;font-size:clamp(26px,7vw,34px);font-weight:900;color:#fff;background:linear-gradient(145deg,#40d6c8,#12a89a);box-shadow:var(--shadow)}
 .wch{width:76px;flex:none;border-radius:38px;background:var(--glass-b);border:1px solid var(--line);display:grid;place-items:center}.wch svg{width:32px;height:32px}
 .wmore{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:6px}.wmore .prbtn{min-height:64px;font-size:clamp(17px,4.4vw,22px)}
+/* Questions for the doctor: full-width list, long text */
+.qlist{display:grid;gap:12px}
+.qrow{display:flex;flex-direction:column;align-items:flex-start;gap:10px;text-align:left;width:100%;padding:16px 18px;border-radius:28px;background:var(--glass-b);border:1px solid var(--line);box-shadow:var(--shadow);border-left:10px solid var(--c2)}
+.qrow:active{transform:scale(.99)}
+.qh{display:flex;align-items:center;gap:10px;font-size:clamp(17px,4.4vw,21px);font-weight:850;text-transform:uppercase;letter-spacing:.06em;color:var(--ink2)}
+.qi{display:grid;place-items:center;width:38px;height:38px;border-radius:12px;color:#fff;background:linear-gradient(145deg,var(--c1),var(--c2))}.qi svg{width:24px;height:24px}
+.qt{font-size:clamp(21px,5.2vw,28px);font-weight:700;line-height:1.35;color:var(--ink)}
+.ov-card.long{justify-content:flex-start;overflow-y:auto}
+.ov-card.long .ov-ico{width:64px;height:64px;border-radius:20px}.ov-card.long .ov-ico svg{width:40px;height:40px}
+.ov-card.long .lrow{display:grid;grid-template-columns:auto 1fr auto;grid-template-areas:'lc . sp' 'tx tx tx';row-gap:6px;align-items:center}
+.ov-card.long .lrow .lc{grid-area:lc}.ov-card.long .lrow .sp{grid-area:sp}.ov-card.long .lrow .tx{grid-area:tx}
+.ov-card.long .lrow.r1{border-top:1px solid var(--line);border-radius:0 0 24px 24px}
+.ov-card.long .lrow.r0 .tx{font-size:clamp(24px,5.6vw,36px);font-weight:750;letter-spacing:0;line-height:1.3}
+.ov-card.long .lrow.r1 .tx{font-size:clamp(19px,4.6vw,27px);line-height:1.3}
 </style>
 </head>
 <body>
@@ -806,6 +820,11 @@ const CATS={
    it('fruit',T('Chocola delen?','Share chocolate?','¿Compartimos chocolate?'),T('Wil je chocola met me delen?','Would you like to share some chocolate with me?','¿Quieres compartir chocolate conmigo?')),
   ]},
  ]},
+ doctor:{icon:'medical',col:COL.sky,title:T('Vragen aan de arts','Questions for the doctor','Preguntas para el médico'),sections:[{list:1,items:[
+   it('medical',T('Mijn knie en voet zijn gezwollen. Ik merk dat ik minder goed kan bewegen dan in de eerste week op de IC. Wat kan de oorzaak zijn, en hoe kunnen we dit verbeteren?','My knee and foot are swollen, and I can move less easily than in my first week in the ICU. What could be causing this, and how can we improve it?','Tengo la rodilla y el pie hinchados, y noto que me muevo con más dificultad que durante la primera semana en la UCI. ¿Qué puede ser la causa y cómo podemos mejorarlo?'),null,{title:T('Knie en voet','Knee and foot','Rodilla y pie')}),
+   it('medical',T('Overweegt u een cardioversie, om mijn hart terug in het normale ritme te brengen? Ik denk dat dit de spanning kan verminderen die ik nu voel. Ik kan niet slapen door het bonzen van mijn hart. Het zou ook het herstel van mijn hart kunnen beginnen. Ik kreeg eerder snel mijn kracht terug, en als mijn hart zo blijft, kan het zwakker worden.','Are you considering a cardioversion to bring my heart back to its normal rhythm? I think it could reduce the stress I feel now. I cannot sleep because of my pounding heart. It could also start the recovery of my heart. I used to regain strength very quickly, and if my heart stays like this, it could become weaker.','¿Está considerando una cardioversión para devolver mi corazón a su ritmo normal? Creo que podría reducir el estrés que siento ahora. No puedo dormir por los latidos fuertes del corazón. También podría empezar la recuperación de mi corazón. Antes recuperaba la fuerza muy rápido, y si mi corazón sigue así, podría debilitarse.'),null,{title:T('Cardioversie','Cardioversion','Cardioversión')}),
+   it('medical',T('Ik merk dat slikken goed en sterk gaat. Hoe snel kunnen we stoppen met de sondevoeding? Hoe eerder, hoe liever: ik heb echt behoefte aan gewoon eten.','I feel that my swallowing is good and strong. How soon can we stop the tube feeding? The sooner the better, I really need real food.','Siento que mi forma de tragar es buena y fuerte. ¿Cuándo podemos quitar la alimentación por sonda? Cuanto antes, mejor: necesito comida de verdad.'),null,{title:T('Sondevoeding','Tube feeding','Alimentación por sonda')})
+  ]}]},
  ask:{icon:'question',col:COL.indigo,title:T('Vragen','Questions','Preguntas'),sections:[{items:[
    it('clock',T('Hoe laat?','What time?','¿Qué hora?'),T('Kun je me zeggen hoe laat het is?','Could you tell me what time it is, please?','¿Me dices qué hora es, por favor?')),
    it('calendar',T('Vandaag','Today','Hoy'),T('Welke dag is het vandaag?','What day is it today?','¿Qué día es hoy?'),{go:'today'}),
@@ -942,7 +961,7 @@ CATS.health={icon:'beat',col:COL.red,title:T('Gezondheid','Health','Salud'),sect
     it('pill',T('Bloedverdunner','Blood thinner','Anticoagulante'),T('Wanneer start ik de bloedverdunner weer?','When do I restart the blood thinner?','¿Cuándo vuelvo a empezar el anticoagulante?')),
     it('question',T('Uitslagen','Test results','Resultados'),T('Wat zijn de uitslagen?','What are the test results?','¿Cuáles son los resultados?')),
     it('person',T('Mag ik opstaan?','May I get up?','¿Puedo levantarme?'),T('Mag ik opstaan en lopen?','May I get up and walk?','¿Puedo levantarme y caminar?')),
-    it('hospital',T('Naar huis','Going home','Ir a casa'),T('Wanneer mag ik naar huis?','When can I go home?','¿Cuándo puedo irme a casa?')),
+    it('medical',T('Naar huis','Going home','Ir a casa'),T('Wanneer mag ik naar huis?','When can I go home?','¿Cuándo puedo irme a casa?')),
     it('question',T('Wat betekent dit?','What does this mean?','¿Qué significa?'),T('Wat betekent dit?','What does this mean?','¿Qué significa esto?')),
     it('hourglass',T('Wanneer komt de dokter?','When is the doctor coming?','¿Cuándo viene el médico?'),T('Wanneer komt de dokter?','When is the doctor coming?','¿Cuándo viene el médico?')),
   ]},
@@ -989,7 +1008,7 @@ const STARTER=[
   it('bolt',T('Pijn','Pain','Dolor'),T('Ik heb pijn.','I am in pain.','Tengo dolor.')),
   it('sos',T('Help me','Help me','Ayúdame'),T('Help me alsjeblieft.','Please help me.','Ayúdame, por favor.')),
 ];
-const HOME=['hello','food','bathroom','feel','own','health','med','sleep','need','ask','family','friends','about'];
+const HOME=['hello','food','bathroom','feel','own','health','doctor','med','sleep','need','ask','family','friends','about'];
 
 /* MEDS and INFO live in the encrypted vault (see tools/vault.mjs) */
 let MEDS=[],INFO=[],VAULT_OPEN=false;
@@ -1155,6 +1174,7 @@ function sectionHTML(s,col){
   let h='';
   if(s.title)h+=`<h2 class="sec">${pick(s.title,lang)}</h2>`;
   if(s.scale)return h+scaleTiles();
+  if(s.list)return h+`<div class="qlist">${s.items.map(o=>{const c=o.col||col,id=reg(Object.assign({},o,{col:c,long:1}));return `<button class="qrow" data-i="${id}" style="${grad(c)}"><span class="qh"><span class="qi">${ico(o.icon)}</span>${pick(o.title,lang)}</span><span class="qt">${pick(o.label,lang)}</span></button>`}).join('')}</div>`;
   return h+`<div class="grid">${s.items.map(o=>tile(o,col)).join('')}</div>`;
 }
 function pageTitle(icon,col,title){
@@ -2104,7 +2124,7 @@ function openOv(o){
   if(!o.nohist){LAST=o;histAdd(o);const rs=$('#repslot'),fs=$('#favslot');if(rs)rs.innerHTML=repeatBar();if(fs){fs.innerHTML=favRowHTML();document.body.classList.toggle('has-fav',!!favItems().length)}}
   ov.style.cssText=grad(c);
   ov.innerHTML=`<div class="ov-bar"><button class="ov-close" id="ovx">${ico('x')}<span>${pick(UI.close,lang)}</span></button><button class="ov-close" id="ovh">${ico('chat')}<span>${pick(GU.nTalk,lang)}</span></button></div>
-   <div class="ov-card"><div class="ov-ico">${o.init?`<span class="init">${o.init}</span>`:ico(o.icon)}</div>`+
+   <div class="ov-card${o.long?' long':''}"><div class="ov-ico">${o.init?`<span class="init">${o.init}</span>`:ico(o.icon)}</div>`+
    order.map((l,i)=>`<button class="lrow r${i?1:0}" data-sp="${l}"><span class="lc">${l.toUpperCase()}</span><span class="tx">${o.say[l]}</span><span class="sp">${ico('speaker')}</span></button>`).join('')+
    (o.tel?`<a class="call" href="tel:${PHONE}">${ico('phone')}<span>${pick(UI.call,lang)} ${PHONE_SHOW}</span></a>`:'')+
    (o.nohist?'':`<div class="ov-btns"><button class="favbtn${isFav(o)?' on':''}" data-fav="1">${ico('star')}<span>${pick(isFav(o)?UI.favOn:UI.favAdd,lang)}</span></button><button class="favbtn pa${inPset(o)?' on':''}" data-padd="1">${ico('speaker')}<span>${pick(inPset(o)?UI.prOn:UI.prAdd,lang)}</span></button></div>`)+
