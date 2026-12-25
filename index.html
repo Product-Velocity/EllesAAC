@@ -400,6 +400,10 @@ html{--zm:1}html.sz1{--zm:1.15}html.sz2{--zm:1.32}
 .lvlbtn{display:flex;align-items:center;justify-content:center;gap:10px;min-height:64px;width:100%;border-radius:32px;margin:2px 0 10px;background:linear-gradient(145deg,#4cd964,#1fa84a);color:#fff;font-size:21px;font-weight:850}
 .trsteps{display:flex;justify-content:center;gap:8px;margin-bottom:10px}.trsteps span{padding:6px 14px;border-radius:18px;font-size:16px;font-weight:800;background:var(--glass-b);border:1px solid var(--line);color:var(--ink2)}.trsteps span.on{background:#ff8a00;border-color:#ff8a00;color:#fff}
 .mouth{display:block;margin:0 auto 2px;width:min(130px,34vw);height:auto}
+#fbig .mouth{width:min(190px,48vw)}
+.fseq{display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:6px;margin-top:8px}
+.fseq button{min-width:64px;min-height:64px;padding:4px 6px;border-radius:18px;border:3px solid transparent;background:var(--glass-b);font-size:20px}
+.fseq button.on{border-color:#0a84ff}.fseq .mouth{width:52px}
 .trcue{margin-top:8px;font-size:clamp(17px,4.4vw,22px);font-weight:600;color:var(--ink2)}
 .trins{text-align:center;font-size:clamp(16px,4vw,20px);font-weight:700;color:var(--ink2);margin:0 4px 6px}
 .mthd h3{font-size:clamp(20px,5vw,24px);margin:18px 0 6px}.mthd p,.mthd li{font-size:clamp(17px,4.2vw,20px);line-height:1.45}.mthd ul{padding-left:20px}
@@ -562,10 +566,15 @@ const UI={
   prAdd:T('Oefenen +','Practice +','Practicar +'), prOn:T('Oefenen ✓','Practice ✓','Practicar ✓'),
   prLangL:T('Taal om te oefenen','Language to practise','Idioma para practicar'), prLast:T('Laatste keer','Last time','Última vez'),
   prNoMic:T('Geen microfoon beschikbaar.','No microphone available.','Micrófono no disponible.'),
+  prMicDenied:T('Microfoon niet toegestaan. Zet hem aan in de instellingen van het apparaat.','Microphone not allowed. Turn it on in the device settings.','Micrófono no permitido. Actívalo en los ajustes del dispositivo.'),
+  prRecFail:T('Opnemen lukte niet.','Recording did not work.','No se pudo grabar.'), prRecEmpty:T('De opname was leeg.','The recording was empty.','La grabación estaba vacía.'),
+  prPlayFail:T('Afspelen lukte niet.','Playback did not work.','No se pudo reproducir.'),
   prPraise:[T('Goed zo!','Good!','¡Bien!'),T('Mooi!','Nice!','¡Genial!'),T('Super!','Great!','¡Estupendo!'),T('Zo kan het!','That is it!','¡Así es!')],
   modeTalk:T('Praten','Talk','Hablar'), modeSpeech:T('Spraak','Speech','Habla'),
   spTitle:T('Spraaktraining','Speech training','Entrenamiento del habla'),
   spToday:T('Vandaag oefenen','Practise today','Practicar hoy'), spTodayD:T('6 korte oefeningen, 5 tot 10 minuten','6 short exercises, 5 to 10 minutes','6 ejercicios cortos, 5 a 10 minutos'),
+  spFrom:T('Vanuit mijn klanken','From my sounds','Desde mis sonidos'), spFromD:T('Begin met aa, ie en oo en bouw verder','Start with aa, ie and oo and build from there','Empieza con aa, ie y oo y avanza'),
+  spFromIntro:T('Begin bij stap 1. Ga verder als een stap meestal lukt.','Start at step 1. Move on when a step mostly works.','Empieza por el paso 1. Avanza cuando un paso casi siempre salga.'),
   spStep1:T('Klanken','Sounds','Sonidos'), spStep2:T('Woorden','Words','Palabras'), spStep3:T('Zinnen','Phrases','Frases'),
   spStep1D:T('Eerst de klanken, met de mond te zien','First the sounds, shown on the mouth','Primero los sonidos, con la boca a la vista'),
   spStep2D:T('Korte woorden, dan langere en namen','Short words, then longer ones and names','Palabras cortas, luego largas y nombres'),
@@ -1205,6 +1214,7 @@ const CATS_EXTRA={
   practice:{icon:'speaker',col:COL.green,title:T('Zinnen','Phrases','Frases')},
   practicepick:{icon:'star',col:COL.orange,title:T('Kies zinnen','Choose phrases','Elegir frases')},
   speech:{icon:'brain',col:COL.teal,title:T('Spraaktraining','Speech training','Entrenamiento del habla')},
+  tfrom:{icon:'star',col:COL.teal,title:T('Vanuit mijn klanken','From my sounds','Desde mis sonidos')},
   tsounds:{icon:'speaker',col:COL.pink,title:T('Klanken','Sounds','Sonidos')},
   twords:{icon:'chat',col:COL.orange,title:T('Woorden','Words','Palabras')},
   train:{icon:'speaker',col:COL.teal,title:T('Oefenen','Practice','Practicar')},
@@ -1489,15 +1499,33 @@ function prAdvance(success){
   if(PR.i>=PR.items.length||Date.now()-PR.start>PRMAX){prFinish();return}
   prRender();
 }
+let REC_ERR=''; /* why the last recording failed; shown after the turn so a re-render cannot wipe it */
+const recErrText=e=>{const n=(e&&e.name)||'';
+  if(n==='NotAllowedError'||n==='SecurityError')return pick(UI.prMicDenied,lang);
+  if(n==='NotFoundError')return pick(UI.prNoMic,lang);
+  return pick(UI.prRecFail,lang)+(n?' ('+n+')':'');
+};
 async function prRecStart(){
+  REC_ERR='';
   if(!ls.get('elles.prec',0))return null;
+  let st;
   try{
-    const st=await navigator.mediaDevices.getUserMedia({audio:true});
+    st=await navigator.mediaDevices.getUserMedia({audio:true});
     const mr=new MediaRecorder(st),parts=[];
     mr.ondataavailable=e=>{if(e.data&&e.data.size)parts.push(e.data)};
     const done=new Promise(r=>{mr.onstop=()=>{st.getTracks().forEach(t=>t.stop());r(new Blob(parts,{type:mr.mimeType||'audio/mp4'}))}});
     mr.start();return{mr,done};
-  }catch(e){const m=$('#prmsg');if(m)m.textContent=pick(UI.prNoMic,lang);return null}
+  }catch(e){if(st)st.getTracks().forEach(t=>t.stop());REC_ERR=recErrText(e);const m=$('#prmsg');if(m)m.textContent=REC_ERR;return null}
+}
+/* stop a recording: returns a playable URL, or null with REC_ERR set */
+async function prRecStop(rec){
+  try{rec.mr.stop();const blob=await rec.done;if(blob.size)return URL.createObjectURL(blob);REC_ERR=pick(UI.prRecEmpty,lang)}
+  catch(e){REC_ERR=recErrText(e)}
+  return null;
+}
+function prPlay(url){
+  const fail=e=>{const m=$('#prmsg');if(m)m.textContent=pick(UI.prPlayFail,lang)+((e&&e.name)?' ('+e.name+')':'')};
+  try{const p=new Audio(url).play();if(p)p.catch(fail)}catch(e){fail(e)}
 }
 async function prYou(){
   if(PR.busy)return;PR.busy=true;
@@ -1509,9 +1537,9 @@ async function prYou(){
   if(bar){bar.classList.remove('run');void bar.offsetWidth;bar.querySelector('i').style.transition=`width ${dur}ms linear`;bar.classList.add('run')}
   document.querySelectorAll('#pdots i').forEach((d,i)=>{d.classList.remove('on');setTimeout(()=>d.classList.add('on'),400+i*650)});
   await new Promise(r=>setTimeout(r,dur));
-  if(rec){rec.mr.stop();const blob=await rec.done;if(PR.url){try{URL.revokeObjectURL(PR.url)}catch(e){}}PR.url=URL.createObjectURL(blob)}
+  if(rec){const url=await prRecStop(rec);if(PR.url){try{URL.revokeObjectURL(PR.url)}catch(e){}}PR.url=url}
   PR.busy=false;
-  PR.msg=pick(UI.prPraise[Math.floor(Math.random()*UI.prPraise.length)],lang);
+  PR.msg=REC_ERR||pick(UI.prPraise[Math.floor(Math.random()*UI.prPraise.length)],lang);
   if(PR&&!PR.over)prRender();
 }
 function prAct(a){
@@ -1522,7 +1550,7 @@ function prAct(a){
   if(a==='listen'){speak(prCur().cur,pLang);return}
   if(a==='slow'){speak(prCur().cur,pLang,.5);return}
   if(a==='you'){prYou();return}
-  if(a==='mine'){if(PR.url)try{new Audio(PR.url).play()}catch(e){}return}
+  if(a==='mine'){if(PR.url)prPlay(PR.url);return}
   if(a==='ok'){prAdvance(true);return}
   if(a==='again'){PR.msg='';if(PR.url){try{URL.revokeObjectURL(PR.url)}catch(e){}PR.url=null}prRender();speak(prCur().cur,pLang);return}
   if(a==='full'){PR.c=prCur().ch.length-1;prRender();return}
@@ -1585,6 +1613,7 @@ function mouthSvg(k){
    closed:`<path d="M18 46 Q38 34 60 40 Q82 34 102 46 Q82 64 60 61 Q38 64 18 46Z" fill="${L}"/><path d="M20 47 Q60 54 100 47" stroke="${D}" stroke-width="3" fill="none"/>`,
    open:`<ellipse cx="60" cy="45" rx="36" ry="28" fill="${L}"/><ellipse cx="60" cy="45" rx="25" ry="18" fill="${D}"/><ellipse cx="60" cy="55" rx="15" ry="7" fill="${TG}"/>`,
    wide:`<path d="M8 45 Q60 24 112 45 Q60 68 8 45Z" fill="${L}"/><path d="M22 45 Q60 33 98 45 Q60 57 22 45Z" fill="${D}"/><path d="M28 44 Q60 36 92 44 L92 47 Q60 40 28 47Z" fill="${W}"/>`,
+   breath:`<ellipse cx="46" cy="45" rx="28" ry="22" fill="${L}"/><ellipse cx="46" cy="45" rx="18" ry="13" fill="${D}"/><path d="M82 34 q10 -6 22 -4 M84 45 h26 M82 56 q10 6 22 4" stroke="#5aa9e6" stroke-width="4" fill="none" stroke-linecap="round"/>`,
    round:`<circle cx="60" cy="45" r="25" fill="${L}"/><circle cx="60" cy="45" r="11" fill="${D}"/>`,
    teeth:`<path d="M16 45 Q60 24 104 45 Q60 70 16 45Z" fill="${L}"/><path d="M34 40 Q60 35 86 40 L84 51 Q60 55 36 51Z" fill="${W}"/><path d="M28 52 Q60 66 92 52 Q60 76 28 52Z" fill="${L}"/>`,
    tip:`<ellipse cx="60" cy="45" rx="34" ry="26" fill="${L}"/><ellipse cx="60" cy="45" rx="23" ry="16" fill="${D}"/><rect x="42" y="30" width="36" height="6" rx="3" fill="${W}"/><ellipse cx="60" cy="37" rx="8" ry="5" fill="${TG}"/>`,
@@ -1596,6 +1625,50 @@ function mouthSvg(k){
   return `<svg class="mouth" viewBox="0 0 120 90" aria-hidden="true">${o}</svg>`;
 }
 
+/* ---------- From my sounds: start from the vowels Elles can already make (aa, ie, oo) ---------- */
+const FSH={ /* one mouth position: drawing, label, what to do (and feel) */
+  aa:['open','aa',T('Mond wijd open','Mouth wide open','Boca bien abierta')],
+  ie:['wide','ie',T('Lippen breed, zoals lachen','Lips wide, like smiling','Labios anchos, como sonreír')],
+  oo:['round','oo',T('Lippen rond en vooruit','Lips round and forward','Labios redondos y hacia delante')],
+  h:['breath','h',T('Blaas zacht. Voel de lucht op je hand','Breathe out softly. Feel the air on your hand','Suelta aire suave. Siente el aire en la mano')],
+  m:['closed','m',T('Lippen dicht en zoem. Vinger op je neus: voel het trillen','Lips closed and hum. Finger on your nose: feel it buzz','Labios cerrados y zumba. Dedo en la nariz: siente la vibración')],
+  p:['closed','p',T('Lippen op elkaar, dan een plofje. Voel het op je hand','Lips together, then a puff. Feel it on your hand','Labios juntos, luego un soplo. Siéntelo en la mano')],
+};
+const FDEF=[
+ ['glide',T('Van klank naar klank','Glide between sounds','De un sonido a otro'),T('Houd je stem aan en verander rustig de vorm van je mond.','Keep your voice going and slowly change the shape of your mouth.','Mantén la voz y cambia despacio la forma de la boca.'),
+   [['aa ie','aa ie'],['ie oo','ie oo'],['oo aa','oo aa'],['aa ie oo','aa ie oo']]],
+ ['ja',T('Zeg "ja"','Say "ja" (yes)','Di "ja" (sí)'),T('Begin bij ie en glijd naar aa. Eerst langzaam, dan snel.','Start on ie and slide to aa. Slowly first, then quickly.','Empieza en ie y deslízate a aa. Primero despacio, luego rápido.'),
+   [['ie aa','ie aa'],['ja','ie aa']]],
+ ['h',T('Lucht, dan klank','Air, then sound','Aire y luego sonido'),T('Eerst zacht uitblazen, dan de klank erachteraan.','Breathe out softly first, then add the sound.','Primero suelta aire suave y luego añade el sonido.'),
+   [['haa','h aa'],['hie','h ie'],['hoo','h oo'],['hoi','h oo ie']]],
+ ['m',T('Lippen dicht: m','Lips closed: m','Labios cerrados: m'),T('Zoem met je lippen dicht en doe je mond dan open.','Hum with your lips closed, then open your mouth.','Zumba con los labios cerrados y luego abre la boca.'),
+   [['maa','m aa'],['mie','m ie'],['moo','m oo'],['ma-ma','m aa m aa']]],
+ ['p',T('Lippen: p','Lips: p','Labios: p'),T('Lippen op elkaar, plofje, mond open.','Lips together, puff, mouth open.','Labios juntos, soplo, boca abierta.'),
+   [['paa','p aa'],['pie','p ie'],['poo','p oo'],['pa-pa','p aa p aa']]],
+];
+const FSTEPS=FDEF.map(([key,title,how,list])=>({key,title,how,items:list.map(([label,seq])=>{
+  const fr=seq.split(' ').map(k=>FSH[k]);
+  const o={id:'f-'+key+'-'+label.replace(/[ -]/g,''),type:'f',label,text:label.replace(/-/g,''),n:fr.length,fr,how};IT[o.id]=o;return o})}));
+const FITEMS=FSTEPS.flatMap(s=>s.items);
+function tfromHTML(){
+  const l=lang,c=CATS_EXTRA.tfrom;let h=pageTitle(c.icon,c.col,pick(c.title,l))+`<p class="disc">${pick(UI.spFromIntro,l)}</p><div class="spsteps">`;
+  FSTEPS.forEach((st,i)=>{
+    const m=st.items.filter(x=>tdone(x.id)).length;
+    h+=`<button class="spstep" data-tfrom="${st.key}"><span class="chip" style="${grad(COL.teal)}">${i+1}</span><span><b>${pick(st.title,l)}</b><small>${st.items.map(x=>x.label).join(' · ')}</small><small>${m}/${st.items.length} ${pick(UI.spMastered,l)}${m===st.items.length?' ★':''}</small></span></button>`;
+  });
+  return h+'</div>';
+}
+function fromCard(it){
+  const l=lang;
+  return `<div id="fbig">${mouthSvg(it.fr[0][0])}</div><div class="prtxt">${it.label}</div><div class="trcue" id="fcue">${pick(it.fr[0][2],l)}</div>
+   <div class="fseq">${it.fr.map((f,i)=>`<button data-fr="${i}" class="${i?'':'on'}">${mouthSvg(f[0])}<b>${f[1]}</b></button>`).join('<span aria-hidden="true">→</span>')}</div>`;
+}
+function fromShow(i){
+  const it=TR&&trCur(),big=$('#fbig');if(!it||it.type!=='f'||!big||!it.fr[i])return;
+  big.innerHTML=mouthSvg(it.fr[i][0]);$('#fcue').textContent=pick(it.fr[i][2],lang);
+  document.querySelectorAll('.fseq button').forEach((b,j)=>b.classList.toggle('on',j===i));
+}
+
 function speechHTML(){
   const l=lang,c=CATS_EXTRA.speech,L=tlog();
   const sm=SITEMS.filter(x=>tdone(x.id)).length,wm=WITEMS.filter(x=>tdone(x.id)).length;
@@ -1605,6 +1678,7 @@ function speechHTML(){
   const dd=[];for(let i=6;i>=0;i--){const d=new Date();d.setDate(d.getDate()-i);dd.push(`<i class="${days[tdayKey(d)]?'on':''}">${d.getDate()}</i>`)}
   h+=`<div class="disc" style="text-align:center">${pick(UI.spWeek,l)}</div><div class="sdays">${dd.join('')}</div>`;
   h+=`<div class="spsteps">
+   <button class="spstep" data-go="tfrom"><span class="chip" style="${grad(COL.teal)}">★</span><span><b>${pick(UI.spFrom,l)}</b><small>${pick(UI.spFromD,l)}</small><small>${FITEMS.filter(x=>tdone(x.id)).length}/${FITEMS.length} ${pick(UI.spMastered,l)}</small></span></button>
    <button class="spstep" data-go="tsounds"><span class="chip" style="${grad(COL.pink)}">1</span><span><b>${pick(UI.spStep1,l)}</b><small>${pick(UI.spStep1D,l)}</small><small>${sm}/${SITEMS.length} ${pick(UI.spMastered,l)}</small></span></button>
    <button class="spstep" data-go="twords"><span class="chip" style="${grad(COL.orange)}">2</span><span><b>${pick(UI.spStep2,l)}</b><small>${pick(UI.spStep2D,l)}</small><small>${wm}/${WITEMS.length} ${pick(UI.spMastered,l)}</small></span></button>
    <button class="spstep" data-go="practice"><span class="chip" style="${grad(COL.green)}">3</span><span><b>${pick(UI.spStep3,l)}</b><small>${pick(UI.spStep3D,l)}</small></span></button>
@@ -1637,10 +1711,11 @@ function trainHTML(){
   const it=trCur(),pct=Math.min(100,(Date.now()-TR.start)/TRMAX*100);
   const chips=[UI.trC0,UI.trC1,UI.trC2].map((x,i)=>`<span class="${i===TR.st?'on':''}">${pick(x,l)}</span>`).join('');
   const dots=Array.from({length:it.n},()=>'<i></i>').join('');
-  const cue=it.type==='s'?pick(it.snd.cue,l):(it.gloss&&l!=='nl'?pick(it.gloss,l):'');
+  const cue=it.type==='f'?'':it.type==='s'?pick(it.snd.cue,l):(it.gloss&&l!=='nl'?pick(it.gloss,l):'');
   return `<div class="prtop"><span>${Math.min(TR.i+1,TR.q.length)} / ${TR.q.length}${TR.mixed?' · '+pick(UI.trMixed,l):''}</span><div class="prtime"><i style="width:${pct}%"></i></div><button class="back" style="display:flex;height:44px" data-tr="end">${pick(UI.prEnd,l)}</button></div>
    <div class="trsteps">${TR.mixed?'':chips}</div>
-   <section class="card prcard">${it.type==='s'?mouthSvg(it.snd.mouth):''}<div class="prtxt">${it.type==='w'?it.parts.join('·'):it.text}</div>${cue?`<div class="trcue">${cue}</div>`:''}<div class="pdots" id="pdots">${dots}</div></section>
+   <section class="card prcard">${it.type==='f'?fromCard(it):`${it.type==='s'?mouthSvg(it.snd.mouth):''}<div class="prtxt">${it.type==='w'?it.parts.join('·'):it.text}</div>${cue?`<div class="trcue">${cue}</div>`:''}`}<div class="pdots" id="pdots">${dots}</div></section>
+   ${it.type==='f'?`<p class="trins">${pick(it.how,l)}</p>`:''}
    <p class="trins">${pick(UI['trI'+TR.st],l)}</p>
    <div class="prmsg" id="prmsg">${TR.msg||''}</div><div class="prbar" id="prbar"><i></i></div>
    <div class="prbtns">
@@ -1685,7 +1760,7 @@ function trRate(r){
   if((r==='again')&&TR&&!TR.over)trAuto();
 }
 function trAuto(){/* replay the model after "again" */try{const it=trCur();if(it&&TR.st<2)speak(it.text,SPN,TR.st===0?.55:.85)}catch(e){}}
-function trDots(per,delay){document.querySelectorAll('#pdots i').forEach((d,i)=>{d.classList.remove('on');setTimeout(()=>d.classList.add('on'),delay+i*per)})}
+function trDots(per,delay){document.querySelectorAll('#pdots i').forEach((d,i)=>{d.classList.remove('on');setTimeout(()=>{d.classList.add('on');if(d.isConnected)fromShow(i)},delay+i*per)})}
 function trBar(ms){const bar=$('#prbar');if(!bar)return;bar.classList.remove('run');void bar.offsetWidth;bar.querySelector('i').style.transition=`width ${ms}ms linear`;bar.classList.add('run')}
 const speakDone=(text,rate,max)=>new Promise(res=>{let d=false;const f=()=>{if(!d){d=true;res()}};try{speak(text,SPN,rate,f)}catch(e){}setTimeout(f,max)});
 async function trGo(){
@@ -1702,10 +1777,10 @@ async function trGo(){
     const rec=await prRecStart();
     trDots(700,400);trBar(dur);
     await new Promise(r=>setTimeout(r,dur));
-    if(rec){rec.mr.stop();const blob=await rec.done;trUrlClear();if(TR)TR.url=URL.createObjectURL(blob)}
+    if(rec){const url=await prRecStop(rec);trUrlClear();if(TR)TR.url=url}
   }
   if(!TR)return;
-  TR.busy=false;TR.msg=pick(UI.trHow,lang);
+  TR.busy=false;TR.msg=(TR.st&&REC_ERR?REC_ERR+' ':'')+pick(UI.trHow,lang);
   if(!TR.over)trRender();
 }
 function trAct(a){
@@ -1713,7 +1788,7 @@ function trAct(a){
   if(!TR)return;
   if(a==='end'){trFinish();return}
   if(a==='go'){trGo();return}
-  if(a==='mine'){if(TR.url)try{new Audio(TR.url).play()}catch(e){}return}
+  if(a==='mine'){if(TR.url)prPlay(TR.url);return}
   trRate(a);
 }
 function trPlan(){
@@ -1750,7 +1825,7 @@ function taboutHTML(){
   h+=`<h3>${pick(M('Bronnen (zoek op of vraag de logopedist)','Sources (look up or ask the therapist)','Fuentes (búscalas o pregunta al logopeda)'),l)}</h3><ul class="ref"><li>Brady et al. (2016), Cochrane review: speech and language therapy for aphasia following stroke.</li><li>Maas et al. (2008), Principles of motor learning in treatment of motor speech disorders. AJSLP.</li><li>Ballard et al. (2015), Treatment for acquired apraxia of speech: a systematic review. AJSLP.</li><li>Fridriksson et al. (2012), Speech entrainment enables patients with Broca's aphasia to produce fluent speech. Brain.</li><li>Rosenbek et al. (1973), A treatment for apraxia of speech in adults. JSHD.</li><li>Albert, Sparks &amp; Helm (1973), Melodic intonation therapy for aphasia. Arch Neurol.</li></ul></div>`;
   return h;
 }
-const SPR={speech:speechHTML,tsounds:tsoundsHTML,twords:twordsHTML,train:trainHTML,tabout:taboutHTML};
+const SPR={speech:speechHTML,tfrom:tfromHTML,tsounds:tsoundsHTML,twords:twordsHTML,train:trainHTML,tabout:taboutHTML};
 let TR=null;
 
 /* ---------- launcher + navigation ---------- */
@@ -1781,7 +1856,7 @@ const GU={
 };
 const GKEYS=['launch','nav'];
 const NAVI=[['','home',COL.slate,GU.nHome],['numpad','123',COL.indigo,GU.nNum],['today','calendar',COL.orange,GU.nToday],['talk','chat',COL.blue,GU.nTalk],['write','pencil',COL.teal,GU.nWrite],['speech','speaker',COL.green,GU.nSpeech],['play','puzzle',COL.purple,GU.nPlay]];
-const SPEECHSET=['speech','tsounds','twords','train','tabout','practice','practicepick','practicerun'];
+const SPEECHSET=['speech','tfrom','tsounds','twords','train','tabout','practice','practicepick','practicerun'];
 function navActive(id){
   if(id==='numpad')return 'numpad';if(id==='today')return 'today';if(id==='write')return 'write';if(id==='doctor')return 'doctor';
   if(SPEECHSET.includes(id))return 'speech';
@@ -2211,6 +2286,8 @@ document.addEventListener('click',e=>{
   if(t.dataset.phclear){if(confirm(pick(GU.phSure,lang))){ls.set('elles.photos',{});render()}return}
   if(t.dataset.tr){trAct(t.dataset.tr);return}
   if(t.dataset.tplan){trStart(trPlan());return}
+  if(t.dataset.tfrom){const s=FSTEPS.find(x=>x.key===t.dataset.tfrom);if(s)trStart(s.items);return}
+  if(t.dataset.fr!==undefined){fromShow(+t.dataset.fr);return}
   if(t.dataset.tsound){const s=SOUNDS.find(x=>x.id===t.dataset.tsound);if(s)trStart(s.items);return}
   if(t.dataset.tword){const w=IT[t.dataset.tword];if(w)trStart([w]);return}
   if(t.dataset.tlvl){const a=WITEMS.filter(w=>w.lvl===+t.dataset.tlvl);const u=a.filter(w=>!tdone(w.id));trStart((u.length?u:a).slice(0,6));return}
