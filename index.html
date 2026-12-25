@@ -990,8 +990,16 @@ const HOME=['hello','food','bathroom','feel','own','health','med','sleep','need'
 
 /* The medicine list. No PIN: this is visible to anyone, so names only, no history or reasons.
    Add one as: med('Name in Dutch','Name in English','Name in Spanish') */
-const med=(nl,en,es)=>({name:T(nl,en||nl,es||en||nl),c:COL.purple});
-const MEDS=[];
+const med=(nl,en,es,c)=>({name:T(nl,en||nl,es||en||nl),c:c||COL.purple});
+const MEDS=[
+  med('Apixaban','Apixaban','Apixaban',['#ff6b5e','#e01e1e']),
+  med('Bisoprolol','Bisoprolol','Bisoprolol',['#ffb340','#ff8a00']),
+  med('Spironolacton','Spironolactone','Espironolactona',['#40d6c8','#12a89a']),
+  med('Jardiance','Jardiance','Jardiance',['#7d7bff','#4a48d6']),
+  med('Furosemide','Furosemide','Furosemida',['#5ac8fa','#1c9fe0']),
+  med('Zopiclon','Zopiclone','Zopiclona',['#7d7bff','#4a48d6']),
+  med('Oestraclin','Oestraclin','Oestraclin',['#ff6482','#e11d48']),
+];
 const MEDACT=[
   {k:'start',icon:'play',lab:T('Start','Start','Empezar'),c:COL.green,
    say:n=>T(`Mag ik alsjeblieft beginnen met ${n.nl}?`,`Could I please start taking ${n.en}?`,`¿Puedo empezar a tomar ${n.es}, por favor?`)},
