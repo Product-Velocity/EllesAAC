@@ -390,6 +390,7 @@ html{--zm:1}html.sz1{--zm:1.15}html.sz2{--zm:1.32}
 .training #top,.training .dbtn:not(.dhelp){display:none}
 .training .dock{pointer-events:none}.training .dock-in{display:flex;justify-content:flex-end;background:none;border:0;box-shadow:none;backdrop-filter:none;-webkit-backdrop-filter:none}
 .training .dhelp{pointer-events:auto;width:96px;flex:none}
+.trparts{font-size:clamp(18px,4.6vw,24px);font-weight:800;color:var(--ink2);margin-top:4px}
 .trtop{display:flex;align-items:center;gap:12px;margin:max(8px,env(safe-area-inset-top)) 0 12px}.trtop .back{display:flex;height:48px}
 .trdots{flex:1;display:flex;flex-wrap:wrap;justify-content:center;gap:8px}.trdots i{width:14px;height:14px;border-radius:7px;background:#c9ccd6}.trdots i.done{background:#1fa84a}.trdots i.on{background:#ff8a00;transform:scale(1.35)}
 .trcue{margin-top:8px;font-size:clamp(17px,4.4vw,22px);font-weight:600;color:var(--ink2)}
@@ -550,8 +551,8 @@ const UI={
   modeTalk:T('Praten','Talk','Hablar'), modeSpeech:T('Spraak','Speech','Habla'),
   spTitle:T('Spraaktraining','Speech training','Entrenamiento del habla'),
   spToday:T('Vandaag oefenen','Practise today','Practicar hoy'), spTodayD:T('6 korte oefeningen, 5 tot 10 minuten','6 short exercises, 5 to 10 minutes','6 ejercicios cortos, 5 a 10 minutos'),
-  spFrom:T('Vanuit mijn klanken','From my sounds','Desde mis sonidos'), spFromD:T('Begin met aa, ie en oo en bouw verder','Start with aa, ie and oo and build from there','Empieza con aa, ie y oo y avanza'),
-  spFromIntro:T('Begin bij stap 1. Ga verder als een stap meestal lukt.','Start at step 1. Move on when a step mostly works.','Empieza por el paso 1. Avanza cuando un paso casi siempre salga.'),
+  spFrom:T('Vanuit mijn klanken','From my sounds','Desde mis sonidos'), spFromD:T('Eerst klanken, dan woorden','First sounds, then words','Primero sonidos, luego palabras'),
+  spFromIntro:T('Lukken alle klanken van een stap, dan komen de woorden.','When all the sounds in a step work, the words follow.','Cuando salen todos los sonidos de un paso, llegan las palabras.'),
   spStep1:T('Klanken','Sounds','Sonidos'), spStep2:T('Woorden','Words','Palabras'), spStep3:T('Zinnen','Phrases','Frases'),
   spStep1D:T('Eerst de klanken, met de mond te zien','First the sounds, shown on the mouth','Primero los sonidos, con la boca a la vista'),
   spStep2D:T('Korte woorden, dan langere en namen','Short words, then longer ones and names','Palabras cortas, luego largas y nombres'),
@@ -567,6 +568,8 @@ const UI={
   
   trWatch:T('Kijk en luister','Watch and listen','Mira y escucha'), trNow:T('Nu jij','Now you','Ahora tú'),
   trDone:T('keer gelukt','times got it','veces logrado'),
+  trWords:T('Klanken gelukt! Nu woorden.','Sounds done! Now words.','¡Sonidos logrados! Ahora palabras.'),
+  trLater:T('Goed geoefend. De woorden komen als alle klanken lukken.','Good practice. The words come when all the sounds work.','Buena práctica. Las palabras llegan cuando salen todos los sonidos.'),
   trBack:T('Terug naar Spraak','Back to Speech','Volver a Habla'),
   trWait:T('Goed gedaan. Kom later vandaag nog een keer, korte sessies werken het best.','Well done. Come back later today, short sessions work best.','Muy bien. Vuelve más tarde hoy; las sesiones cortas funcionan mejor.'),
   prPick:T('Kies zelf wat je wilt oefenen','Choose what you want to practise','Elige qué quieres practicar'),
@@ -1505,6 +1508,7 @@ const SDEF=[
  ['v','ie','wide','Lippen breed, zoals lachen','Lips wide, like smiling','Labios anchos, como sonreír',['ie','ie ie ie']],
  ['v','oo','round','Lippen rond, iets groter dan bij oe','Lips round, a bit bigger than for oe','Labios redondos, un poco más abiertos',['oo','oo oo oo']],
  ['v','ee','wide','Lippen iets breed, mond half open','Lips slightly wide, mouth half open','Labios algo anchos, boca entreabierta',['ee','ee ee ee']],
+ ['v','ei','wide','Mond half open, dan lippen breed','Mouth half open, then lips wide','Boca entreabierta, luego labios anchos',['ei','ei ei ei']],
  ['l','m','closed','Lippen dicht, zoem door je neus','Lips closed, hum through your nose','Labios cerrados, zumba por la nariz'],
  ['l','p','closed','Lippen dicht, dan een klein plofje lucht','Lips closed, then a small puff of air','Labios cerrados, luego un pequeño soplo'],
  ['l','b','closed','Lippen dicht, stem aan, zacht plofje','Lips closed, voice on, soft pop','Labios cerrados, con voz, suave'],
@@ -1541,7 +1545,7 @@ const WITEMS=WDEF.map(([lv,d,en,es])=>{const parts=d.split('-'),text=parts.join(
 /* mouth positions: [lip half-width, lip half-height, opening half-width, opening half-height, top teeth, teeth on lip, tongue, tongue height, air] */
 const MSH={
   closed:[40,15,34,0,0,0,0,0,0], open:[36,29,25,19,0,0,1,0,0], breath:[34,27,22,16,0,0,1,0,1],
-  wide:[52,20,40,8,.7,0,0,0,0], round:[25,25,11,12,0,0,0,0,0], sh:[28,22,16,9,.8,.8,0,0,0],
+  wide:[52,20,40,8,.7,0,0,0,0], ee:[46,22,34,11,.5,0,.4,0,0], oe:[21,22,8,9,0,0,0,0,0], round:[25,25,11,12,0,0,0,0,0], sh:[28,22,16,9,.8,.8,0,0,0],
   teeth:[44,21,30,6,1,0,0,0,0], tip:[36,25,24,14,.35,0,1,1,0], back:[36,27,24,16,0,0,1,.5,0],
   hiss:[48,18,34,6,1,1,0,0,0], r:[36,25,24,13,.3,0,1,.8,0], rest:[38,19,28,4,0,0,0,0,0]
 };
@@ -1571,7 +1575,7 @@ function mouthTo(k,ms){
   requestAnimationFrame(step);
 }
 /* spelling -> mouth positions, for exercises made of letters (sounds and words) */
-const GSH=[['sch','hiss'],['sj','sh'],['ch','back'],['ng','back'],['aa',['open']],['oe',['round']],['oo',['round']],['ee',['wide']],['ie',['wide']],['eu',['round']],['uu',['round']],['ou',['open','round']],['au',['open','round']],['ui',['open','round']],['ei',['open','wide']],['ij',['open','wide']],['oi',['round','wide']],
+const GSH=[['sch','hiss'],['sj','sh'],['ch','back'],['ng','back'],['aa',['open']],['oe',['oe']],['oo',['round']],['ee',['wide']],['ie',['wide']],['eu',['round']],['uu',['round']],['ou',['open','round']],['au',['open','round']],['ui',['open','round']],['ei',['ee','wide']],['ij',['ee','wide']],['oi',['round','wide']],
   ['a','open'],['e','wide'],['i','wide'],['o','round'],['u','round'],['y','wide'],['m','closed'],['p','closed'],['b','closed'],['f','teeth'],['v','teeth'],['w','teeth'],['t','tip'],['d','tip'],['n','tip'],['l','tip'],['k','back'],['g','back'],['h','breath'],['s','hiss'],['z','hiss'],['j','wide'],['r','r'],['c','back']];
 function spellShapes(text){
   const out=[];
@@ -1597,31 +1601,41 @@ const FSH={ /* one mouth position: drawing, label, what to do (and feel) */
   aa:['open','aa',T('Mond wijd open','Mouth wide open','Boca bien abierta')],
   ie:['wide','ie',T('Lippen breed, zoals lachen','Lips wide, like smiling','Labios anchos, como sonreír')],
   oo:['round','oo',T('Lippen rond en vooruit','Lips round and forward','Labios redondos y hacia delante')],
+  oe:['oe','oe',T('Lippen rond en vooruit, klein gaatje','Lips round and forward, small hole','Labios redondos hacia delante, abertura pequeña')],
+  ee:['ee','ee',T('Mond half open, lippen iets breed','Mouth half open, lips slightly wide','Boca entreabierta, labios algo anchos')],
   h:['breath','h',T('Blaas zacht. Voel de lucht op je hand','Breathe out softly. Feel the air on your hand','Suelta aire suave. Siente el aire en la mano')],
   m:['closed','m',T('Lippen dicht en zoem. Vinger op je neus: voel het trillen','Lips closed and hum. Finger on your nose: feel it buzz','Labios cerrados y zumba. Dedo en la nariz: siente la vibración')],
   p:['closed','p',T('Lippen op elkaar, dan een plofje. Voel het op je hand','Lips together, then a puff. Feel it on your hand','Labios juntos, luego un soplo. Siéntelo en la mano')],
 };
 const FDEF=[
  ['glide',T('Van klank naar klank','Glide between sounds','De un sonido a otro'),T('Houd je stem aan en verander rustig de vorm van je mond.','Keep your voice going and slowly change the shape of your mouth.','Mantén la voz y cambia despacio la forma de la boca.'),
-   [['aa ie','aa ie'],['ie oo','ie oo'],['oo aa','oo aa'],['aa ie oo','aa ie oo']]],
+   [['oe','oe'],['ei','ee ie'],['aa ie','aa ie'],['ie oo','ie oo'],['oo aa','oo aa'],['aa oe','aa oe'],['aa ie oo','aa ie oo']],
+   [['ei','ee ie'],['au','aa oe'],['oei','oe ie']]],
  ['ja',T('Zeg "ja"','Say "ja" (yes)','Di "ja" (sí)'),T('Begin bij ie en glijd naar aa. Eerst langzaam, dan snel.','Start on ie and slide to aa. Slowly first, then quickly.','Empieza en ie y deslízate a aa. Primero despacio, luego rápido.'),
-   [['ie aa','ie aa'],['ja','ie aa']]],
+   [['ie aa','ie aa'],['ie oe','ie oe']],
+   [['ja','ie aa'],['joe-hoe','ie oe h oe']]],
  ['h',T('Lucht, dan klank','Air, then sound','Aire y luego sonido'),T('Eerst zacht uitblazen, dan de klank erachteraan.','Breathe out softly first, then add the sound.','Primero suelta aire suave y luego añade el sonido.'),
-   [['haa','h aa'],['hie','h ie'],['hoo','h oo'],['hoi','h oo ie']]],
+   [['haa','h aa'],['hie','h ie'],['hoo','h oo'],['hoe','h oe'],['hei','h ee ie']],
+   [['hoi','h oo ie'],['ha-ha','h aa h aa']]],
  ['m',T('Lippen dicht: m','Lips closed: m','Labios cerrados: m'),T('Zoem met je lippen dicht en doe je mond dan open.','Hum with your lips closed, then open your mouth.','Zumba con los labios cerrados y luego abre la boca.'),
-   [['maa','m aa'],['mie','m ie'],['moo','m oo'],['ma-ma','m aa m aa']]],
+   [['maa','m aa'],['mie','m ie'],['moo','m oo'],['moe','m oe'],['mei','m ee ie']],
+   [['moe','m oe'],['mij','m ee ie'],['mooi','m oo ie'],['ma-ma','m aa m aa'],['o-ma','oo m aa']]],
  ['p',T('Lippen: p','Lips: p','Labios: p'),T('Lippen op elkaar, plofje, mond open.','Lips together, puff, mouth open.','Labios juntos, soplo, boca abierta.'),
-   [['paa','p aa'],['pie','p ie'],['poo','p oo'],['pa-pa','p aa p aa']]],
+   [['paa','p aa'],['pie','p ie'],['poo','p oo'],['poe','p oe'],['pei','p ee ie']],
+   [['pa-pa','p aa p aa'],['o-pa','oo p aa'],['piep','p ie p']]],
 ];
-const FSTEPS=FDEF.map(([key,title,how,list])=>({key,title,how,items:list.map(([label,seq])=>{
-  const fr=seq.split(' ').map(k=>FSH[k]);
-  const o={id:'f-'+key+'-'+label.replace(/[ -]/g,''),type:'f',label,text:label.replace(/-/g,''),n:fr.length,fr,how};IT[o.id]=o;return o})}));
+const FSTEPS=FDEF.map(([key,title,how,snd,words])=>{
+  const make=word=>([label,seq])=>{
+    const fr=seq.split(' ').map(k=>FSH[k]),id='f-'+key+(word&&snd.some(x=>x[0]===label)?'-w-':'-')+label.replace(/[ -]/g,'');
+    const o={id,type:'f',word,label,text:label.replace(/-/g,''),n:fr.length,fr};IT[o.id]=o;return o};
+  const sounds=snd.map(make(false)),wds=words.map(make(true));
+  return {key,title,how,sounds,words:wds,items:[...sounds,...wds]}});
 const FITEMS=FSTEPS.flatMap(s=>s.items);
 function tfromHTML(){
   const l=lang,c=CATS_EXTRA.tfrom;let h=pageTitle(c.icon,c.col,pick(c.title,l))+`<p class="disc">${pick(UI.spFromIntro,l)}</p><div class="spsteps">`;
   FSTEPS.forEach((st,i)=>{
     const m=st.items.filter(x=>tdone(x.id)).length;
-    h+=`<button class="spstep" data-tfrom="${st.key}"><span class="chip" style="${grad(COL.teal)}">${i+1}</span><span><b>${pick(st.title,l)}</b><small>${st.items.map(x=>x.label).join(' · ')}</small><small>${m}/${st.items.length} ${pick(UI.spMastered,l)}${m===st.items.length?' ★':''}</small></span></button>`;
+    h+=`<button class="spstep" data-tfrom="${st.key}"><span class="chip" style="${grad(COL.teal)}">${i+1}</span><span><b>${pick(st.title,l)}</b><small>${pick(UI.spStep1,l)}: ${st.sounds.map(x=>x.label).join(' · ')}</small><small><strong>${pick(UI.spStep2,l)}: ${st.words.map(x=>x.label).join(' · ')}</strong></small><small>${m}/${st.items.length} ${pick(UI.spMastered,l)}${m===st.items.length?' ★':''}</small></span></button>`;
   });
   return h+'</div>';
 }
@@ -1663,12 +1677,12 @@ function trCur(){return TR.q[TR.i]}
 function trainHTML(){
   if(!TR)return speechHTML();
   const l=lang;
-  if(TR.over)return `<section class="card prend"><div class="big">${pick(UI.prGreat,l)}</div><p>${TR.done} ${pick(UI.trDone,l)}</p><p>${pick(UI.trWait,l)}</p></section><button class="prbtn good" style="width:100%" data-tr="close">${ico('check')}<span>${pick(UI.trBack,l)}</span></button>`;
+  if(TR.over)return `<section class="card prend"><div class="big">${pick(UI.prGreat,l)}</div><p>${TR.done} ${pick(UI.trDone,l)}</p><p>${pick(TR.words?UI.trLater:UI.trWait,l)}</p></section><button class="prbtn good" style="width:100%" data-tr="close">${ico('check')}<span>${pick(UI.trBack,l)}</span></button>`;
   const it=trCur(),first=itemSeq(it)[0];
   mouthRun++;mouthNow=MSH[first.m]||MSH.rest;
   const dots=TR.q.map((x,i)=>`<i class="${i<TR.i?'done':i===TR.i?'on':''}"></i>`).join('');
   return `<div class="trtop"><button class="back" data-tr="end">${pick(UI.prEnd,l)}</button><div class="trdots" role="img" aria-label="${TR.i+1} / ${TR.q.length}">${dots}</div></div>
-   <section class="card prcard"><button class="trmouth" id="fbig" data-tr="go" aria-label="${pick(UI.trWatch,l)}">${mouthSvg(first.m)}</button><div class="prtxt">${it.type==='w'?it.parts.join('·'):it.label||it.text}</div><div class="trcue" id="fcue">${first.cue}</div></section>
+   <section class="card prcard"><button class="trmouth" id="fbig" data-tr="go" aria-label="${pick(UI.trWatch,l)}">${mouthSvg(first.m)}</button>${it.word?`<div class="trparts">${it.fr.map(f=>f[1]).join(' + ').replace(/ee \+ ie/g,'ei')}</div>`:''}<div class="prtxt">${it.type==='w'?it.parts.join('·'):it.label||it.text}</div><div class="trcue" id="fcue">${first.cue}</div></section>
    <button class="prbtn big" id="pyou" data-tr="go">${ico('speaker')}<span>${pick(UI.trWatch,l)}</span></button>
    <div class="prmsg" id="prmsg">${TR.msg||''}</div>
    ${TR.url?`<button class="prbtn" data-tr="mine" style="width:100%;margin-bottom:10px">${ico('speaker')}<span>${pick(UI.prMine,l)}</span></button>`:''}
@@ -1679,11 +1693,11 @@ function trainHTML(){
 }
 const trRender=()=>{const m=$('#main');if(m){document.body.classList.toggle('training',!!TR&&!TR.over);m.innerHTML=trainHTML();window.scrollTo(0,0)}};
 const trUrlClear=()=>{if(TR&&TR.url){try{URL.revokeObjectURL(TR.url)}catch(e){}TR.url=null}};
-function trStart(items){
+function trStart(items,words){
   if(!items.length)return;
-  /* each one once, then (if there is more than one) all of them again in another order */
-  const q=items.length>1?items.concat(shuffle(items)):items.slice();
-  TR={q,i:0,tries:0,back:new Set(),start:Date.now(),done:0,run:0,rec:null,msg:'',url:null,over:false};
+  /* sounds with words to follow: each sound once. Otherwise each one once, then all again in another order */
+  const q=!words&&items.length>1?items.concat(shuffle(items)):items.slice();
+  TR={words:words||null,missed:new Set(),q,i:0,tries:0,back:new Set(),start:Date.now(),done:0,run:0,rec:null,msg:'',url:null,over:false};
   location.hash='train';
 }
 /* stop whatever is playing or recording for the current card */
@@ -1699,16 +1713,18 @@ function trFinish(){
 }
 function trNext(){
   trUrlClear();TR.msg='';TR.tries=0;TR.i++;
+  /* the challenge: once every sound was gelukt, the same sounds become words */
+  if(TR.i>=TR.q.length&&TR.words&&!TR.missed.size&&Date.now()-TR.start<=TRMAX){TR.q=TR.q.concat(TR.words);TR.words=null;TR.msg=pick(UI.trWords,lang)}
   if(TR.i>=TR.q.length||Date.now()-TR.start>TRMAX){trFinish();return}
   trRender();
 }
 function trRate(r){
   if(!TR||TR.over)return;
   const it=trCur();trHalt();
-  if(r==='ok'){tmark(it.id,true);TR.done++;trNext();return}
+  if(r==='ok'){TR.missed.delete(it.id);tmark(it.id,true);TR.done++;trNext();return}
   if(++TR.tries<3){trGo();return}
   /* three tries: move on, and bring this one back once at the end */
-  tmark(it.id,false);
+  tmark(it.id,false);TR.missed.add(it.id);
   if(!TR.back.has(it.id)){TR.back.add(it.id);TR.q.push(it)}
   trNext();
 }
@@ -2200,7 +2216,7 @@ document.addEventListener('click',e=>{
   if(t.dataset.phclear){if(confirm(pick(GU.phSure,lang))){ls.set('elles.photos',{});render()}return}
   if(t.dataset.tr){trAct(t.dataset.tr);return}
   if(t.dataset.tplan){trStart(trPlan());return}
-  if(t.dataset.tfrom){const s=FSTEPS.find(x=>x.key===t.dataset.tfrom);if(s)trStart(s.items);return}
+  if(t.dataset.tfrom){const s=FSTEPS.find(x=>x.key===t.dataset.tfrom);if(s)trStart(s.sounds,s.words);return}
   if(t.dataset.tsound){const s=SOUNDS.find(x=>x.id===t.dataset.tsound);if(s)trStart(s.items);return}
   if(t.dataset.tword){const w=IT[t.dataset.tword];if(w)trStart([w]);return}
   if(t.dataset.tlvl){const a=WITEMS.filter(w=>w.lvl===+t.dataset.tlvl);const u=a.filter(w=>!tdone(w.id));trStart((u.length?u:a).slice(0,6));return}
