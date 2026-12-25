@@ -464,7 +464,7 @@ html{--zm:1}html.sz1{--zm:1.15}html.sz2{--zm:1.32}
 .wc{display:flex;gap:8px;margin-bottom:10px}.wcb{flex:1;min-height:72px;border-radius:36px;font-size:clamp(26px,7vw,34px);font-weight:900;color:#fff;background:linear-gradient(145deg,#40d6c8,#12a89a);box-shadow:var(--shadow)}
 .wch{width:76px;flex:none;border-radius:38px;background:var(--glass-b);border:1px solid var(--line);display:grid;place-items:center}.wch svg{width:32px;height:32px}
 .wmore{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:6px}.wmore .prbtn{min-height:64px;font-size:clamp(17px,4.4vw,22px)}
-/* Questions for the doctor: full-width list, long text */
+
 .qlist{display:grid;gap:12px}
 .qrow{display:flex;flex-direction:column;align-items:flex-start;gap:10px;text-align:left;width:100%;padding:16px 18px;border-radius:28px;background:var(--glass-b);border:1px solid var(--line);box-shadow:var(--shadow);border-left:10px solid var(--c2)}
 .qrow:active{transform:scale(.99)}
@@ -518,7 +518,7 @@ const UI={
   close:T('Sluiten','Close','Cerrar'),
   home:T('Home','Home','Inicio'),
   locked:T('Vergrendeld','Locked','Bloqueado'),
-  lockedText:T('Mijn medische gegevens zijn beveiligd met een pincode.','My medical information is protected with a PIN.','Mi información médica está protegida con un PIN.'),
+  lockedText:T('Mijn medicijnen zijn beveiligd met een pincode.','My medicines are protected with a PIN.','Mis medicinas están protegidas con un PIN.'),
   unlock:T('Ontgrendel','Unlock','Desbloquear'),
   pinTitle:T('Pincode','PIN code','Código PIN'),
   pinWrong:T('Onjuiste pincode','Wrong PIN','PIN incorrecto'),
@@ -599,7 +599,6 @@ const UI={
   numSay:T('Zeg het getal','Say the number','Decir el número'),
   numDigits:T('Cijfer voor cijfer','Digit by digit','Dígito a dígito'),
   numClear:T('Wissen','Clear','Borrar'),
-  disc:T('Samenvatting uit het medisch dossier. Controleer altijd met de behandelend arts.','Summary of the medical record. Always confirm with the treating doctor.','Resumen del historial médico. Confirma siempre con el médico tratante.'),
 };
 
 /* ---------- icons (all inline SVG, 24x24 stroke) ---------- */
@@ -777,7 +776,6 @@ const CATS={
      it('heart',T('Hart\u00adkloppingen','Palpitations','Palpitaciones'),T('Ik heb hartkloppingen.','I have palpitations.','Tengo palpitaciones.')),
      it('scared',T('Angst','Anxiety','Angustia'),T('Ik heb angst.','I feel anxious.','Tengo angustia.')),
      it('lungs',T('Benauwd','Short of breath','Falta de aire'),T('Ik ben benauwd.','I am short of breath.','Me falta el aire.')),
-     it('medical',T('Cardioversie','Cardioversion','Cardioversión'),T('Ik heb eerder cardioversies gehad.','I have had cardioversions before.','Me han hecho cardioversiones antes.')),
    ]},
  ]},
  need:{icon:'bed',col:COL.green,title:T('Ik wil...','I need...','Necesito...'),sections:[{items:[
@@ -812,8 +810,6 @@ const CATS={
    it('brain',T('Hoofd zegt ja, lichaam nee','Mind says yes, body says no','Mente dice sí, cuerpo no'),T('Mijn hoofd zegt ja, maar mijn lichaam zegt nee.','My mind says yes, but my body says no.','Mi mente dice sí, pero mi cuerpo dice no.')),
    it('tired',T('Mijn lichaam staakt','My body is on strike','Mi cuerpo está en huelga'),T('Mijn lichaam staat vandaag in staking.','My body is on strike today.','Mi cuerpo está en huelga hoy.')),
    it('sad',T('Niet vandaag, lichaam','Not today, body','Hoy no, cuerpo'),T('Niet vandaag, lichaam.','Not today, body.','Hoy no, cuerpo.')),
-   it('heart',T('Mijn hart en ik zijn het eens','Me and my heart agree','Mi corazón y yo estamos de acuerdo'),T('Mijn hart en ik staan vandaag op één lijn.','Me and my heart are on the same page today.','Mi corazón y yo estamos de acuerdo hoy.')),
-   it('beat',T('Mijn hart gedraagt zich','My heart is behaving','Mi corazón se porta bien'),T('Mijn hart gedraagt zich vandaag.','My heart is behaving today.','Mi corazón se porta bien hoy.')),
   ]},
   {title:T('Ik beslis','I decide','Yo decido'),items:[
    it('clock',T('Ik weeg even af','Let me weigh it up','Déjame sopesarlo'),T('Geef me even, ik weeg de voors en tegens af.','Give me a minute, I am weighing the pros and cons.','Dame un minuto, estoy sopesando los pros y los contras.')),
@@ -833,15 +829,6 @@ const CATS={
    it('fruit',T('Chocola delen?','Share chocolate?','¿Compartimos chocolate?'),T('Wil je chocola met me delen?','Would you like to share some chocolate with me?','¿Quieres compartir chocolate conmigo?')),
   ]},
  ]},
- doctor:{icon:'medical',col:COL.sky,title:T('Vragen aan de arts','Questions for the doctor','Preguntas para el médico'),sections:[{list:1,items:[
-   it('medical',T('Mijn knie en voet zijn gezwollen. Ik merk dat ik minder goed kan bewegen dan in de eerste week op de IC. Wat kan de oorzaak zijn, en hoe kunnen we dit verbeteren?','My knee and foot are swollen, and I can move less easily than in my first week in the ICU. What could be causing this, and how can we improve it?','Tengo la rodilla y el pie hinchados, y noto que me muevo con más dificultad que durante la primera semana en la UCI. ¿Qué puede ser la causa y cómo podemos mejorarlo?'),null,{title:T('Knie en voet','Knee and foot','Rodilla y pie')}),
-   it('medical',T('Overweegt u een cardioversie, om mijn hart terug in het normale ritme te brengen? Ik denk dat dit de spanning kan verminderen die ik nu voel. Ik kan niet slapen door het bonzen van mijn hart. Het zou ook het herstel van mijn hart kunnen beginnen. Ik kreeg eerder snel mijn kracht terug, en als mijn hart zo blijft, kan het zwakker worden.','Are you considering a cardioversion to bring my heart back to its normal rhythm? I think it could reduce the stress I feel now. I cannot sleep because of my pounding heart. It could also start the recovery of my heart. I used to regain strength very quickly, and if my heart stays like this, it could become weaker.','¿Está considerando una cardioversión para devolver mi corazón a su ritmo normal? Creo que podría reducir el estrés que siento ahora. No puedo dormir por los latidos fuertes del corazón. También podría empezar la recuperación de mi corazón. Antes recuperaba la fuerza muy rápido, y si mi corazón sigue así, podría debilitarse.'),null,{title:T('Cardioversie','Cardioversion','Cardioversión')}),
-   it('medical',T('Ik merk dat slikken goed en sterk gaat. Hoe snel kunnen we stoppen met de sondevoeding? Hoe eerder, hoe liever: ik heb echt behoefte aan gewoon eten.','I feel that my swallowing is good and strong. How soon can we stop the tube feeding? The sooner the better, I really need real food.','Siento que mi forma de tragar es buena y fuerte. ¿Cuándo podemos quitar la alimentación por sonda? Cuanto antes, mejor: necesito comida de verdad.'),null,{title:T('Sondevoeding','Tube feeding','Alimentación por sonda')}),
-   it('medical',T('Ik heb het gevoel dat ik te veel furosemide krijg. Ik voel me heel droog en heb de hele tijd dorst. Mijn huid wordt zo droog dat hij begint te scheuren. Dit voelt buiten mijn normale vochtbalans. Kunnen we samen naar de dosis kijken?','I feel that my dose of furosemide is too high. I feel very dry and thirsty all the time. My skin is so dry that it has started to crack. This feels outside my normal water balance. Could we look at the dose together?','Siento que la dosis de furosemida es demasiado alta. Me siento muy seca y tengo sed todo el tiempo. Mi piel está tan seca que ha empezado a agrietarse. Noto que esto está fuera de mi equilibrio normal de agua. ¿Podemos revisar la dosis juntos?'),null,{title:T('Furosemide','Furosemide','Furosemida')}),
-   it('medical',T('Mijn hersenen moeten herstellen en ik ben heel moe, maar ik slaap niet door het bonzen van mijn hart. De geluiden op de kamer helpen ook niet. Thuis zou ik een slaappil nemen, maar dat wil ik nu niet. Kunt u me op een andere manier helpen om beter, dieper en langer te slapen?','My brain needs to recover and I am very tired, but I cannot sleep because of my racing heart. The noises in the room do not help either. At home I would take a sleeping pill, but I do not want that now. Could you help me in another way to get a better, deeper and longer night of sleep?','Mi cerebro necesita recuperarse y estoy muy cansada, pero no duermo por los latidos fuertes de mi corazón. Los ruidos de la habitación tampoco ayudan. En casa tomaría una pastilla para dormir, pero ahora no quiero. ¿Podría ayudarme de otra manera a dormir mejor, más profundo y durante más tiempo?'),null,{title:T('Slapen','Sleep','Dormir')}),
-   it('medical',T('Mijn man komt straks. Wilt u later terugkomen om het uit te leggen en met hem te bespreken?','My husband will be here soon. Could you come back a little later to explain this and discuss it with him, please?','Mi marido llegará pronto. ¿Podría volver un poco más tarde para explicarlo y comentarlo con él, por favor?'),null,{title:T('Mijn man komt','My husband is coming','Mi marido viene')}),
-   it('medical',T('Zit er nog een kleine hechting aan de rechterkant van mijn nek? En moet die eruit?','Do I still have a small stitch on the right side of my neck, and does it need to be removed?','¿Todavía tengo un pequeño punto de sutura en el lado derecho del cuello? ¿Hay que quitarlo?'),null,{title:T('Hechting in mijn nek','Stitch in my neck','Punto en el cuello')})
-  ]}]},
  ask:{icon:'question',col:COL.indigo,title:T('Vragen','Questions','Preguntas'),sections:[{items:[
    it('clock',T('Hoe laat?','What time?','¿Qué hora?'),T('Kun je me zeggen hoe laat het is?','Could you tell me what time it is, please?','¿Me dices qué hora es, por favor?')),
    it('calendar',T('Vandaag','Today','Hoy'),T('Welke dag is het vandaag?','What day is it today?','¿Qué día es hoy?'),{go:'today'}),
@@ -975,7 +962,6 @@ CATS.health={icon:'beat',col:COL.red,title:T('Gezondheid','Health','Salud'),sect
   {title:T('Vragen aan de arts','Questions for the doctor','Preguntas al médico'),items:[
     it('question',T('Wat is er aan de hand?','What is happening?','¿Qué me pasa?'),T('Wat is er aan de hand met mij?','What is happening to me?','¿Qué me está pasando?')),
     it('beat',T('Hartslag, bloeddruk','Heart rate, blood pressure','Pulso y tensión'),T('Hoe is mijn hartslag en bloeddruk?','What are my heart rate and blood pressure?','¿Cómo están mi pulso y mi tensión?')),
-    it('pill',T('Bloedverdunner','Blood thinner','Anticoagulante'),T('Wanneer start ik de bloedverdunner weer?','When do I restart the blood thinner?','¿Cuándo vuelvo a empezar el anticoagulante?')),
     it('question',T('Uitslagen','Test results','Resultados'),T('Wat zijn de uitslagen?','What are the test results?','¿Cuáles son los resultados?')),
     it('person',T('Mag ik opstaan?','May I get up?','¿Puedo levantarme?'),T('Mag ik opstaan en lopen?','May I get up and walk?','¿Puedo levantarme y caminar?')),
     it('medical',T('Naar huis','Going home','Ir a casa'),T('Wanneer mag ik naar huis?','When can I go home?','¿Cuándo puedo irme a casa?')),
@@ -1027,8 +1013,8 @@ const STARTER=[
 ];
 const HOME=['hello','food','bathroom','feel','own','health','med','sleep','need','ask','family','friends','about'];
 
-/* MEDS and INFO live in the encrypted vault (see tools/vault.mjs) */
-let MEDS=[],INFO=[],VAULT_OPEN=false;
+/* MEDS lives in the encrypted vault (see tools/vault.mjs) */
+let MEDS=[],VAULT_OPEN=false;
 const MEDACT=[
   {k:'start',icon:'play',lab:T('Start','Start','Empezar'),c:COL.green,
    say:n=>T(`Mag ik alsjeblieft beginnen met ${n.nl}?`,`Could I please start taking ${n.en}?`,`¿Puedo empezar a tomar ${n.es}, por favor?`)},
@@ -1053,7 +1039,6 @@ const MEDGEN={title:T('Medicijnen','Medicine','Medicinas'),items:[
 
 const ABOUT=[
   it('medical',T('Voor zorgverleners','For healthcare staff','Para el personal sanitario'),T('Voor zorgverleners','For healthcare staff','Para el personal sanitario'),{go:'staff',col:COL.teal}),
-  it('brain',T('Beroerte','Stroke','Ictus'),T('Ik heb een beroerte gehad. Daarom vind ik de woorden niet.','I had a stroke. That is why I can\'t find the words.','Tuve un ictus. Por eso no encuentro las palabras.')),
   it('brain',T('Ik begrijp je','I understand you','Te entiendo'),T('Ik begrijp alles wat je zegt.','I understand everything you say.','Entiendo todo lo que dices.')),
   it('chat',T('Geen woorden','No words','Sin palabras'),T('Ik kan de woorden niet vinden.','I can\'t find the words.','No encuentro las palabras.')),
   it('hourglass',T('Geduld','Patience','Paciencia'),T('Heb geduld, alsjeblieft.','Please be patient.','Ten paciencia, por favor.')),
@@ -1062,14 +1047,12 @@ const ABOUT=[
   it('phone',T('Mijn man: Ashu','My husband: Ashu','Mi marido: Ashu'),T('Mijn man heet Ashu.','My husband is Ashu.','Mi marido se llama Ashu.'),{tel:true}),
   it('sliders',T('Instellingen','Settings','Ajustes'),T('Instellingen','Settings','Ajustes'),{go:'settings',col:COL.gray}),
   it('book',T('Mijn verhaal','My story','Mi historia'),T('Mijn verhaal','My story','Mi historia'),{go:'story',col:COL.indigo}),
-  it('medical',T('Medische info','Medical info','Info médica'),T('Medische informatie','Medical information','Información médica'),{go:'info'}),
 ];
 
 
 const STORY=[
  {icon:'heart',col:COL.pink,title:T('Over mij','About me','Sobre mí'),rows:[
   {v:T('Ik ben Elles, een eeuwige optimist.','I am Elles, an eternal optimist.','Soy Elles, una optimista eterna.')},
-  {v:T('Op mijn zesentwintigste kreeg ik de diagnose restrictieve cardiomyopathie, een ernstige hartaandoening. Ik schrijf er open over, maar het bepaalt niet wie ik ben.','At twenty-six I was diagnosed with restrictive cardiomyopathy, a severe heart condition. I write about it openly, but it does not define me.','A los veintiséis años me diagnosticaron miocardiopatía restrictiva, una enfermedad grave del corazón. Escribo sobre ello abiertamente, pero no me define.')},
  ]},
  {icon:'id',col:COL.blue,title:T('Mijn werk','My work','Mi trabajo'),rows:[
   {v:T('Merkstrateeg, naming-specialist en schrijfster.','Brand strategist, naming specialist and author.','Estratega de marca, especialista en naming y autora.')},
@@ -1079,9 +1062,7 @@ const STORY=[
   {v:T('Studie: MSc International Business Communication, Radboud Universiteit (1992–1997).','Studies: MSc International Business Communication, Radboud University (1992–1997).','Estudios: máster en International Business Communication, Universidad Radboud (1992–1997).')},
  ]},
  {icon:'book',col:COL.indigo,title:T('Mijn boek: Fifty beats','My book: Fifty beats','Mi libro: Fifty beats'),rows:[
-  {v:T('Fifty beats is mijn boek over een eeuwige optimist die op haar zesentwintigste hoort dat ze een ernstige hartaandoening heeft.','Fifty beats is my book about an eternal optimist who learns at twenty-six that she has a severe heart condition.','Fifty beats es mi libro sobre una optimista eterna que a los veintiséis años descubre que tiene una enfermedad grave del corazón.')},
   {v:T('Het volgt mijn reis door de drie steden die me hebben gevormd: Amsterdam, Londen en Singapore.','It follows my journey through the three cities that shaped me: Amsterdam, London and Singapore.','Sigue mi viaje por las tres ciudades que me marcaron: Ámsterdam, Londres y Singapur.')},
-  {v:T('Reizen, (gênante) ziekenhuisbezoeken, bergen beklimmen, stadsrondjes rennen, levenskeuzes over werk, leven in het buitenland en mijn gezondheid.','Travels, (embarrassing) hospital visits, mountain climbs, city runs, and life decisions about work, living abroad and my health.','Viajes, visitas (embarazosas) al hospital, ascensiones a montañas, carreras por la ciudad y decisiones de vida sobre el trabajo, vivir en el extranjero y mi salud.')},
   {v:T('Luchtig geschreven, want er is al te veel duisternis in de wereld.','Written in a lighthearted way, because there is too much darkness in the world already.','Escrito con ligereza, porque ya hay demasiada oscuridad en el mundo.')},
   {v:T('Te koop op Amazon, wereldwijd. fiftybeats.com','Available on Amazon worldwide. fiftybeats.com','A la venta en Amazon en todo el mundo. fiftybeats.com')},
  ]},
@@ -1101,7 +1082,7 @@ async function vaultKey(pin,p){
 async function vaultOpen(key,p){
   const pt=await crypto.subtle.decrypt({name:'AES-GCM',iv:b64(p.iv)},key,b64(p.ct));
   const d=JSON.parse(new TextDecoder().decode(pt));
-  INFO=d.INFO;MEDS=d.MEDS;VAULT_OPEN=true;
+  MEDS=d.MEDS;VAULT_OPEN=true;
 }
 async function vaultTryPin(pin){
   const p=vaultPayload();if(!p||!hasCrypto)throw new Error('unavailable');
@@ -1116,7 +1097,7 @@ async function vaultAuto(){
     await vaultOpen(key,p);return true;
   }catch(e){try{localStorage.removeItem('elles.vk')}catch(_){}return false}
 }
-function vaultLock(){INFO=[];MEDS=[];VAULT_OPEN=false;try{localStorage.removeItem('elles.vk')}catch(e){}}
+function vaultLock(){MEDS=[];VAULT_OPEN=false;try{localStorage.removeItem('elles.vk')}catch(e){}}
 
 /* ---------- speech ---------- */
 const hasTTS='speechSynthesis' in window;
@@ -1163,6 +1144,8 @@ function applySet(){const c=document.documentElement.classList;c.toggle('lefty',
 applySet();
 const phraseKey=o=>o.say.nl+'|'+o.say.en;
 const slim=o=>({rel:o.rel,icon:o.icon,col:o.col,label:o.label,say:o.say,note:o.note,tel:o.tel,init:o.init});
+/* one-time: forget saved copies of phrases that have been removed from the app */
+if(!ls.get('elles.clean1',0)){['elles.fav','elles.hist','elles.pset'].forEach(k=>{const a=ls.get(k,null);if(a)ls.set(k,a.filter(o=>o.icon!=='medical'&&o.icon!=='brain'))});ls.set('elles.clean1',1)}
 const getFav=()=>ls.get('elles.fav',[]), getHist=()=>ls.get('elles.hist',[]);
 const isFav=o=>getFav().some(x=>phraseKey(x)===phraseKey(o));
 function favToggle(o){let f=getFav();const k=phraseKey(o);f=f.some(x=>phraseKey(x)===k)?f.filter(x=>phraseKey(x)!==k):[slim(o),...f].slice(0,8);ls.set('elles.fav',f)}
@@ -1207,7 +1190,6 @@ function homeHTML(){
 const CATS_EXTRA={
   med:{icon:'pill',col:COL.purple,title:T('Medicijnen','Medicine','Medicinas')},
   about:{icon:'heart',col:COL.slate,title:T('Over Elles','About Elles','Sobre Elles')},
-  info:{icon:'medical',col:COL.slate,title:T('Medische informatie','Medical information','Información médica')},
   story:{icon:'book',col:COL.indigo,title:T('Mijn verhaal','My story','Mi historia')},
   settings:{icon:'sliders',col:COL.gray,title:T('Instellingen','Settings','Ajustes')},
   today:{icon:'calendar',col:COL.orange,title:T('Vandaag','Today','Hoy')},
@@ -1255,6 +1237,7 @@ function medHTML(){
     return `<div class="med"><div class="med-h"><span class="chip" style="${grad(m.c)}">${ico('pill')}</span><div><div class="med-n">${pick(m.name,lang)}</div><div class="med-k">${pick(m.kind,lang)}</div></div></div><div class="acts">${acts}</div></div>`;
   }).join('')+'</div>';
   h+=sectionHTML(MEDGEN,c.col);
+  if(VAULT_OPEN)h+=`<button class="lockbtn" data-lock="1">${ico('lock')}<span>${pick(UI.lockBtn,lang)}</span></button>`;
   return h;
 }
 
@@ -1327,16 +1310,10 @@ document.addEventListener('click',e=>{
 /* ---------- staff card ---------- */
 const STAFF=[
   ['brain',T('Ik begrijp alles wat u zegt.','I understand everything you say.','Entiendo todo lo que dice.')],
-  ['chat',T('Ik heb een beroerte gehad en kan de woorden niet vinden (afasie).','I have had a stroke and cannot find the words (aphasia).','He tenido un ictus y no encuentro las palabras (afasia).')],
+  ['chat',T('Ik kan de woorden niet vinden.','I cannot find the words.','No encuentro las palabras.')],
   ['hourglass',T('Praat langzaam en geef me tijd, alstublieft.','Please speak slowly and give me time.','Hable despacio y deme tiempo, por favor.')],
   ['question',T('Stel ja/nee-vragen. Raad alstublieft niet.','Please ask yes/no questions. Do not guess.','Haga preguntas de sí o no. No adivine, por favor.')],
-  ['person',T('Mijn rechterkant is zwak.','My right side is weak.','Tengo debilidad en el lado derecho.')],
 ];
-const STAFF_SECS=['Now','My doctors','Medicine I use','Medicine I do not tolerate'];
-function cardHTML(s,l){
-  return `<section class="card"><h3><span class="chip" style="${grad(s.col)}">${ico(s.icon)}</span>${pick(s.title,l)}</h3>`+
-    s.rows.map(r=>`<div class="rowi">${r.k?`<span class="k">${pick(r.k,l)}</span>`:''}${pick(r.v,l)}</div>`).join('')+'</section>';
-}
 function staffHTML(){
   const c=CATS_EXTRA.staff,l=staffLang;
   let h=pageTitle(c.icon,c.col,pick(UI.staffTitle,l));
@@ -1345,8 +1322,6 @@ function staffHTML(){
   h+=STAFF.map(([ic,t],i)=>`<button class="stline" data-ss="${i}">${ico(ic)}<span>${pick(t,l)}</span></button>`).join('');
   h+=`<button class="stbtn" data-go="painmap">${ico('bolt')}<span>${pick(UI.staffMap,l)}</span></button>`;
   h+=`<a class="call" href="tel:${PHONE}">${ico('phone')}<span>${pick(UI.call,l)} ${PHONE_SHOW}</span></a><div style="height:18px"></div>`;
-  if(VAULT_OPEN)h+=INFO.filter(s=>STAFF_SECS.includes(s.title.en)).map(s=>cardHTML(s,l)).join('');
-  else h+=lockCard();
   return h;
 }
 function settingsHTML(){
@@ -1805,11 +1780,11 @@ function taboutHTML(){
   const l=lang,c=CATS_EXTRA.tabout;
   const P=[
    [M('Korte sessies, vaak herhaald','Short sessions, repeated often','Sesiones cortas, repetidas a menudo'),
-    M('Het spraakmotorsysteem herleert door veel herhalingen. Meerdere korte sessies per dag (5 tot 10 minuten) werken beter dan één lange. In onderzoek naar afasie na een beroerte hebben mensen die intensiever oefenen vaker betere resultaten.','The speech motor system relearns through many repetitions. Several short sessions a day (5 to 10 minutes) work better than one long one. In stroke aphasia research, more intensive therapy tends to give better results.','El sistema motor del habla se reaprende con muchas repeticiones. Varias sesiones cortas al día (5 a 10 minutos) funcionan mejor que una larga. En la investigación sobre afasia tras un ictus, la terapia más intensiva suele dar mejores resultados.')],
+    M('Het spraakmotorsysteem herleert door veel herhalingen. Meerdere korte sessies per dag (5 tot 10 minuten) werken beter dan één lange. In onderzoek hebben mensen die intensiever oefenen vaker betere resultaten.','The speech motor system relearns through many repetitions. Several short sessions a day (5 to 10 minutes) work better than one long one. In research, more intensive therapy tends to give better results.','El sistema motor del habla se reaprende con muchas repeticiones. Varias sesiones cortas al día (5 a 10 minutos) funcionan mejor que una larga. En la investigación, la terapia más intensiva suele dar mejores resultados.')],
    [M('Van klank naar woord naar zin','From sound to word to sentence','De sonido a palabra a frase'),
     M('Bij spraakapraxie wordt vaak eerst met losse klanken en korte woorden geoefend, daarna met langere woorden en zinnen. We beginnen met klanken die je goed op de mond kunt zien (lippen), en bouwen op naar achterin de mond.','In apraxia of speech, therapy often starts with single sounds and short words, then longer words and sentences. We start with sounds you can see on the lips and build towards the back of the mouth.','En la apraxia del habla se suele empezar con sonidos sueltos y palabras cortas, luego palabras largas y frases. Empezamos con sonidos que se ven en los labios y avanzamos hacia el fondo de la boca.')],
    [M('Kijk, luister, zeg samen, zeg alleen','Watch, listen, say together, say alone','Mira, escucha, di juntas, di sola'),
-    M('Dit is de "integrale stimulatie"-aanpak: eerst kijken en luisteren, dan samen met de stem spreken, dan zelf. Samen spreken met een voorbeeld ("speech entrainment") hielp mensen met niet-vloeiende spraak na een beroerte vloeiender te spreken.','This is the "integral stimulation" approach: watch and listen first, then speak together with the voice, then alone. Speaking along with a model ("speech entrainment") helped people with non-fluent speech after stroke speak more fluently.','Es el enfoque de "estimulación integral": mirar y escuchar, hablar junto con la voz, y luego sola. Hablar a la vez con un modelo ("speech entrainment") ayudó a personas con habla no fluida tras un ictus.')],
+    M('Dit is de "integrale stimulatie"-aanpak: eerst kijken en luisteren, dan samen met de stem spreken, dan zelf. Samen spreken met een voorbeeld ("speech entrainment") hielp mensen met niet-vloeiende spraak vloeiender te spreken.','This is the "integral stimulation" approach: watch and listen first, then speak together with the voice, then alone. Speaking along with a model ("speech entrainment") helped people with non-fluent speech speak more fluently.','Es el enfoque de "estimulación integral": mirar y escuchar, hablar junto con la voz, y luego sola. Hablar a la vez con un modelo ("speech entrainment") ayudó a personas con habla no fluida.')],
    [M('Langzaam, met ritme','Slowly, with rhythm','Despacio, con ritmo'),
     M('De stippen geven de lettergrepen een vaste maat. Een langzaam tempo en een ritme maken klanken makkelijker te plannen. Ritmische en melodische methoden werken het best bij mensen die alles begrijpen maar moeilijk spreken.','The dots give syllables a steady beat. A slow pace and rhythm make sounds easier to plan. Rhythmic and melodic methods work best for people who understand everything but find speaking hard.','Los puntos dan un compás a las sílabas. Un ritmo lento facilita planificar los sonidos. Los métodos rítmicos y melódicos funcionan mejor en personas que lo entienden todo pero hablan con dificultad.')],
    [M('Eerst blokken, dan door elkaar','First blocks, then mixed','Primero bloques, luego mezclado'),
@@ -1819,7 +1794,7 @@ function taboutHTML(){
    [M('Wat we bewust niet doen','What we deliberately leave out','Lo que dejamos fuera a propósito'),
     M('Mond- en tongoefeningen zonder te spreken (zoals de tong zo ver mogelijk uitsteken). Het bewijs dat die de spraak verbeteren is zwak. Alle oefeningen hier zijn echte spraakklanken.','Mouth and tongue exercises without speaking (such as sticking the tongue out as far as possible). The evidence that these improve speech is weak. All exercises here are real speech sounds.','Ejercicios de boca y lengua sin hablar (como sacar la lengua al máximo). La evidencia de que mejoran el habla es débil. Todos los ejercicios aquí son sonidos reales del habla.')],
    [M('Belangrijk','Important','Importante'),
-    M('Deze app oordeelt niet over uitspraak en vervangt geen logopedist. Laat een logopedist bepalen welk type spraakprobleem Elles heeft (apraxie, dysartrie of afasie), welke klanken het meest nodig zijn en hoe vaak te oefenen. Herstel na een beroerte gaat door; de eerste maanden zijn het snelst.','This app does not judge pronunciation and does not replace a speech therapist. Ask a therapist which type of speech problem Elles has (apraxia, dysarthria or aphasia), which sounds matter most and how often to practise. Recovery after stroke continues; the first months are fastest.','Esta app no juzga la pronunciación ni sustituye a un logopeda. Pide a un logopeda que determine qué tipo de problema del habla tiene Elles (apraxia, disartria o afasia), qué sonidos son más importantes y con qué frecuencia practicar. La recuperación tras un ictus continúa; los primeros meses son los más rápidos.')],
+    M('Deze app oordeelt niet over uitspraak en vervangt geen logopedist. Laat een logopedist bepalen wat voor soort spraakoefening het beste past, welke klanken het meest nodig zijn en hoe vaak te oefenen.','This app does not judge pronunciation and does not replace a speech therapist. Ask a therapist what kind of speech practice fits best, which sounds matter most and how often to practise.','Esta app no juzga la pronunciación ni sustituye a un logopeda. Pide a un logopeda qué tipo de práctica del habla conviene más, qué sonidos son más importantes y con qué frecuencia practicar.')],
   ];
   let h=pageTitle(c.icon,c.col,pick(c.title,l))+'<div class="mthd">'+P.map(([a,b])=>`<h3>${pick(a,l)}</h3><p>${pick(b,l)}</p>`).join('');
   h+=`<h3>${pick(M('Bronnen (zoek op of vraag de logopedist)','Sources (look up or ask the therapist)','Fuentes (búscalas o pregunta al logopeda)'),l)}</h3><ul class="ref"><li>Brady et al. (2016), Cochrane review: speech and language therapy for aphasia following stroke.</li><li>Maas et al. (2008), Principles of motor learning in treatment of motor speech disorders. AJSLP.</li><li>Ballard et al. (2015), Treatment for acquired apraxia of speech: a systematic review. AJSLP.</li><li>Fridriksson et al. (2012), Speech entrainment enables patients with Broca's aphasia to produce fluent speech. Brain.</li><li>Rosenbek et al. (1973), A treatment for apraxia of speech in adults. JSHD.</li><li>Albert, Sparks &amp; Helm (1973), Melodic intonation therapy for aphasia. Arch Neurol.</li></ul></div>`;
@@ -1832,7 +1807,7 @@ let TR=null;
 const GU={
  title:T('Spelen','Play','Jugar'), launchTalk:T('Zeggen wat ik wil','Say what I want','Decir lo que quiero'),
  launchSpeech:T('Spraak oefenen','Practise speech','Practicar el habla'), launchPlay:T('Geheugen trainen','Train memory','Entrenar la memoria'), launchNum:T('Getal laten zien','Show a number','Mostrar un número'),
- nTalk:T('Praten','Talk','Hablar'), launchDoctor:T('Mijn vragen voorlezen','Read out my questions','Leer mis preguntas'), nWrite:T('Schrijf','Write','Escribir'), nSpeech:T('Oefenen','Practice','Practicar'), nPlay:T('Spelen','Play','Jugar'), nToday:T('Vandaag','Today','Hoy'), nNum:T('Cijfers','Numbers','Números'), nHome:T('Home','Home','Inicio'),
+ nTalk:T('Praten','Talk','Hablar'), nWrite:T('Schrijf','Write','Escribir'), nSpeech:T('Oefenen','Practice','Practicar'), nPlay:T('Spelen','Play','Jugar'), nToday:T('Vandaag','Today','Hoy'), nNum:T('Cijfers','Numbers','Números'), nHome:T('Home','Home','Inicio'),
  pairs:T('Kaartjes zoeken','Find the pairs','Encuentra las parejas'), pairsD:T('Zoek twee dezelfde plaatjes','Find two matching pictures','Busca dos imágenes iguales'),
  seq:T('Herhaal het patroon','Repeat the pattern','Repite el patrón'), seqD:T('Kijk en tik in dezelfde volgorde','Watch, then tap in the same order','Mira y toca en el mismo orden'),
  miss:T('Wat ontbreekt?','What is missing?','¿Qué falta?'), missD:T('Onthoud de plaatjes, welke is weg?','Remember the pictures, which one is gone?','Recuerda las imágenes, ¿cuál falta?'),
@@ -1858,7 +1833,7 @@ const GKEYS=['launch','nav'];
 const NAVI=[['','home',COL.slate,GU.nHome],['numpad','123',COL.indigo,GU.nNum],['today','calendar',COL.orange,GU.nToday],['talk','chat',COL.blue,GU.nTalk],['write','pencil',COL.teal,GU.nWrite],['speech','speaker',COL.green,GU.nSpeech],['play','puzzle',COL.purple,GU.nPlay]];
 const SPEECHSET=['speech','tfrom','tsounds','twords','train','tabout','practice','practicepick','practicerun'];
 function navActive(id){
-  if(id==='numpad')return 'numpad';if(id==='today')return 'today';if(id==='write')return 'write';if(id==='doctor')return 'doctor';
+  if(id==='numpad')return 'numpad';if(id==='today')return 'today';if(id==='write')return 'write';
   if(SPEECHSET.includes(id))return 'speech';
   if(id==='play'||(GR&&GR[id]))return 'play';
   return 'talk';
@@ -1872,7 +1847,6 @@ function launchHTML(){
   const t=(r,col,ic,lab,sub,cls)=>`<button class="lt ${cls||''}" data-go="${r}" style="${grad(col)}"><span class="ico">${ic==='123'?'<b>123</b>':ico(ic)}</span><span class="lbl">${pick(lab,l)}</span>${sub?`<small>${sub}</small>`:''}</button>`;
   return `<div class="launch">`+
    t('talk',COL.blue,'chat',GU.nTalk,pick(GU.launchTalk,l),'wide')+
-   t('doctor',COL.sky,'medical',CATS.doctor.title,pick(GU.launchDoctor,l),'wide')+
    t('write',COL.teal,'pencil',WU.title,pick(WU.launch,l))+
    t('speech',COL.green,'speaker',GU.nSpeech,pick(GU.launchSpeech,l))+
    t('play',COL.purple,'puzzle',GU.nPlay,pick(GU.launchPlay,l))+
@@ -2069,15 +2043,12 @@ function aboutHTML(){
   const c=CATS_EXTRA.about;
   return pageTitle(c.icon,c.col,pick(c.title,lang))+`<div class="grid">${ABOUT.map(o=>tile(o,o.go?COL.slate:COL.slate)).join('')}</div>`;
 }
-function infoHTML(key='info'){
-  const c=CATS_EXTRA[key], l=infoLang||lang, data=key==='story'?STORY:INFO;
-  if(key==='info'&&!VAULT_OPEN)return pageTitle(c.icon,c.col,pick(c.title,lang))+lockCard();
+function infoHTML(key='story'){
+  const c=CATS_EXTRA[key], l=infoLang||lang, data=STORY;
   let h=pageTitle(c.icon,c.col,pick(c.title,l));
   h+=`<div class="tabs"><div class="seg" id="iseg">${LANGS.map(x=>`<button data-il="${x}" aria-pressed="${x===l}">${x.toUpperCase()}</button>`).join('')}</div></div>`;
-  if(key==='info')h+=`<p class="disc">${pick(UI.disc,l)}</p>`;
   h+=data.map(s=>`<section class="card"><h3><span class="chip" style="${grad(s.col)}">${ico(s.icon)}</span>${pick(s.title,l)}</h3>`+
     s.rows.map(r=>`<div class="rowi">${r.y!==undefined&&r.y!==''?`<span class="y">${r.y}</span>`:''}${r.k?`<span class="k">${pick(r.k,l)}</span>`:''}${pick(r.v,l)}</div>`).join('')+'</section>').join('');
-  if(key==='info')h+=`<button class="lockbtn" data-lock="1">${ico('lock')}<span>${pick(UI.lockBtn,l)}</span></button>`;
   return h;
 }
 
@@ -2181,11 +2152,11 @@ function render(){
   const id=(location.hash||'').slice(1);
   let h;
   const isTalk=id==='talk';
-  const launch=!id||!(isTalk||CATS[id]||CATS_EXTRA[id]||SPR[id]||GR[id]||['med','about','info','story','painmap','staff','settings','numpad','today','write','practice','practicepick','practicerun'].includes(id));
+  const launch=!id||!(isTalk||CATS[id]||CATS_EXTRA[id]||SPR[id]||GR[id]||['med','about','story','painmap','staff','settings','numpad','today','write','practice','practicepick','practicerun'].includes(id));
   if(launch){h=launchHTML();document.body.classList.remove('show-back','has-nav')}
   else{
     document.body.classList.add('show-back','has-nav');
-    h=isTalk?homeHTML():id==='med'?medHTML():id==='about'?aboutHTML():id==='info'||id==='story'?infoHTML(id):id==='painmap'?painmapHTML():id==='staff'?staffHTML():id==='settings'?settingsHTML():id==='numpad'?numpadHTML():id==='today'?todayHTML():id==='write'?writeHTML():id==='practice'?practiceHTML():SPR[id]?SPR[id]():GR[id]?GR[id]():id==='practicepick'?practicepickHTML():id==='practicerun'?practiceRunHTML():catHTML(id);
+    h=isTalk?homeHTML():id==='med'?medHTML():id==='about'?aboutHTML():id==='story'?infoHTML(id):id==='painmap'?painmapHTML():id==='staff'?staffHTML():id==='settings'?settingsHTML():id==='numpad'?numpadHTML():id==='today'?todayHTML():id==='write'?writeHTML():id==='practice'?practiceHTML():SPR[id]?SPR[id]():GR[id]?GR[id]():id==='practicepick'?practicepickHTML():id==='practicerun'?practiceRunHTML():catHTML(id);
   }
   if(isTalk)h=`<div id="repslot">${repeatBar()}</div><div id="favslot">${favRowHTML()}</div>`+h;else if(CATS[id])h=`<div id="repslot">${repeatBar()}</div>`+h;
   document.body.classList.toggle('has-fav',isTalk&&!!favItems().length);
