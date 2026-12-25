@@ -383,14 +383,16 @@ html{--zm:1}html.sz1{--zm:1.15}html.sz2{--zm:1.32}
 .stile.word b{font-size:clamp(20px,5vw,26px);overflow-wrap:anywhere;text-align:center}
 .stile.full{border-color:#1fa84a;background:rgba(76,217,100,.2)}
 .lvlbtn{display:flex;align-items:center;justify-content:center;gap:10px;min-height:64px;width:100%;border-radius:32px;margin:2px 0 10px;background:linear-gradient(145deg,#4cd964,#1fa84a);color:#fff;font-size:21px;font-weight:850}
-.trsteps{display:flex;justify-content:center;gap:8px;margin-bottom:10px}.trsteps span{padding:6px 14px;border-radius:18px;font-size:16px;font-weight:800;background:var(--glass-b);border:1px solid var(--line);color:var(--ink2)}.trsteps span.on{background:#ff8a00;border-color:#ff8a00;color:#fff}
 .mouth{display:block;margin:0 auto 2px;width:min(130px,34vw);height:auto}
-#fbig .mouth{width:min(190px,48vw)}
-.fseq{display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:6px;margin-top:8px}
-.fseq button{min-width:64px;min-height:64px;padding:4px 6px;border-radius:18px;border:3px solid transparent;background:var(--glass-b);font-size:20px}
-.fseq button.on{border-color:#0a84ff}.fseq .mouth{width:52px}
+#pyou{width:100%}
+.trmouth{display:block;width:100%;background:none;border:0;padding:0}
+#fbig .mouth{width:min(260px,62vw)}
+.training #top,.training .dbtn:not(.dhelp){display:none}
+.training .dock{pointer-events:none}.training .dock-in{display:flex;justify-content:flex-end;background:none;border:0;box-shadow:none;backdrop-filter:none;-webkit-backdrop-filter:none}
+.training .dhelp{pointer-events:auto;width:96px;flex:none}
+.trtop{display:flex;align-items:center;gap:12px;margin:max(8px,env(safe-area-inset-top)) 0 12px}.trtop .back{display:flex;height:48px}
+.trdots{flex:1;display:flex;flex-wrap:wrap;justify-content:center;gap:8px}.trdots i{width:14px;height:14px;border-radius:7px;background:#c9ccd6}.trdots i.done{background:#1fa84a}.trdots i.on{background:#ff8a00;transform:scale(1.35)}
 .trcue{margin-top:8px;font-size:clamp(17px,4.4vw,22px);font-weight:600;color:var(--ink2)}
-.trins{text-align:center;font-size:clamp(16px,4vw,20px);font-weight:700;color:var(--ink2);margin:0 4px 6px}
 .mthd h3{font-size:clamp(20px,5vw,24px);margin:18px 0 6px}.mthd p,.mthd li{font-size:clamp(17px,4.2vw,20px);line-height:1.45}.mthd ul{padding-left:20px}
 .mthd .ref{font-size:14px;color:var(--ink2);line-height:1.4}
 
@@ -556,13 +558,15 @@ const UI={
   spStep3D:T('Hele zinnen, zelf gekozen','Whole phrases, chosen by you','Frases completas, elegidas por ti'),
   spWeek:T('Deze week','This week','Esta semana'), spMethod:T('Hoe werkt dit? (onderzoek)','How does this work? (research)','¿Cómo funciona? (investigación)'),
   spMastered:T('beheerst','mastered','dominados'), spStartLvl:T('Oefen dit niveau','Practise this level','Practicar este nivel'),
-  trS0:T('Samen met de stem','Together with the voice','Junto con la voz'), trS1:T('Luister, dan jij','Listen, then you','Escucha, luego tú'), trS2:T('Nu zelf','Now on my own','Ahora sola'),
-  trC0:T('Samen','Together','Juntas'), trC1:T('Na','After','Después'), trC2:T('Alleen','Alone','Sola'),
-  trI0:T('Kijk naar de mond. Zeg het tegelijk met de stem, langzaam.','Watch the mouth. Say it at the same time as the voice, slowly.','Mira la boca. Dilo a la vez que la voz, despacio.'),
-  trI1:T('Luister eerst. Zeg het daarna zelf.','Listen first. Then say it yourself.','Escucha primero. Luego dilo tú.'),
-  trI2:T('Zonder voorbeeld. Probeer het zelf.','No example. Try it yourself.','Sin ejemplo. Inténtalo tú.'),
-  trAlmost:T('Bijna','Almost','Casi'), trHow:T('Hoe ging het?','How did it go?','¿Cómo fue?'),
-  trMixed:T('Nu door elkaar','Now mixed up','Ahora mezclado'),
+  
+  
+  
+  
+  
+  
+  
+  trWatch:T('Kijk en luister','Watch and listen','Mira y escucha'), trNow:T('Nu jij','Now you','Ahora tú'),
+  trDone:T('keer gelukt','times got it','veces logrado'),
   trBack:T('Terug naar Spraak','Back to Speech','Volver a Habla'),
   trWait:T('Goed gedaan. Kom later vandaag nog een keer, korte sessies werken het best.','Well done. Come back later today, short sessions work best.','Muy bien. Vuelve más tarde hoy; las sesiones cortas funcionan mejor.'),
   prPick:T('Kies zelf wat je wilt oefenen','Choose what you want to practise','Elige qué quieres practicar'),
@@ -1534,22 +1538,58 @@ const WDEF=[
 const WLVL={1:T('Niveau 1: korte woorden','Level 1: short words','Nivel 1: palabras cortas'),2:T('Niveau 2: twee lettergrepen','Level 2: two syllables','Nivel 2: dos sílabas'),3:T('Niveau 3: namen','Level 3: names','Nivel 3: nombres'),4:T('Niveau 4: langere woorden','Level 4: longer words','Nivel 4: palabras largas')};
 const WITEMS=WDEF.map(([lv,d,en,es])=>{const parts=d.split('-'),text=parts.join('');const o={id:'w-'+text,type:'w',lvl:lv,text,parts,n:parts.length,gloss:en?T(text,en,es):null};IT[o.id]=o;return o});
 
-function mouthSvg(k){
-  const L='#e8576b',D='#4a1424',TG='#ff8fa3',W='#fff';
-  const o={
-   closed:`<path d="M18 46 Q38 34 60 40 Q82 34 102 46 Q82 64 60 61 Q38 64 18 46Z" fill="${L}"/><path d="M20 47 Q60 54 100 47" stroke="${D}" stroke-width="3" fill="none"/>`,
-   open:`<ellipse cx="60" cy="45" rx="36" ry="28" fill="${L}"/><ellipse cx="60" cy="45" rx="25" ry="18" fill="${D}"/><ellipse cx="60" cy="55" rx="15" ry="7" fill="${TG}"/>`,
-   wide:`<path d="M8 45 Q60 24 112 45 Q60 68 8 45Z" fill="${L}"/><path d="M22 45 Q60 33 98 45 Q60 57 22 45Z" fill="${D}"/><path d="M28 44 Q60 36 92 44 L92 47 Q60 40 28 47Z" fill="${W}"/>`,
-   breath:`<ellipse cx="46" cy="45" rx="28" ry="22" fill="${L}"/><ellipse cx="46" cy="45" rx="18" ry="13" fill="${D}"/><path d="M82 34 q10 -6 22 -4 M84 45 h26 M82 56 q10 6 22 4" stroke="#5aa9e6" stroke-width="4" fill="none" stroke-linecap="round"/>`,
-   round:`<circle cx="60" cy="45" r="25" fill="${L}"/><circle cx="60" cy="45" r="11" fill="${D}"/>`,
-   teeth:`<path d="M16 45 Q60 24 104 45 Q60 70 16 45Z" fill="${L}"/><path d="M34 40 Q60 35 86 40 L84 51 Q60 55 36 51Z" fill="${W}"/><path d="M28 52 Q60 66 92 52 Q60 76 28 52Z" fill="${L}"/>`,
-   tip:`<ellipse cx="60" cy="45" rx="34" ry="26" fill="${L}"/><ellipse cx="60" cy="45" rx="23" ry="16" fill="${D}"/><rect x="42" y="30" width="36" height="6" rx="3" fill="${W}"/><ellipse cx="60" cy="37" rx="8" ry="5" fill="${TG}"/>`,
-   back:`<ellipse cx="60" cy="45" rx="34" ry="26" fill="${L}"/><ellipse cx="60" cy="45" rx="23" ry="16" fill="${D}"/><ellipse cx="60" cy="55" rx="16" ry="8" fill="${TG}"/><path d="M60 22 v10 m-5 -4 l5 5 l5 -5" stroke="${W}" stroke-width="3" fill="none" stroke-linecap="round"/>`,
-   hiss:`<path d="M12 45 Q60 28 108 45 Q60 62 12 45Z" fill="${L}"/><rect x="30" y="39" width="60" height="12" rx="4" fill="${W}"/><path d="M30 45 H90" stroke="${D}" stroke-width="2"/>`,
-   sh:`<ellipse cx="60" cy="45" rx="28" ry="19" fill="${L}"/><ellipse cx="60" cy="45" rx="17" ry="9" fill="${D}"/><rect x="48" y="40" width="24" height="9" rx="3" fill="${W}"/>`,
-   r:`<ellipse cx="60" cy="45" rx="34" ry="26" fill="${L}"/><ellipse cx="60" cy="45" rx="23" ry="16" fill="${D}"/><path d="M42 44 q6 -8 12 0 t12 0 t12 0" stroke="${TG}" stroke-width="5" fill="none" stroke-linecap="round"/>`
-  }[k]||'';
-  return `<svg class="mouth" viewBox="0 0 120 90" aria-hidden="true">${o}</svg>`;
+/* mouth positions: [lip half-width, lip half-height, opening half-width, opening half-height, top teeth, teeth on lip, tongue, tongue height, air] */
+const MSH={
+  closed:[40,15,34,0,0,0,0,0,0], open:[36,29,25,19,0,0,1,0,0], breath:[34,27,22,16,0,0,1,0,1],
+  wide:[52,20,40,8,.7,0,0,0,0], round:[25,25,11,12,0,0,0,0,0], sh:[28,22,16,9,.8,.8,0,0,0],
+  teeth:[44,21,30,6,1,0,0,0,0], tip:[36,25,24,14,.35,0,1,1,0], back:[36,27,24,16,0,0,1,.5,0],
+  hiss:[48,18,34,6,1,1,0,0,0], r:[36,25,24,13,.3,0,1,.8,0], rest:[38,19,28,4,0,0,0,0,0]
+};
+function mouthDraw(v){
+  const [W,H,w,h,tt,tb,tg,ty,air]=v,cx=60,cy=45,f=n=>n.toFixed(1);
+  const lens=(a,b)=>`M${f(cx-a)} ${cy} C${f(cx-a*.55)} ${f(cy-b*1.33)} ${f(cx+a*.55)} ${f(cy-b*1.33)} ${f(cx+a)} ${cy} C${f(cx+a*.55)} ${f(cy+b*1.33)} ${f(cx-a*.55)} ${f(cy+b*1.33)} ${f(cx-a)} ${cy}Z`;
+  const band=(dir,amt)=>{const a=w*.86,e=h*dir;return amt>.02&&h>1?`<path d="M${f(cx-a)} ${f(cy+e*.45)} C${f(cx-a*.4)} ${f(cy+e*1.12)} ${f(cx+a*.4)} ${f(cy+e*1.12)} ${f(cx+a)} ${f(cy+e*.45)} C${f(cx+a*.4)} ${f(cy+e*(1.1-amt))} ${f(cx-a*.4)} ${f(cy+e*(1.1-amt))} ${f(cx-a)} ${f(cy+e*.45)}Z" fill="#fff"/>`:''};
+  let o=`<path d="${lens(W,H)}" fill="#e8576b"/>`;
+  o+=h>1?`<path d="${lens(w,h)}" fill="#4a1424"/>`:`<path d="M${f(cx-w)} ${cy} Q${cx} ${cy+5} ${f(cx+w)} ${cy}" stroke="#4a1424" stroke-width="3" fill="none"/>`;
+  if(tg>.02&&h>3)o+=`<ellipse cx="${cx}" cy="${f(cy+h*(.55-ty*.95))}" rx="${f(w*.58)}" ry="${f(h*.33)}" fill="#ff8fa3" opacity="${f(tg)}"/>`;
+  o+=band(-1,tt*.7)+band(1,tb*.6);
+  if(air>.02)o+=`<path d="M${cx+W+4} 35 q7 -5 15 -3 M${cx+W+6} 45 h18 M${cx+W+4} 55 q7 5 15 3" stroke="#5aa9e6" stroke-width="4" fill="none" stroke-linecap="round" opacity="${f(air)}"/>`;
+  return o;
+}
+const mouthSvg=k=>`<svg class="mouth" viewBox="0 0 120 90" data-m="${k}" aria-hidden="true">${mouthDraw(MSH[k]||MSH.rest)}</svg>`;
+/* move the big mouth smoothly to another position */
+let mouthNow=MSH.rest,mouthRun=0;
+function mouthTo(k,ms){
+  const run=++mouthRun,from=mouthNow,to=MSH[k]||MSH.rest,t0=performance.now();
+  if(window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches)ms=0;
+  const step=now=>{
+    const svg=$('#fbig svg');if(!svg||run!==mouthRun)return;
+    const q=ms?Math.min(1,Math.max(0,(now-t0)/ms)):1,e=q<.5?2*q*q:1-2*(1-q)*(1-q);
+    mouthNow=from.map((a,i)=>a+(to[i]-a)*e);svg.innerHTML=mouthDraw(mouthNow);svg.dataset.m=k;
+    if(q<1)requestAnimationFrame(step);
+  };
+  requestAnimationFrame(step);
+}
+/* spelling -> mouth positions, for exercises made of letters (sounds and words) */
+const GSH=[['sch','hiss'],['sj','sh'],['ch','back'],['ng','back'],['aa',['open']],['oe',['round']],['oo',['round']],['ee',['wide']],['ie',['wide']],['eu',['round']],['uu',['round']],['ou',['open','round']],['au',['open','round']],['ui',['open','round']],['ei',['open','wide']],['ij',['open','wide']],['oi',['round','wide']],
+  ['a','open'],['e','wide'],['i','wide'],['o','round'],['u','round'],['y','wide'],['m','closed'],['p','closed'],['b','closed'],['f','teeth'],['v','teeth'],['w','teeth'],['t','tip'],['d','tip'],['n','tip'],['l','tip'],['k','back'],['g','back'],['h','breath'],['s','hiss'],['z','hiss'],['j','wide'],['r','r'],['c','back']];
+function spellShapes(text){
+  const out=[];
+  String(text).toLowerCase().split(/[\s·-]+/).filter(Boolean).forEach((part,p)=>{
+    if(p)out.push('rest');
+    for(let i=0;i<part.length;){
+      const g=GSH.find(([k])=>part.startsWith(k,i));
+      if(!g){i++;continue}
+      [].concat(g[1]).forEach(k=>{if(out[out.length-1]!==k)out.push(k)});i+=g[0].length;
+    }
+  });
+  return out.length?out:['rest'];
+}
+/* what the big mouth shows for an exercise: a list of {m: position, cue: words under it} */
+function itemSeq(it){
+  if(it.type==='f')return it.fr.map(f=>({m:f[0],cue:pick(f[2],lang)}));
+  const cue=it.type==='s'?pick(it.snd.cue,lang):(it.gloss&&lang!=='nl'?pick(it.gloss,lang):'');
+  return spellShapes(it.text).map(m=>({m,cue}));
 }
 
 /* ---------- From my sounds: start from the vowels Elles can already make (aa, ie, oo) ---------- */
@@ -1585,17 +1625,6 @@ function tfromHTML(){
   });
   return h+'</div>';
 }
-function fromCard(it){
-  const l=lang;
-  return `<div id="fbig">${mouthSvg(it.fr[0][0])}</div><div class="prtxt">${it.label}</div><div class="trcue" id="fcue">${pick(it.fr[0][2],l)}</div>
-   <div class="fseq">${it.fr.map((f,i)=>`<button data-fr="${i}" class="${i?'':'on'}">${mouthSvg(f[0])}<b>${f[1]}</b></button>`).join('<span aria-hidden="true">→</span>')}</div>`;
-}
-function fromShow(i){
-  const it=TR&&trCur(),big=$('#fbig');if(!it||it.type!=='f'||!big||!it.fr[i])return;
-  big.innerHTML=mouthSvg(it.fr[i][0]);$('#fcue').textContent=pick(it.fr[i][2],lang);
-  document.querySelectorAll('.fseq button').forEach((b,j)=>b.classList.toggle('on',j===i));
-}
-
 function speechHTML(){
   const l=lang,c=CATS_EXTRA.speech,L=tlog();
   const sm=SITEMS.filter(x=>tdone(x.id)).length,wm=WITEMS.filter(x=>tdone(x.id)).length;
@@ -1634,81 +1663,78 @@ function trCur(){return TR.q[TR.i]}
 function trainHTML(){
   if(!TR)return speechHTML();
   const l=lang;
-  if(TR.over)return `<section class="card prend"><div class="big">${pick(UI.prGreat,l)}</div><p>${TR.done} ${pick(UI.prDone,l)}</p><p>${pick(UI.trWait,l)}</p></section><button class="prbtn good" style="width:100%" data-tr="close">${ico('check')}<span>${pick(UI.trBack,l)}</span></button>`;
-  const it=trCur(),pct=Math.min(100,(Date.now()-TR.start)/TRMAX*100);
-  const chips=[UI.trC0,UI.trC1,UI.trC2].map((x,i)=>`<span class="${i===TR.st?'on':''}">${pick(x,l)}</span>`).join('');
-  const dots=Array.from({length:it.n},()=>'<i></i>').join('');
-  const cue=it.type==='f'?'':it.type==='s'?pick(it.snd.cue,l):(it.gloss&&l!=='nl'?pick(it.gloss,l):'');
-  return `<div class="prtop"><span>${Math.min(TR.i+1,TR.q.length)} / ${TR.q.length}${TR.mixed?' · '+pick(UI.trMixed,l):''}</span><div class="prtime"><i style="width:${pct}%"></i></div><button class="back" style="display:flex;height:44px" data-tr="end">${pick(UI.prEnd,l)}</button></div>
-   <div class="trsteps">${TR.mixed?'':chips}</div>
-   <section class="card prcard">${it.type==='f'?fromCard(it):`${it.type==='s'?mouthSvg(it.snd.mouth):''}<div class="prtxt">${it.type==='w'?it.parts.join('·'):it.text}</div>${cue?`<div class="trcue">${cue}</div>`:''}`}<div class="pdots" id="pdots">${dots}</div></section>
-   ${it.type==='f'?`<p class="trins">${pick(it.how,l)}</p>`:''}
-   <p class="trins">${pick(UI['trI'+TR.st],l)}</p>
-   <div class="prmsg" id="prmsg">${TR.msg||''}</div><div class="prbar" id="prbar"><i></i></div>
+  if(TR.over)return `<section class="card prend"><div class="big">${pick(UI.prGreat,l)}</div><p>${TR.done} ${pick(UI.trDone,l)}</p><p>${pick(UI.trWait,l)}</p></section><button class="prbtn good" style="width:100%" data-tr="close">${ico('check')}<span>${pick(UI.trBack,l)}</span></button>`;
+  const it=trCur(),first=itemSeq(it)[0];
+  mouthRun++;mouthNow=MSH[first.m]||MSH.rest;
+  const dots=TR.q.map((x,i)=>`<i class="${i<TR.i?'done':i===TR.i?'on':''}"></i>`).join('');
+  return `<div class="trtop"><button class="back" data-tr="end">${pick(UI.prEnd,l)}</button><div class="trdots" role="img" aria-label="${TR.i+1} / ${TR.q.length}">${dots}</div></div>
+   <section class="card prcard"><button class="trmouth" id="fbig" data-tr="go" aria-label="${pick(UI.trWatch,l)}">${mouthSvg(first.m)}</button><div class="prtxt">${it.type==='w'?it.parts.join('·'):it.label||it.text}</div><div class="trcue" id="fcue">${first.cue}</div></section>
+   <button class="prbtn big" id="pyou" data-tr="go">${ico('speaker')}<span>${pick(UI.trWatch,l)}</span></button>
+   <div class="prmsg" id="prmsg">${TR.msg||''}</div>
+   ${TR.url?`<button class="prbtn" data-tr="mine" style="width:100%;margin-bottom:10px">${ico('speaker')}<span>${pick(UI.prMine,l)}</span></button>`:''}
    <div class="prbtns">
-    <button class="prbtn big" id="pyou" data-tr="go">${ico(TR.st===2?'chat':'speaker')}<span>${pick(UI['trS'+TR.st],l)}</span></button>
-    ${TR.url?`<button class="prbtn" data-tr="mine" style="grid-column:1/-1">${ico('speaker')}<span>${pick(UI.prMine,l)}</span></button>`:''}
-    <button class="prbtn good" data-tr="ok">${ico('check')}<span>${pick(UI.prOk,l)}</span></button>
-    <button class="prbtn" data-tr="almost">${ico('turnr')}<span>${pick(UI.trAlmost,l)}</span></button>
     <button class="prbtn" data-tr="again">${ico('repeat')}<span>${pick(UI.prAgain,l)}</span></button>
-    <button class="prbtn" data-tr="skip">${ico('turnr')}<span>${pick(UI.prNext,l)}</span></button>
+    <button class="prbtn good" data-tr="ok">${ico('check')}<span>${pick(UI.prOk,l)}</span></button>
    </div>`;
 }
-const trRender=()=>{const m=$('#main');if(m){m.innerHTML=trainHTML();window.scrollTo(0,0)}};
+const trRender=()=>{const m=$('#main');if(m){document.body.classList.toggle('training',!!TR&&!TR.over);m.innerHTML=trainHTML();window.scrollTo(0,0)}};
 const trUrlClear=()=>{if(TR&&TR.url){try{URL.revokeObjectURL(TR.url)}catch(e){}TR.url=null}};
 function trStart(items){
   if(!items.length)return;
-  TR={items:items.slice(),q:items.slice(),i:0,st:0,start:Date.now(),done:0,ok:0,mixed:false,busy:false,msg:'',url:null,over:false};
+  /* each one once, then (if there is more than one) all of them again in another order */
+  const q=items.length>1?items.concat(shuffle(items)):items.slice();
+  TR={q,i:0,tries:0,back:new Set(),start:Date.now(),done:0,run:0,rec:null,msg:'',url:null,over:false};
   location.hash='train';
 }
+/* stop whatever is playing or recording for the current card */
+function trHalt(){
+  if(!TR)return;TR.run++;
+  if(TR.rec){try{TR.rec.mr.stop()}catch(e){}TR.rec=null}
+  try{if(hasTTS)speechSynthesis.cancel()}catch(e){}
+}
 function trFinish(){
-  if(!TR)return;trUrlClear();
+  if(!TR)return;trHalt();trUrlClear();
   if(TR.done>0){const d=ls.get('elles.tdays',{}),k=tdayKey();d[k]=(d[k]||0)+1;ls.set('elles.tdays',d)}
   TR.over=true;trRender();
 }
 function trNext(){
-  trUrlClear();TR.msg='';
-  if(TR.i>=TR.q.length||Date.now()-TR.start>TRMAX){
-    if(!TR.mixed&&TR.i>=TR.q.length&&TR.items.length>1&&Date.now()-TR.start<TRMAX-90000){TR.mixed=true;TR.q=shuffle(TR.items);TR.i=0;TR.st=2}
-    else{trFinish();return}
-  }
+  trUrlClear();TR.msg='';TR.tries=0;TR.i++;
+  if(TR.i>=TR.q.length||Date.now()-TR.start>TRMAX){trFinish();return}
   trRender();
 }
 function trRate(r){
-  if(!TR||TR.busy)return;
-  const it=trCur();
-  if(r==='skip'){TR.i++;TR.st=TR.mixed?2:0}
-  else if(r==='ok'){
-    if(TR.st<2)TR.st++;
-    else{tmark(it.id,true);TR.ok++;TR.done++;TR.i++;TR.st=TR.mixed?2:0}
-  }else if(r==='almost'){if(TR.st===2)tmark(it.id,false)}
-  else{if(TR.st===2)tmark(it.id,false);if(TR.st>0&&!TR.mixed)TR.st--}
+  if(!TR||TR.over)return;
+  const it=trCur();trHalt();
+  if(r==='ok'){tmark(it.id,true);TR.done++;trNext();return}
+  if(++TR.tries<3){trGo();return}
+  /* three tries: move on, and bring this one back once at the end */
+  tmark(it.id,false);
+  if(!TR.back.has(it.id)){TR.back.add(it.id);TR.q.push(it)}
   trNext();
-  if((r==='again')&&TR&&!TR.over)trAuto();
 }
-function trAuto(){/* replay the model after "again" */try{const it=trCur();if(it&&TR.st<2)speak(it.text,SPN,TR.st===0?.55:.85)}catch(e){}}
-function trDots(per,delay){document.querySelectorAll('#pdots i').forEach((d,i)=>{d.classList.remove('on');setTimeout(()=>{d.classList.add('on');if(d.isConnected)fromShow(i)},delay+i*per)})}
-function trBar(ms){const bar=$('#prbar');if(!bar)return;bar.classList.remove('run');void bar.offsetWidth;bar.querySelector('i').style.transition=`width ${ms}ms linear`;bar.classList.add('run')}
 const speakDone=(text,rate,max)=>new Promise(res=>{let d=false;const f=()=>{if(!d){d=true;res()}};try{speak(text,SPN,rate,f)}catch(e){}setTimeout(f,max)});
+/* the mouth moves through the positions while the voice says it */
 async function trGo(){
-  if(!TR||TR.busy)return;TR.busy=true;
-  const it=trCur(),n=it.n,btn=$('#pyou'),msg=$('#prmsg');
-  try{if(hasTTS)speechSynthesis.cancel()}catch(e){}
-  if(btn)btn.classList.add('dis');if(msg)msg.textContent='';
-  if(TR.st===0){
-    const per=900;trDots(per,350);const total=n*per+900;trBar(total);
-    await Promise.all([speakDone(it.text,.55,total+2500),new Promise(r=>setTimeout(r,total))]);
-  }else{
-    if(TR.st===1){await speakDone(it.text,.85,n*900+3500);await new Promise(r=>setTimeout(r,350))}
-    const dur=Math.max(3000,600+n*700+1000);
-    const rec=await prRecStart();
-    trDots(700,400);trBar(dur);
-    await new Promise(r=>setTimeout(r,dur));
-    if(rec){const url=await prRecStop(rec);trUrlClear();if(TR)TR.url=url}
-  }
-  if(!TR)return;
-  TR.busy=false;TR.msg=(TR.st&&REC_ERR?REC_ERR+' ':'')+pick(UI.trHow,lang);
-  if(!TR.over)trRender();
+  if(!TR||TR.over)return;
+  trHalt();trUrlClear();TR.msg='';trRender();
+  const run=TR.run,it=trCur(),seq=itemSeq(it),per=seq.length>5?520:800,total=seq.length*per+500;
+  const live=()=>TR&&!TR.over&&TR.run===run;
+  const wait=ms=>new Promise(r=>setTimeout(r,ms));
+  const show=(x,ms)=>{if(!live())return;mouthTo(x.m,ms);const c=$('#fcue');if(c)c.textContent=x.cue};
+  mouthNow=MSH.rest;mouthTo('rest',0);
+  seq.forEach((x,i)=>setTimeout(()=>show(x,Math.min(450,per*.7)),250+i*per));
+  await Promise.all([speakDone(it.text,.6,total+2500),wait(total)]);
+  if(!live()||!ls.get('elles.prec',0))return;
+  /* recording on: listen for her turn */
+  const msg=$('#prmsg');if(msg)msg.textContent=pick(UI.trNow,lang);
+  const rec=await prRecStart();
+  if(!live()){if(rec)try{rec.mr.stop()}catch(e){}return}
+  if(!rec){TR.msg=REC_ERR;trRender();return}
+  TR.rec=rec;await wait(3500);
+  if(!live())return;
+  TR.rec=null;const url=await prRecStop(rec);
+  if(!live())return;
+  TR.url=url;TR.msg=REC_ERR;trRender();
 }
 function trAct(a){
   if(a==='close'){TR=null;location.hash='speech';return}
@@ -1735,14 +1761,14 @@ function taboutHTML(){
     M('Het spraakmotorsysteem herleert door veel herhalingen. Meerdere korte sessies per dag (5 tot 10 minuten) werken beter dan één lange. In onderzoek hebben mensen die intensiever oefenen vaker betere resultaten.','The speech motor system relearns through many repetitions. Several short sessions a day (5 to 10 minutes) work better than one long one. In research, more intensive therapy tends to give better results.','El sistema motor del habla se reaprende con muchas repeticiones. Varias sesiones cortas al día (5 a 10 minutos) funcionan mejor que una larga. En la investigación, la terapia más intensiva suele dar mejores resultados.')],
    [M('Van klank naar woord naar zin','From sound to word to sentence','De sonido a palabra a frase'),
     M('Bij spraakapraxie wordt vaak eerst met losse klanken en korte woorden geoefend, daarna met langere woorden en zinnen. We beginnen met klanken die je goed op de mond kunt zien (lippen), en bouwen op naar achterin de mond.','In apraxia of speech, therapy often starts with single sounds and short words, then longer words and sentences. We start with sounds you can see on the lips and build towards the back of the mouth.','En la apraxia del habla se suele empezar con sonidos sueltos y palabras cortas, luego palabras largas y frases. Empezamos con sonidos que se ven en los labios y avanzamos hacia el fondo de la boca.')],
-   [M('Kijk, luister, zeg samen, zeg alleen','Watch, listen, say together, say alone','Mira, escucha, di juntas, di sola'),
-    M('Dit is de "integrale stimulatie"-aanpak: eerst kijken en luisteren, dan samen met de stem spreken, dan zelf. Samen spreken met een voorbeeld ("speech entrainment") hielp mensen met niet-vloeiende spraak vloeiender te spreken.','This is the "integral stimulation" approach: watch and listen first, then speak together with the voice, then alone. Speaking along with a model ("speech entrainment") helped people with non-fluent speech speak more fluently.','Es el enfoque de "estimulación integral": mirar y escuchar, hablar junto con la voz, y luego sola. Hablar a la vez con un modelo ("speech entrainment") ayudó a personas con habla no fluida.')],
+   [M('Kijk, luister, zeg het','Watch, listen, say it','Mira, escucha, dilo'),
+    M('Dit is gebaseerd op de "integrale stimulatie"-aanpak: eerst kijken en luisteren, dan zelf zeggen. Samen met de stem zeggen mag ook. Samen spreken met een voorbeeld ("speech entrainment") hielp mensen met niet-vloeiende spraak vloeiender te spreken.','This is based on the "integral stimulation" approach: watch and listen first, then say it yourself. Saying it along with the voice is fine too. Speaking along with a model ("speech entrainment") helped people with non-fluent speech speak more fluently.','Se basa en la "estimulación integral": mirar y escuchar, y luego decirlo sola. También vale decirlo a la vez que la voz. Hablar a la vez con un modelo ("speech entrainment") ayudó a personas con habla no fluida.')],
    [M('Langzaam, met ritme','Slowly, with rhythm','Despacio, con ritmo'),
-    M('De stippen geven de lettergrepen een vaste maat. Een langzaam tempo en een ritme maken klanken makkelijker te plannen. Ritmische en melodische methoden werken het best bij mensen die alles begrijpen maar moeilijk spreken.','The dots give syllables a steady beat. A slow pace and rhythm make sounds easier to plan. Rhythmic and melodic methods work best for people who understand everything but find speaking hard.','Los puntos dan un compás a las sílabas. Un ritmo lento facilita planificar los sonidos. Los métodos rítmicos y melódicos funcionan mejor en personas que lo entienden todo pero hablan con dificultad.')],
+    M('De mond beweegt in een vaste maat. Een langzaam tempo en een ritme maken klanken makkelijker te plannen. Ritmische en melodische methoden werken het best bij mensen die alles begrijpen maar moeilijk spreken.','The mouth moves at a steady beat. A slow pace and rhythm make sounds easier to plan. Rhythmic and melodic methods work best for people who understand everything but find speaking hard.','La boca se mueve a un compás fijo. Un ritmo lento facilita planificar los sonidos. Los métodos rítmicos y melódicos funcionan mejor en personas que lo entienden todo pero hablan con dificultad.')],
    [M('Eerst blokken, dan door elkaar','First blocks, then mixed','Primero bloques, luego mezclado'),
     M('Eerst herhaal je één klank of woord een paar keer; daarna komen ze door elkaar. Dit "willekeurig oefenen" maakt het geleerde duurzamer.','First you repeat one sound or word a few times; then they come mixed up. This "random practice" makes learning last longer.','Primero repites un sonido o palabra varias veces; después se mezclan. Esta "práctica aleatoria" hace que lo aprendido dure más.')],
    [M('Zelf beoordelen en jezelf terughoren','Rate yourself and hear yourself','Valorarte y escucharte'),
-    M('Zelf beoordelen (Gelukt, Bijna, Nog een keer) en optioneel je stem terughoren helpt je eigen spraak te leren controleren. Hulp van Ashu of een therapeut bij het beoordelen is waardevol.','Rating yourself (Got it, Almost, Again) and optionally hearing your voice back helps you learn to monitor your own speech. Help from a partner or therapist with the rating is valuable.','Valorarte (Lo logré, Casi, Otra vez) y escucharte, si quieres, ayuda a aprender a controlar tu propia habla. La ayuda de tu pareja o terapeuta para valorar es valiosa.')],
+    M('Zelf beoordelen (Gelukt, Nog een keer) en optioneel je stem terughoren helpt je eigen spraak te leren controleren. Hulp van Ashu of een therapeut bij het beoordelen is waardevol.','Rating yourself (Got it, Again) and optionally hearing your voice back helps you learn to monitor your own speech. Help from a partner or therapist with the rating is valuable.','Valorarte (Lo logré, Otra vez) y escucharte, si quieres, ayuda a aprender a controlar tu propia habla. La ayuda de tu pareja o terapeuta para valorar es valiosa.')],
    [M('Wat we bewust niet doen','What we deliberately leave out','Lo que dejamos fuera a propósito'),
     M('Mond- en tongoefeningen zonder te spreken (zoals de tong zo ver mogelijk uitsteken). Het bewijs dat die de spraak verbeteren is zwak. Alle oefeningen hier zijn echte spraakklanken.','Mouth and tongue exercises without speaking (such as sticking the tongue out as far as possible). The evidence that these improve speech is weak. All exercises here are real speech sounds.','Ejercicios de boca y lengua sin hablar (como sacar la lengua al máximo). La evidencia de que mejoran el habla es débil. Todos los ejercicios aquí son sonidos reales del habla.')],
    [M('Belangrijk','Important','Importante'),
@@ -2007,7 +2033,7 @@ function infoHTML(key='story'){
 function dockHTML(){
   const mk=(key,icon,col,say,extra={})=>{
     const id=reg(Object.assign({icon,col,label:UI[key],say,nohist:1},extra));
-    return `<button class="dbtn" data-i="${id}" style="${grad(col)}">${ico(icon)}<span>${pick(UI[key],lang)}</span></button>`;
+    return `<button class="dbtn${key==='help'?' dhelp':''}" data-i="${id}" style="${grad(col)}">${ico(icon)}<span>${pick(UI[key],lang)}</span></button>`;
   };
   const hm=location.hash?`<button class="dbtn dhome" id="dhome" style="${grad(COL.blue)}">${ico('home')}<span>${pick(UI.home,lang)}</span></button>`:'';
   return hm+mk('yes','check',COL.green,T('Ja','Yes','Sí'))+
@@ -2111,6 +2137,7 @@ function render(){
     h=isTalk?homeHTML():id==='med'?medHTML():id==='about'?aboutHTML():id==='story'?infoHTML(id):id==='painmap'?painmapHTML():id==='staff'?staffHTML():id==='settings'?settingsHTML():id==='numpad'?numpadHTML():id==='today'?todayHTML():id==='write'?writeHTML():id==='practice'?practiceHTML():SPR[id]?SPR[id]():GR[id]?GR[id]():id==='practicepick'?practicepickHTML():id==='practicerun'?practiceRunHTML():catHTML(id);
   }
   if(isTalk)h=`<div id="repslot">${repeatBar()}</div><div id="favslot">${favRowHTML()}</div>`+h;else if(CATS[id])h=`<div id="repslot">${repeatBar()}</div>`+h;
+  document.body.classList.toggle('training',id==='train'&&!!TR&&!TR.over);
   document.body.classList.toggle('has-fav',isTalk&&!!favItems().length);
   $('#nav').innerHTML=launch?'':navHTML(id);
   $('#main').innerHTML=h;
@@ -2174,7 +2201,6 @@ document.addEventListener('click',e=>{
   if(t.dataset.tr){trAct(t.dataset.tr);return}
   if(t.dataset.tplan){trStart(trPlan());return}
   if(t.dataset.tfrom){const s=FSTEPS.find(x=>x.key===t.dataset.tfrom);if(s)trStart(s.items);return}
-  if(t.dataset.fr!==undefined){fromShow(+t.dataset.fr);return}
   if(t.dataset.tsound){const s=SOUNDS.find(x=>x.id===t.dataset.tsound);if(s)trStart(s.items);return}
   if(t.dataset.tword){const w=IT[t.dataset.tword];if(w)trStart([w]);return}
   if(t.dataset.tlvl){const a=WITEMS.filter(w=>w.lvl===+t.dataset.tlvl);const u=a.filter(w=>!tdone(w.id));trStart((u.length?u:a).slice(0,6));return}
@@ -2238,7 +2264,7 @@ document.addEventListener('visibilitychange',()=>{
   if(document.hidden||$('#ov').classList.contains('open'))return;
   const id=(location.hash||'').slice(1);if(!id||id==='today')render();
 });
-window.addEventListener('hashchange',()=>{closeOv();infoLang=null;if(location.hash!=='#practicepick')pickCat=null;if(PR&&location.hash!=='#practicerun'&&!PR.over){PR=null}if(TR&&location.hash!=='#train'&&!TR.over){TR=null}if(G&&!G.over&&GROUTE[G.k]!==(location.hash||'').slice(1)){gClear();G=null}pmSel.clear();pmView='front';render()});
+window.addEventListener('hashchange',()=>{closeOv();infoLang=null;if(location.hash!=='#practicepick')pickCat=null;if(PR&&location.hash!=='#practicerun'&&!PR.over){PR=null}if(TR&&location.hash!=='#train'&&!TR.over){trHalt();TR=null}if(G&&!G.over&&GROUTE[G.k]!==(location.hash||'').slice(1)){gClear();G=null}pmSel.clear();pmView='front';render()});
 loadPeople();
 render();
 try{localStorage.removeItem('elles.vk')}catch(e){} /* key of the removed PIN section */
