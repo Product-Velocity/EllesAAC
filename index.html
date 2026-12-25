@@ -1534,7 +1534,7 @@ SDEF.forEach(([g,sym,mouth,nl,en,es,items])=>{
   SOUNDS.push(snd);
 });
 const WDEF=[
- [1,'ja','yes','sí'],[1,'nee','no','no'],[1,'hoi','hi','hola'],[1,'dag','bye','adiós'],[1,'thee','tea','té'],[1,'melk','milk','leche'],[1,'bed','bed','cama'],[1,'pijn','pain','dolor'],[1,'moe','tired','cansada'],[1,'hulp','help','ayuda'],
+ [1,'ma','mum','mamá'],[1,'pa','dad','papá'],[1,'ja','yes','sí'],[1,'nee','no','no'],[1,'hoi','hi','hola'],[1,'dag','bye','adiós'],[1,'thee','tea','té'],[1,'melk','milk','leche'],[1,'bed','bed','cama'],[1,'pijn','pain','dolor'],[1,'moe','tired','cansada'],[1,'hulp','help','ayuda'],
  [2,'ma-ma','mum','mamá'],[2,'pa-pa','dad','papá'],[2,'wa-ter','water','agua'],[2,'kof-fie','coffee','café'],[2,'ap-pel','apple','manzana'],[2,'bo-ter','butter','mantequilla'],[2,'lek-ker','tasty','rico'],[2,'dank-je','thanks','gracias'],[2,'hon-ger','hunger','hambre'],[2,'ta-fel','table','mesa'],
  [3,'El-les'],[3,'Rie-kie'],[3,'An-ja'],[3,'Rob-bie'],[3,'San-der'],[3,'Le-o-ra'],[3,'Ru-ben'],[3,'Tjien-ta'],[3,'Al-co'],[3,'An-to-nel-la'],
  [4,'als-je-blieft','please','por favor'],[4,'dank-je-wel','thank you','gracias'],[4,'goe-de-mor-gen','good morning','buenos días'],[4,'zie-ken-huis','hospital','hospital'],[4,'me-di-cijn','medicine','medicina'],[4,'dok-ter','doctor','médico'],[4,'te-le-vi-sie','television','televisión'],[4,'koel-kast','fridge','nevera'],[4,'ver-pleeg-ster','nurse','enfermera'],
@@ -1610,19 +1610,19 @@ const FSH={ /* one mouth position: drawing, label, what to do (and feel) */
 const FDEF=[
  ['glide',T('Van klank naar klank','Glide between sounds','De un sonido a otro'),T('Houd je stem aan en verander rustig de vorm van je mond.','Keep your voice going and slowly change the shape of your mouth.','Mantén la voz y cambia despacio la forma de la boca.'),
    [['oe','oe'],['ei','ee ie'],['aa ie','aa ie'],['ie oo','ie oo'],['oo aa','oo aa'],['aa oe','aa oe'],['aa ie oo','aa ie oo']],
-   [['ei','ee ie'],['au','aa oe'],['oei','oe ie']]],
+   [['ei','ee ie'],['au','aa oe'],['oei','oe ie'],['oh','oo h']]],
  ['ja',T('Zeg "ja"','Say "ja" (yes)','Di "ja" (sí)'),T('Begin bij ie en glijd naar aa. Eerst langzaam, dan snel.','Start on ie and slide to aa. Slowly first, then quickly.','Empieza en ie y deslízate a aa. Primero despacio, luego rápido.'),
    [['ie aa','ie aa'],['ie oe','ie oe']],
    [['ja','ie aa'],['joe-hoe','ie oe h oe']]],
  ['h',T('Lucht, dan klank','Air, then sound','Aire y luego sonido'),T('Eerst zacht uitblazen, dan de klank erachteraan.','Breathe out softly first, then add the sound.','Primero suelta aire suave y luego añade el sonido.'),
    [['haa','h aa'],['hie','h ie'],['hoo','h oo'],['hoe','h oe'],['hei','h ee ie']],
-   [['hoi','h oo ie'],['ha-ha','h aa h aa']]],
+   [['ho','h oo'],['hoi','h oo ie'],['haai','h aa ie'],['ha-ha','h aa h aa']]],
  ['m',T('Lippen dicht: m','Lips closed: m','Labios cerrados: m'),T('Zoem met je lippen dicht en doe je mond dan open.','Hum with your lips closed, then open your mouth.','Zumba con los labios cerrados y luego abre la boca.'),
    [['maa','m aa'],['mie','m ie'],['moo','m oo'],['moe','m oe'],['mei','m ee ie']],
-   [['moe','m oe'],['mij','m ee ie'],['mooi','m oo ie'],['ma-ma','m aa m aa'],['o-ma','oo m aa']]],
+   [['ma','m aa'],['mam','m aa m'],['moe','m oe'],['mij','m ee ie'],['mooi','m oo ie'],['ma-ma','m aa m aa'],['o-ma','oo m aa']]],
  ['p',T('Lippen: p','Lips: p','Labios: p'),T('Lippen op elkaar, plofje, mond open.','Lips together, puff, mouth open.','Labios juntos, soplo, boca abierta.'),
    [['paa','p aa'],['pie','p ie'],['poo','p oo'],['poe','p oe'],['pei','p ee ie']],
-   [['pa-pa','p aa p aa'],['o-pa','oo p aa'],['piep','p ie p']]],
+   [['pa','p aa'],['pap','p aa p'],['pa-pa','p aa p aa'],['o-pa','oo p aa'],['piep','p ie p']]],
 ];
 const FSTEPS=FDEF.map(([key,title,how,snd,words])=>{
   const make=word=>([label,seq])=>{
