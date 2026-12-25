@@ -151,7 +151,6 @@ Large full-screen cards meant to be shown to others.
 
 | NL | EN | ES |
 |---|---|---|
-| Ik heb een beroerte gehad. | I had a stroke. | Tuve un derrame cerebral. |
 | Ik begrijp alles wat je zegt. | I understand everything you say. | Entiendo todo lo que dices. |
 | Ik kan de woorden niet vinden. | I can't find the words. | No encuentro las palabras. |
 | Heb geduld, alsjeblieft. | Please be patient. | Ten paciencia, por favor. |
