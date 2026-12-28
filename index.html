@@ -397,6 +397,27 @@ html{--zm:1}html.sz1{--zm:1.15}html.sz2{--zm:1.32}
 .mthd h3{font-size:clamp(20px,5vw,24px);margin:18px 0 6px}.mthd p,.mthd li{font-size:clamp(17px,4.2vw,20px);line-height:1.45}.mthd ul{padding-left:20px}
 .mthd .ref{font-size:14px;color:var(--ink2);line-height:1.4}
 
+/* apraxia lessons */
+@media (min-width:700px){.spsteps.llist{grid-template-columns:1fr 1fr}}
+.lgrow{flex:1;min-width:0}.spstep.lnow{border:3px solid #a24bdb}
+.lbar{display:block;height:10px;border-radius:5px;background:rgba(120,125,145,.25);margin:6px 0 4px;overflow:hidden}.lbar i{display:block;height:100%;background:#1fa84a;border-radius:5px}
+.lstats{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-bottom:14px}.lstats div{padding:12px;border-radius:24px;background:var(--glass-b);border:1px solid var(--line);text-align:center}.lstats b{display:block;font-size:32px;font-weight:900}.lstats small{font-size:16px;font-weight:600;color:var(--ink2)}
+.lmarks{display:inline-flex;gap:5px;margin-top:6px}.lmarks i{width:16px;height:16px;border-radius:8px;border:2px solid #b9bdca;box-sizing:border-box}
+.lmarks i.ok{background:#1fa84a;border-color:#1fa84a}.lmarks i.mid{border-color:#e07800;background:linear-gradient(90deg,#e07800 50%,transparent 50%)}.lmarks i.no{border-color:#5b6478;border-width:4px}
+.lleg{display:flex;flex-wrap:wrap;align-items:center;gap:6px;margin:0 0 12px;font-size:17px;font-weight:700;color:var(--ink2)}.lleg .lmarks{margin:0 0 0 10px}
+.lphase{flex:1;text-align:center;font-size:18px;font-weight:800;color:var(--ink2)}.lsteps{display:flex;gap:6px;margin-top:5px}.lsteps i{flex:1;height:10px;border-radius:5px;background:#c9ccd6}.lsteps i.done{background:#1fa84a}.lsteps i.on{background:#ff8a00}
+.lpath{display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:6px;margin-bottom:10px;font-size:17px;font-weight:800;color:var(--ink2)}.lpath span{padding:5px 12px;border-radius:16px;background:var(--glass-b);border:2px solid transparent}.lpath span.done{border-color:#1fa84a}.lpath span.on{background:#c25a00;color:#fff}
+.prtxt.long{font-size:clamp(30px,8vw,48px)}
+.lyou{text-align:center;font-size:clamp(22px,5.6vw,28px);font-weight:900;margin:0 0 10px}.lyou i{display:inline-block;width:16px;height:16px;border-radius:8px;background:#e5352b;margin-left:10px}.lyou i[hidden]{display:none}
+.lrate{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;transition:opacity .2s}.lrate button{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;min-height:112px;padding:6px 4px;border-radius:30px;color:#fff;font-size:clamp(19px,5vw,26px);font-weight:850;box-shadow:var(--shadow)}
+.lrate svg{width:38px;height:38px}.lrate em{font-style:normal;font-size:50px;line-height:38px;height:38px}
+.lrate .ok{background:#17803a}.lrate .mid{background:#c25a00}.lrate .no{background:#5b6478}
+.lturn.wait .lrate{opacity:.3;pointer-events:none}
+.training #main{padding-bottom:110px}
+.lsum{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin:8px 0 16px}.lsum div{display:flex;flex-direction:column;align-items:center;gap:2px;padding:12px 4px;border-radius:24px;color:#fff}.lsum svg{width:30px;height:30px}.lsum em{font-style:normal;font-size:40px;line-height:30px;height:30px}.lsum b{font-size:40px;font-weight:900;line-height:1.1}.lsum small{font-size:17px;font-weight:700}
+.lsum .ok{background:#17803a}.lsum .mid{background:#c25a00}.lsum .no{background:#5b6478}
+.lchips{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;margin:0 0 14px}.lchips span{padding:8px 16px;border-radius:20px;background:var(--glass-b);border:1px solid var(--line);font-size:22px;font-weight:800}
+
 /* nav + launcher + games */
 .mainnav{display:none;width:100%;gap:6px}
 .has-nav .mainnav{display:flex}
@@ -536,7 +557,7 @@ const UI={
   prListen:T('Luister','Listen','Escuchar'), prSlow:T('Langzaam','Slow','Despacio'), prYou:T('Nu jij','Now you','Ahora tú'),
   prMine:T('Luister naar mij','Hear myself','Escucharme'), prOk:T('Gelukt','Got it','Lo logré'), prAgain:T('Nog een keer','Again','Otra vez'),
   prNext:T('Volgende','Next','Siguiente'), prFull:T('Hele zin','Whole phrase','Frase entera'), prEnd:T('Stoppen','Stop','Terminar'),
-  prGreat:T('Goed gedaan!','Well done!','¡Muy bien!'),
+  prGreat:T('Goed gedaan, Elles!','Well done, Elles!','¡Muy bien, Elles!'),
   prRest:T('Genoeg voor nu. Even rusten en iets drinken.','Enough for now. Take a rest and a drink.','Suficiente por ahora. Descansa y bebe algo.'),
   prDone:T('zinnen geoefend','phrases practised','frases practicadas'),
   prRec:T('Neem mijn stem op','Record my voice','Grabar mi voz'), prRecD:T('Je hoort jezelf terug. De opname blijft alleen op de iPad.','You hear yourself back. The recording stays on this iPad only.','Te escuchas después. La grabación se queda solo en este iPad.'),
@@ -547,7 +568,7 @@ const UI={
   prMicDenied:T('Microfoon niet toegestaan. Zet hem aan in de instellingen van het apparaat.','Microphone not allowed. Turn it on in the device settings.','Micrófono no permitido. Actívalo en los ajustes del dispositivo.'),
   prRecFail:T('Opnemen lukte niet.','Recording did not work.','No se pudo grabar.'), prRecEmpty:T('De opname was leeg.','The recording was empty.','La grabación estaba vacía.'),
   prPlayFail:T('Afspelen lukte niet.','Playback did not work.','No se pudo reproducir.'),
-  prPraise:[T('Goed zo!','Good!','¡Bien!'),T('Mooi!','Nice!','¡Genial!'),T('Super!','Great!','¡Estupendo!'),T('Zo kan het!','That is it!','¡Así es!')],
+  prPraise:[T('Goed zo, Elles!','Good, Elles!','¡Bien, Elles!'),T('Mooi, Elles!','Nice, Elles!','¡Genial, Elles!'),T('Super!','Great!','¡Estupendo!'),T('Zo kan het!','That is it!','¡Así es!')],
   modeTalk:T('Praten','Talk','Hablar'), modeSpeech:T('Spraak','Speech','Habla'),
   spTitle:T('Spraaktraining','Speech training','Entrenamiento del habla'),
   spToday:T('Vandaag oefenen','Practise today','Practicar hoy'), spTodayD:T('6 korte oefeningen, 5 tot 10 minuten','6 short exercises, 5 to 10 minutes','6 ejercicios cortos, 5 a 10 minutos'),
@@ -1648,6 +1669,7 @@ function speechHTML(){
   const dd=[];for(let i=6;i>=0;i--){const d=new Date();d.setDate(d.getDate()-i);dd.push(`<i class="${days[tdayKey(d)]?'on':''}">${d.getDate()}</i>`)}
   h+=`<div class="disc" style="text-align:center">${pick(UI.spWeek,l)}</div><div class="sdays">${dd.join('')}</div>`;
   h+=`<div class="spsteps">
+   <button class="spstep lnow" data-go="lessen"><span class="chip" style="${grad(COL.purple)}">${ico('star')}</span><span><b>${lt('title')}</b><small>${lt('sub')}</small><small>${lt('lesson')} ${lNext().n}: ${pick(lNext().title,l)}</small></span></button>
    <button class="spstep" data-go="tfrom"><span class="chip" style="${grad(COL.teal)}">★</span><span><b>${pick(UI.spFrom,l)}</b><small>${pick(UI.spFromD,l)}</small><small>${FITEMS.filter(x=>tdone(x.id)).length}/${FITEMS.length} ${pick(UI.spMastered,l)}</small></span></button>
    <button class="spstep" data-go="tsounds"><span class="chip" style="${grad(COL.pink)}">1</span><span><b>${pick(UI.spStep1,l)}</b><small>${pick(UI.spStep1D,l)}</small><small>${sm}/${SITEMS.length} ${pick(UI.spMastered,l)}</small></span></button>
    <button class="spstep" data-go="twords"><span class="chip" style="${grad(COL.orange)}">2</span><span><b>${pick(UI.spStep2,l)}</b><small>${pick(UI.spStep2D,l)}</small><small>${wm}/${WITEMS.length} ${pick(UI.spMastered,l)}</small></span></button>
@@ -1769,6 +1791,285 @@ function trPlan(){
   if(items.length<6)items.push(...[...sU,...wU].filter(x=>!items.includes(x)).slice(0,6-items.length));
   return items;
 }
+/* ---------- Apraxielessen: numbered lessons for practising alone. Every lesson opens with the vowels Elles can say,
+   then climbs small ladders from syllable to word to phrase. She rates each try herself: gelukt, bijna or nog niet. ---------- */
+Object.assign(FSH,{
+  a:['open','a',T('Mond open, kort','Mouth open, short','Boca abierta, corto')],
+  n:['tip','n',T('Tongpunt achter je boventanden en zoem','Tongue tip behind your top teeth and hum','Punta de la lengua tras los dientes y zumba')],
+  t:['tip','t',T('Tongpunt achter je boventanden, dan een tikje','Tongue tip behind your top teeth, then a tap','Punta de la lengua tras los dientes, un toque')],
+  '-':['rest','',T('','','')],
+});
+/* [text, mouth positions, meaning in English and Spanish]; without a meaning it is a sound, with one it is a word or phrase */
+const LDEF=[
+ [T('Klinkers','Vowels','Vocales'),['aa oo ie','oe ie aa'],[
+   [['aa','aa'],['aa ie','aa ie'],['ie aa','ie aa'],['ja','ie aa','yes','sí']],
+   [['oo','oo'],['oo aa','oo aa'],['oh','oo','oh','oh'],['oh ja','oo - ie aa','oh yes','ah, sí']],
+   [['oe','oe'],['oe ie','oe ie'],['oei','oe ie','oops','uy']]]],
+ [T('Lucht: h','Air: h','Aire: h'),['haa hoo hie'],[
+   [['hoo','h oo'],['hoi','h oo ie','hi','hola'],['hoi hoi','h oo ie - h oo ie','hi hi','hola, hola']],
+   [['haa','h aa'],['haai','h aa ie','shark','tiburón']],
+   [['hoe','h oe','how','cómo'],['joehoe','ie oe h oe','yoo-hoo','yuju']],
+   [['hei','h ee ie'],['hij','h ee ie','he','él'],['ja, hij','ie aa - h ee ie','yes, him','sí, él']]]],
+ [T('Lippen: m','Lips: m','Labios: m'),['maa moo mie'],[
+   [['maa','m aa'],['mama','m aa m aa','mum','mamá'],['hoi mama','h oo ie - m aa m aa','hi mum','hola, mamá']],
+   [['moo','m oo'],['mooi','m oo ie','beautiful','bonito'],['oh, mooi','oo - m oo ie','oh, beautiful','oh, qué bonito']],
+   [['oe','oe'],['moe','m oe','tired','cansada'],['ja, moe','ie aa - m oe','yes, tired','sí, cansada']],
+   [['mie','m ie'],['mee','m ee','along','conmigo'],['mama mee','m aa m aa - m ee','mum too','mamá también']]]],
+ [T('Lippen: p','Lips: p','Labios: p'),['paa poo pie'],[
+   [['paa','p aa'],['papa','p aa p aa','dad','papá'],['hoi papa','h oo ie - p aa p aa','hi dad','hola, papá']],
+   [['oo paa','oo p aa'],['opa','oo p aa','grandpa','abuelo'],['hoi opa','h oo ie - oo p aa','hi grandpa','hola, abuelo']],
+   [['paa','p aa'],['pap','p a p','porridge','papilla'],['ja, pap','ie aa - p a p','yes, porridge','sí, papilla']],
+   [['hoo','h oo'],['hoop','h oo p','hope','esperanza']]]],
+ [T('Wisselen: m en p','Switching: m and p','Cambiar: m y p'),['maa paa','moo poo'],[
+   [['maa paa','m aa p aa'],['mama, papa','m aa m aa - p aa p aa','mum, dad','mamá, papá'],['hoi mama, hoi papa','h oo ie - m aa m aa - h oo ie - p aa p aa','hi mum, hi dad','hola, mamá; hola, papá']],
+   [['oo maa','oo m aa'],['oma','oo m aa','grandma','abuela'],['oma, opa','oo m aa - oo p aa','grandma, grandpa','abuela, abuelo']],
+   [['moe poe','m oe p oe'],['moe','m oe','tired','cansada'],['papa moe','p aa p aa - m oe','dad tired','papá cansado']],
+   [['moo','m oo'],['mooi','m oo ie','beautiful','bonito'],['mooi, papa','m oo ie - p aa p aa','beautiful, dad','bonito, papá']]]],
+ [T('Tongpunt: n en t','Tongue tip: n and t','Punta de la lengua: n y t'),['naa noo nie','taa too tie'],[
+   [['nie','n ie'],['nee','n ee','no','no'],['nee, papa','n ee - p aa p aa','no, dad','no, papá']],
+   [['tie','t ie'],['thee','t ee','tea','té'],['ja, thee','ie aa - t ee','yes, tea','sí, té']],
+   [['naa','n aa'],['naam','n aa m','name','nombre'],['mijn naam','m ee ie n - n aa m','my name','mi nombre']],
+   [['pei','p ee ie'],['pijn','p ee ie n','pain','dolor'],['ja, pijn','ie aa - p ee ie n','yes, pain','sí, dolor']],
+   [['nie','n ie'],['niet','n ie t','not','no'],['niet moe','n ie t - m oe','not tired','no cansada']],
+   [['moe','m oe','tired','cansada'],['moet','m oe t','must','debe'],['hij moet mee','h ee ie - m oe t - m ee','he must come along','él tiene que venir']]]],
+];
+const LVOW=new Set(['aa','a','ie','oo','oe','ee']),LIT={};
+/* the same word in two lessons is one item, so its progress is shared */
+function lItem(label,seq,en,es){
+  const id=(en?'w-':'k-')+label.replace(/[^a-z]+/g,'_');
+  return LIT[id]||(LIT[id]={id,type:'f',word:!!en,label,text:label,keys:seq.split(' '),fr:seq.split(' ').map(k=>FSH[k]),gloss:en?T(label,en,es):null});
+}
+const lVow=s=>lItem(s,s.replace(/h(?=aa|oo|ie)/g,'h ').replace(/([mpnt])(?=aa|oo|ie)/g,'$1 '));
+const LESSONS=LDEF.map(([title,bridge,ladders],i)=>{
+  const L=ladders.map(r=>r.map(x=>lItem(...x)));
+  return {n:i+1,id:'les'+(i+1),title,bridge:bridge.map(lVow),ladders:L,words:[...new Set(L.flat().filter(x=>x.word))]}});
+const LWARM=['aa aa aa','aa oo ie','oe ie aa'].map(lVow);
+/* only the vowels of a word: the safe place to go back to */
+function lBack(it){
+  const v=it.keys.filter(k=>LVOW.has(k)).map(k=>k==='a'?'aa':k).filter((k,i,a)=>k!==a[i-1]).slice(0,3).join(' ');
+  return lItem(v.replace(/ee ie/g,'ei'),v);
+}
+
+/* log per item: h = last tries [rating 0-2, how], how: m after the voice, s alone, c alone before any warm-up; d = days it worked without the voice; t = last time */
+const llog=()=>ls.get('elles.leslog',{});
+const lgood=id=>((llog()[id]||{}).d||[]).length>=2;
+const lcold=id=>((llog()[id]||{}).h||[]).filter(x=>x[1]==='c').slice(-1).some(x=>x[0]===2);
+function lmark(id,r,how){
+  const L=llog(),o=L[id]||{h:[],d:[],t:0},day=tdayKey();
+  o.h=o.h.concat([[r,how]]).slice(-12);o.t=Date.now();
+  if(r===2&&how!=='m'&&!o.d.includes(day))o.d=o.d.concat(day).slice(-5);
+  if(o.h.length>1&&o.h.slice(-2).every(x=>x[0]===0))o.d=[]; /* slipped away: practise it again */
+  L[id]=o;ls.set('elles.leslog',L);
+}
+const lDone=les=>les.words.filter(w=>lgood(w.id)).length;
+const lReady=les=>lDone(les)>=.8*les.words.length;
+/* keep going with the last lesson until about 80% works, then suggest the next one */
+function lNext(){
+  const last=LESSONS.find(x=>x.n===ls.get('elles.lesnow',1))||LESSONS[0];
+  return lReady(last)?LESSONS.slice(last.n).find(x=>!lReady(x))||LESSONS.find(x=>!lReady(x))||last:last;
+}
+
+const LU={
+  title:T('Apraxielessen','Apraxia lessons','Lecciones de apraxia'), sub:T('Van klank naar woord, stap voor stap','From sound to word, step by step','Del sonido a la palabra, paso a paso'),
+  lesson:T('Les','Lesson','Lección'), start:T('Start','Start','Empezar'), mins:T('5 tot 10 minuten','5 to 10 minutes','5 a 10 minutos'),
+  words:T('woorden behaald','words achieved','palabras logradas'), s0:T('Nog niet begonnen','Not started','Sin empezar'), s1:T('Bezig','Busy','En curso'), s2:T('Behaald','Achieved','Logrado'),
+  coldN:T('Direct gelukt, zonder opwarmen','Worked straight away, without warm-up','Logrado directamente, sin calentar'), direct:T('direct gelukt','straight away','directo'),
+  legend:T('Laatste 5 keer','Last 5 tries','Últimos 5 intentos'), tap:T('Tik op een woord om alleen dat te oefenen.','Tap a word to practise just that one.','Toca una palabra para practicar solo esa.'),
+  rule:T('★ = zonder voorbeeld gelukt op 2 dagen','★ = worked without the voice on 2 days','★ = logrado sin la voz en 2 días'),
+  ok:T('Gelukt','Got it','Logrado'), mid:T('Bijna','Almost','Casi'), no:T('Nog niet','Not yet','Aún no'),
+  warm:T('Opwarmen','Warm up','Calentar'), cold:T('Even proberen','Quick try','Prueba rápida'), climb:T('Oefenen','Practise','Practicar'), mix:T('Door elkaar','Mixed','Mezclado'),
+  alone:T('Nu jij, zonder voorbeeld','Now you, without the voice','Ahora tú, sin ejemplo'), you:T('Nu jij','Now you','Ahora tú'), hear:T('Luister','Listen','Escuchar'), look:T('Kijk en luister','Watch and listen','Mira y escucha'),
+  mNext:T('Goed zo, Elles! Een stap verder.','Good, Elles! One step on.','¡Bien, Elles! Un paso más.'), mAlone:T('Goed zo! Nog een keer.','Good! Once more.','¡Bien! Otra vez.'),
+  mMid:T('Bijna! Nog een keer, langzaam.','Almost! Again, slowly.','¡Casi! Otra vez, despacio.'), mNo:T('Geeft niet. Eerst de klinkers.','No problem. First the vowels.','No pasa nada. Primero las vocales.'), mSlow:T('Geeft niet. Nog een keer, langzaam.','No problem. Again, slowly.','No pasa nada. Otra vez, despacio.'),
+  mLater:T('Goed geprobeerd, Elles. Deze komt later terug.','Good try, Elles. This one comes back later.','Buen intento, Elles. Esta volverá más tarde.'),
+  sum:T('Vandaag','Today','Hoy'), fresh:T('Voor het eerst gelukt','Worked for the first time','Logrado por primera vez'), star:T('Behaald','Achieved','Logrado'), later:T('Komt later terug','Comes back later','Vuelve más tarde'),
+  rest:T('Kom later vandaag nog een keer.','Come back later today.','Vuelve más tarde hoy.'), back:T('Naar de lessen','To the lessons','A las lecciones'),
+};
+const lt=k=>pick(LU[k],lang);
+const LSYM=['no','mid','ok'];
+const lMarks=id=>{const h=((llog()[id]||{}).h||[]).slice(-5);return `<span class="lmarks" role="img" aria-label="${lt('legend')}: ${h.map(x=>lt(LSYM[x[0]])).join(', ')||'-'}">${Array.from({length:5},(_,i)=>`<i class="${h[i]?LSYM[h[i][0]]:''}"></i>`).join('')}</span>`};
+const lBar=les=>`<span class="lbar"><i style="width:${Math.round(lDone(les)/les.words.length*100)}%"></i></span>`;
+const lBegun=les=>les.words.some(w=>llog()[w.id]);
+
+function lessonsHTML(){
+  const l=lang,nx=lNext(),days=ls.get('elles.tdays',{}),all=[...new Set(LESSONS.flatMap(x=>x.words))];
+  let h=pageTitle('star',COL.purple,lt('title'));
+  h+=`<button class="sphero" data-lstart="${nx.n}">${lt('start')}: ${lt('lesson').toLowerCase()} ${nx.n}<small>${pick(nx.title,l)} · ${lt('mins')}</small></button>`;
+  const dd=[];for(let i=6;i>=0;i--){const d=new Date();d.setDate(d.getDate()-i);dd.push(`<i class="${days[tdayKey(d)]?'on':''}">${d.getDate()}</i>`)}
+  h+=`<div class="sdays">${dd.join('')}</div>`;
+  const cold=all.filter(w=>lcold(w.id)).length;
+  h+=`<div class="lstats"><div><b>${all.filter(w=>lgood(w.id)).length}/${all.length}</b><small>★ ${lt('words')}</small></div><div><b>${cold}</b><small>${lt('coldN')}</small></div></div><div class="spsteps llist">`;
+  LESSONS.forEach(x=>{const st=lReady(x)?2:lBegun(x)?1:0;
+    h+=`<button class="spstep${x===nx?' lnow':''}" data-go="${x.id}"><span class="chip" style="${grad(st===2?COL.green:COL.purple)}">${x.n}</span><span class="lgrow"><b>${pick(x.title,l)}</b><small>${x.words.slice(0,4).map(w=>w.label).join(' · ')}</small>${lBar(x)}<small>${lDone(x)}/${x.words.length} · ${lt('s'+st)}</small></span></button>`});
+  h+=`</div><h2 class="sec">${pick(UI.prRec,l)}</h2><div class="tabs"><div class="seg"><button data-prec="0" aria-pressed="${!ls.get('elles.prec',0)}">${pick(UI.off,l)}</button><button data-prec="1" aria-pressed="${!!ls.get('elles.prec',0)}">${pick(UI.on,l)}</button></div></div><p class="disc">${pick(UI.prRecD,l)}</p>`;
+  return h;
+}
+function lessonHTML(les){
+  const l=lang;
+  let h=pageTitle('star',COL.purple,`${lt('lesson')} ${les.n}: ${pick(les.title,l)}`);
+  h+=`<button class="sphero" data-lstart="${les.n}">${lt('start')}<small>${lt('mins')}</small></button><p class="disc">${lt('tap')}</p>`;
+  h+=`<div class="lleg"><span class="lmarks"><i class="ok"></i></span>${lt('ok')}<span class="lmarks"><i class="mid"></i></span>${lt('mid')}<span class="lmarks"><i class="no"></i></span>${lt('no')}</div>`;
+  h+='<div class="stiles lwords">'+les.words.map(w=>`<button class="stile word${lgood(w.id)?' full':''}" data-lword="${les.n}:${w.id}"><b>${w.label}${lgood(w.id)?' ★':''}</b>${l!=='nl'?`<small>${pick(w.gloss,l)}</small>`:''}${lMarks(w.id)}${lcold(w.id)?`<small>${lt('direct')}</small>`:''}</button>`).join('')+'</div>';
+  return h+`<p class="disc">${lt('rule')}</p>`;
+}
+
+/* ----- a session: (quick try) - warm-up - ladders - mixed ----- */
+let LS=null;
+const LMAX=10*60*1000;
+function lStart(les,only){
+  ls.set('elles.lesnow',les.n);
+  const L=llog(),last=r=>Math.max(0,...r.map(x=>(L[x.id]||{}).t||0)),full=r=>r.every(x=>lgood(x.id));
+  const ladders=only?[les.ladders.find(r=>r.includes(only))]
+    :les.ladders.slice().sort((a,b)=>full(a)-full(b)||last(a)-last(b)).slice(0,3).sort((a,b)=>les.ladders.indexOf(a)-les.ladders.indexOf(b));
+  const P=[];
+  /* before today's first session: words that worked on an earlier day, straight away */
+  if(!only&&!ls.get('elles.tdays',{})[tdayKey()]){
+    const day=tdayKey(),known=x=>x.word&&L[x.id]&&L[x.id].d.length&&tdayKey(new Date(L[x.id].t))!==day;
+    const old=a=>a.filter(known).sort((x,y)=>L[x.id].t-L[y.id].t),c=[...new Set([...old(les.words),...old(LESSONS.flatMap(x=>x.words))])].slice(0,2);
+    if(c.length)P.push({k:'cold',items:c});
+  }
+  P.push({k:'warm',items:only?[LWARM[1],les.bridge[0]]:[...LWARM,...(les.n===1?[]:les.bridge)]});
+  ladders.forEach(r=>{const goal=only?r.indexOf(only):r.length-1,i=r.slice(0,goal+1).findIndex(x=>!lgood(x.id));
+    P.push({k:'climb',rungs:r.slice(0,goal+1),r:Math.max(0,(i<0?goal:i)-1),goal:0,fail:{},mid:{},n:0})});
+  P.push({k:'mix',items:null});
+  LS={les,P,p:0,i:0,n:[0,0,0],begin:Date.now(),got:new Set(),later:new Set(),fresh:new Set(),had:new Set(Object.keys(L).filter(k=>L[k].h.some(x=>x[0]===2))),star:new Set(Object.keys(L).filter(lgood)),run:0,rec:null,url:null,msg:'',lock:0,over:false};
+  lEnter();location.hash='lesrun';
+  if(LS.c.turn)setTimeout(lListen,300);
+}
+/* set up the card for the current place in the session */
+function lCard(it,how,o){LS.c=Object.assign({it,how,slow:false,back:false,turn:how!=='m',again:false},o)}
+function lEnter(){
+  const ph=LS.P[LS.p];LS.i=0;
+  if(ph.k==='mix'&&!ph.items){
+    const L=llog(),got=shuffle([...LS.got].map(id=>LIT[id]).filter(x=>x.word)).slice(0,4);
+    const old=LESSONS.flatMap(x=>x.words).filter(x=>lgood(x.id)&&!LS.got.has(x.id)&&!LS.later.has(x.id)).sort((a,b)=>L[a.id].t-L[b.id].t)[0];
+    /* always end on something that works */
+    ph.items=got.length?shuffle(old?[...got,old]:got):[LWARM[1]];ph.easy=!got.length;
+  }
+  if(ph.k==='climb')lCard(ph.rungs[ph.r],'m');
+  else lCard(ph.items[0],ph.k==='warm'||ph.easy?'m':ph.k==='cold'?'c':'s');
+}
+function lPhase(){
+  LS.p++;
+  if(LS.p<LS.P.length-1&&Date.now()-LS.begin>LMAX)LS.p=LS.P.length-1;
+  if(LS.p>=LS.P.length){lFinish();return false}
+  lEnter();return true;
+}
+function lListNext(){
+  const ph=LS.P[LS.p];
+  if(++LS.i>=ph.items.length)return lPhase();
+  lCard(ph.items[LS.i],ph.k==='warm'?'m':ph.k==='cold'?'c':'s');return true;
+}
+function lHalt(){
+  if(!LS)return;LS.run++;
+  if(LS.rec){try{LS.rec.mr.stop()}catch(e){}LS.rec=null}
+  if(LS.url){try{URL.revokeObjectURL(LS.url)}catch(e){}LS.url=null}
+  try{if(hasTTS)speechSynthesis.cancel()}catch(e){}
+}
+function lRate(r){
+  if(!LS||LS.over||!LS.c.turn||Date.now()<LS.lock)return;
+  LS.lock=Date.now()+600; /* a double tap must not rate the next card */
+  lHalt();
+  const ph=LS.P[LS.p],c=LS.c,it=c.it,warm=ph.k==='warm'||ph.easy||c.back;let more=true;
+  LS.msg='';
+  if(!warm){
+    lmark(it.id,r,c.how);LS.n[r]++;
+    if(r===2){if(it.word&&!LS.had.has(it.id)){LS.had.add(it.id);LS.fresh.add(it.id)}if(c.how!=='m'){LS.got.add(it.id);LS.later.delete(it.id)}}
+  }
+  if(ph.k==='climb')more=lClimb(ph,c,r);
+  else if(ph.k==='cold'||r===2||c.again){if(r===2)LS.msg=pick(UI.prPraise[Math.floor(Math.random()*UI.prPraise.length)],lang);more=lListNext()}
+  else{LS.msg=lt(r===1?'mMid':'mSlow');lCard(it,'m',{slow:true,again:true})}
+  if(more){lRender();if(LS.c.how==='m')lPlay();else lListen()}
+}
+/* one ladder: with the voice, then alone, then a step up. Nog niet: the vowels, a step down, and up again */
+function lClimb(ph,c,r){
+  const R=ph.rungs,leave=()=>{LS.later.add(R[Math.max(ph.r,ph.goal)].id);LS.msg=lt('mLater');return lPhase()};
+  if(c.back){lCard(R[ph.r],'m',{slow:true});return true}
+  if(++ph.n>=16&&r<2)return leave();
+  if(r===2){
+    if(c.how==='m'&&ph.r>=ph.goal){LS.msg=lt('mAlone');lCard(R[ph.r],'s');return true}
+    ph.r++;LS.msg=lt('mNext');
+    if(ph.r>=R.length)return lPhase();
+    lCard(R[ph.r],'m');return true;
+  }
+  if(r===1){
+    ph.mid[ph.r]=(ph.mid[ph.r]||0)+1;if(ph.mid[ph.r]>=3)return leave();
+    LS.msg=lt('mMid');lCard(R[ph.r],'m',{slow:true});return true;
+  }
+  ph.fail[ph.r]=(ph.fail[ph.r]||0)+1;if(ph.fail[ph.r]>=2)return leave();
+  const b=lBack(c.it);ph.goal=Math.max(ph.goal,ph.r);ph.r=Math.max(0,ph.r-1);
+  if(b.label===c.it.label){LS.msg=lt('mSlow');lCard(R[ph.r],'m',{slow:true});return true}
+  LS.msg=lt('mNo');lCard(b,'m',{back:true});return true;
+}
+function lFinish(){
+  if(!LS)return;lHalt();
+  if(LS.n[0]+LS.n[1]+LS.n[2]>0){const d=ls.get('elles.tdays',{}),k=tdayKey();d[k]=(d[k]||0)+1;ls.set('elles.tdays',d)}
+  LS.over=true;lRender();
+}
+const lWait=ms=>new Promise(r=>setTimeout(r,ms));
+const lSeq=it=>itemSeq(it).map(x=>it.fr.length>4?{m:x.m,cue:''}:x);
+/* the voice and the mouth together, then her turn */
+async function lPlay(){
+  if(!LS||LS.over)return;
+  lHalt();const c=LS.c,run=LS.run,seq=lSeq(c.it),per=(seq.length>5?480:750)*(c.slow?1.4:1),total=seq.length*per+500;
+  if(c.how!=='m'){c.how='m'} /* she asked for the voice: this try is no longer without help */
+  c.turn=false;lRender();
+  const live=()=>LS&&!LS.over&&LS.run===run;
+  mouthNow=MSH.rest;mouthTo('rest',0);
+  seq.forEach((x,i)=>setTimeout(()=>{if(!live())return;mouthTo(x.m,Math.min(420,per*.7));const q=$('#fcue');if(q)q.textContent=x.cue},250+i*per));
+  await Promise.all([speakDone(c.it.text,c.slow?.42:.6,total+2500),lWait(total)]);
+  if(!live())return;
+  c.turn=true;LS.msg='';lRender();lListen();
+}
+/* recording on: keep her try, so she can hear it before she chooses */
+async function lListen(){
+  if(!LS||LS.over||!ls.get('elles.prec',0))return;
+  const run=LS.run,live=()=>LS&&!LS.over&&LS.run===run,rec=await prRecStart();
+  if(!live()){if(rec)try{rec.mr.stop()}catch(e){}return}
+  if(!rec){LS.msg=REC_ERR;lRender();return}
+  LS.rec=rec;const dot=$('#lrec');if(dot)dot.hidden=false;
+  await lWait(Math.max(3500,1500+LS.c.it.fr.length*600));
+  if(!live())return;
+  LS.rec=null;const url=await prRecStop(rec);
+  if(!live()){if(url)URL.revokeObjectURL(url);return}
+  LS.url=url;LS.msg=REC_ERR;lRender();
+}
+function lAct(a){
+  if(a==='close'){LS=null;location.hash='lessen';return}
+  if(!LS)return;
+  if(a==='end'){lFinish();return}
+  if(a==='go'){lPlay();return}
+  if(a==='mine'){if(LS.url)prPlay(LS.url);return}
+  lRate(+a);
+}
+const lRender=()=>{const m=$('#main');if(m&&location.hash==='#lesrun'){document.body.classList.toggle('training',!!LS&&!LS.over);m.innerHTML=lRunHTML();window.scrollTo(0,0)}};
+function lSumHTML(){
+  const n=LS.n,chips=(t,ids)=>ids.length?`<p>${t}</p><div class="lchips">${ids.map(id=>`<span>${LIT[id].label}</span>`).join('')}</div>`:'';
+  const star=Object.keys(llog()).filter(id=>LIT[id]&&LIT[id].word&&lgood(id)&&!LS.star.has(id));
+  return `<section class="card prend"><div class="big">${pick(UI.prGreat,lang)}</div><p>${lt('sum')}</p>
+   <div class="lsum"><div class="ok">${ico('check')}<b>${n[2]}</b><small>${lt('ok')}</small></div><div class="mid"><em>~</em><b>${n[1]}</b><small>${lt('mid')}</small></div><div class="no">${ico('repeat')}<b>${n[0]}</b><small>${lt('no')}</small></div></div>
+   ${chips('★ '+lt('star'),star)}${chips(lt('fresh'),[...LS.fresh].filter(x=>!star.includes(x)))}${chips(lt('later'),[...LS.later])}
+   <p>${lt('rest')}</p></section><button class="prbtn good" style="width:100%" data-lr="close">${ico('check')}<span>${lt('back')}</span></button>`;
+}
+function lRunHTML(){
+  if(!LS)return lessonsHTML();
+  if(LS.over)return lSumHTML();
+  const ph=LS.P[LS.p],c=LS.c,it=c.it,seq=lSeq(it),own=c.how!=='m',first=own?{m:'rest',cue:''}:seq[0];
+  mouthRun++;mouthNow=MSH[first.m]||MSH.rest;
+  const bar=LS.P.map((x,i)=>`<i class="${i<LS.p?'done':i===LS.p?'on':''}"></i>`).join('');
+  const path=ph.k==='climb'?ph.rungs.map((x,i)=>`<span class="${i<ph.r?'done':i===ph.r&&!c.back?'on':''}">${x.label}</span>`).join('<b>›</b>'):'';
+  const parts=it.fr.length>1&&it.fr.length<=4&&it.word?it.fr.map(f=>f[1]).filter(Boolean).join(' + ').replace(/ee \+ ie/g,'ei'):'';
+  const gl=it.gloss&&lang!=='nl'?pick(it.gloss,lang):'',idle=!c.turn&&!LS.run;
+  return `<div class="trtop"><button class="back" data-lr="end">${pick(UI.prEnd,lang)}</button><div class="lphase"><span>${lt(ph.k)}</span><div class="lsteps" role="img" aria-label="${LS.p+1} / ${LS.P.length}">${bar}</div></div></div>
+   ${path?`<div class="lpath">${path}</div>`:''}
+   <section class="card prcard"><button class="trmouth" id="fbig" data-lr="go" aria-label="${lt('look')}">${mouthSvg(first.m)}</button><div class="prtxt${it.label.length>10?' long':''}">${it.label}</div>${parts&&parts!==it.label?`<div class="trparts">${parts}</div>`:''}${gl?`<div class="prfull">${gl}</div>`:''}<div class="trcue" id="fcue">${first.cue}</div></section>
+   <div class="prmsg" id="prmsg" aria-live="polite">${LS.msg||''}</div>
+   ${idle?`<button class="prbtn big" id="pyou" data-lr="go">${ico('speaker')}<span>${lt('look')}</span></button>`
+   :`<div class="lturn${c.turn?'':' wait'}"><div class="lyou">${lt(c.turn?(own?'alone':'you'):'look')}<i id="lrec" hidden></i></div>
+    <div class="prbtns"><button class="prbtn" data-lr="go"${LS.url?'':' style="grid-column:1/-1"'}>${ico('speaker')}<span>${lt('hear')}</span></button>${LS.url?`<button class="prbtn" data-lr="mine">${ico('person')}<span>${pick(UI.prMine,lang)}</span></button>`:''}</div>
+    <div class="lrate"><button class="ok" data-lr="2">${ico('check')}<span>${lt('ok')}</span></button><button class="mid" data-lr="1"><em>~</em><span>${lt('mid')}</span></button><button class="no" data-lr="0">${ico('repeat')}<span>${lt('no')}</span></button></div></div>`}`;
+}
+
 const M=(a,b,c)=>T(a,b,c);
 function taboutHTML(){
   const l=lang,c=CATS_EXTRA.tabout;
@@ -1785,16 +2086,19 @@ function taboutHTML(){
     M('Eerst herhaal je één klank of woord een paar keer; daarna komen ze door elkaar. Dit "willekeurig oefenen" maakt het geleerde duurzamer.','First you repeat one sound or word a few times; then they come mixed up. This "random practice" makes learning last longer.','Primero repites un sonido o palabra varias veces; después se mezclan. Esta "práctica aleatoria" hace que lo aprendido dure más.')],
    [M('Zelf beoordelen en jezelf terughoren','Rate yourself and hear yourself','Valorarte y escucharte'),
     M('Zelf beoordelen (Gelukt, Nog een keer) en optioneel je stem terughoren helpt je eigen spraak te leren controleren. Hulp van Ashu of een therapeut bij het beoordelen is waardevol.','Rating yourself (Got it, Again) and optionally hearing your voice back helps you learn to monitor your own speech. Help from a partner or therapist with the rating is valuable.','Valorarte (Lo logré, Otra vez) y escucharte, si quieres, ayuda a aprender a controlar tu propia habla. La ayuda de tu pareja o terapeuta para valorar es valiosa.')],
+   [M('Apraxielessen','Apraxia lessons','Lecciones de apraxia'),
+    M('Elke les begint met klinkers die al lukken en bouwt dan op: lettergreep, woord, korte zin. Lukt iets nog niet, dan ga je eerst terug naar de klinkers. Zo werkt ook de Nederlandse Spraak-Muziektherapie (SMTA). Eerst met voorbeeld, dan zonder. Een woord krijgt een ster als het op 2 dagen zonder voorbeeld lukt. Mensen missen vaak een deel van hun eigen fouten: luister soms je opname terug of laat iemand meeluisteren. De woordenlijst is voor Elles gemaakt en is geen bewezen lijst.','Every lesson starts with vowels that already work and then builds up: syllable, word, short phrase. When something does not work yet, you first go back to the vowels. Dutch Speech-Music Therapy (SMTA) builds up in a similar way. First with the voice, then without. A word gets a star once it works without the voice on 2 days. People often miss some of their own errors: play back your recording now and then, or ask someone to listen along. The word list was made for Elles and is not a proven list.','Cada lección empieza con vocales que ya salen y luego avanza: sílaba, palabra, frase corta. Si algo aún no sale, primero vuelves a las vocales. La terapia neerlandesa de habla y música (SMTA) avanza de forma parecida. Primero con la voz, luego sin ella. Una palabra recibe una estrella cuando sale sin la voz en 2 días. A menudo no se notan todos los errores propios: escucha tu grabación de vez en cuando o pide a alguien que escuche contigo. La lista de palabras se hizo para Elles y no es una lista probada.')],
    [M('Wat we bewust niet doen','What we deliberately leave out','Lo que dejamos fuera a propósito'),
     M('Mond- en tongoefeningen zonder te spreken (zoals de tong zo ver mogelijk uitsteken). Het bewijs dat die de spraak verbeteren is zwak. Alle oefeningen hier zijn echte spraakklanken.','Mouth and tongue exercises without speaking (such as sticking the tongue out as far as possible). The evidence that these improve speech is weak. All exercises here are real speech sounds.','Ejercicios de boca y lengua sin hablar (como sacar la lengua al máximo). La evidencia de que mejoran el habla es débil. Todos los ejercicios aquí son sonidos reales del habla.')],
    [M('Belangrijk','Important','Importante'),
     M('Deze app oordeelt niet over uitspraak en vervangt geen logopedist. Laat een logopedist bepalen wat voor soort spraakoefening het beste past, welke klanken het meest nodig zijn en hoe vaak te oefenen.','This app does not judge pronunciation and does not replace a speech therapist. Ask a therapist what kind of speech practice fits best, which sounds matter most and how often to practise.','Esta app no juzga la pronunciación ni sustituye a un logopeda. Pide a un logopeda qué tipo de práctica del habla conviene más, qué sonidos son más importantes y con qué frecuencia practicar.')],
   ];
   let h=pageTitle(c.icon,c.col,pick(c.title,l))+'<div class="mthd">'+P.map(([a,b])=>`<h3>${pick(a,l)}</h3><p>${pick(b,l)}</p>`).join('');
-  h+=`<h3>${pick(M('Bronnen (zoek op of vraag de logopedist)','Sources (look up or ask the therapist)','Fuentes (búscalas o pregunta al logopeda)'),l)}</h3><ul class="ref"><li>Brady et al. (2016), Cochrane review: speech and language therapy for aphasia following stroke.</li><li>Maas et al. (2008), Principles of motor learning in treatment of motor speech disorders. AJSLP.</li><li>Ballard et al. (2015), Treatment for acquired apraxia of speech: a systematic review. AJSLP.</li><li>Fridriksson et al. (2012), Speech entrainment enables patients with Broca's aphasia to produce fluent speech. Brain.</li><li>Rosenbek et al. (1973), A treatment for apraxia of speech in adults. JSHD.</li><li>Albert, Sparks &amp; Helm (1973), Melodic intonation therapy for aphasia. Arch Neurol.</li></ul></div>`;
+  h+=`<h3>${pick(M('Bronnen (zoek op of vraag de logopedist)','Sources (look up or ask the therapist)','Fuentes (búscalas o pregunta al logopeda)'),l)}</h3><ul class="ref"><li>Brady et al. (2016), Cochrane review: speech and language therapy for aphasia following stroke.</li><li>Maas et al. (2008), Principles of motor learning in treatment of motor speech disorders. AJSLP.</li><li>Ballard et al. (2015), Treatment for acquired apraxia of speech: a systematic review. AJSLP.</li><li>Fridriksson et al. (2012), Speech entrainment enables patients with Broca's aphasia to produce fluent speech. Brain.</li><li>Rosenbek et al. (1973), A treatment for apraxia of speech in adults. JSHD.</li><li>Hurkmans et al. (2015), The effectiveness of Speech-Music Therapy for Aphasia (SMTA) in five speakers with apraxia of speech and aphasia. Aphasiology.</li><li>Aichert &amp; Ziegler (2013), Segments and syllables in the treatment of apraxia of speech. Aphasiology.</li><li>Varley et al. (2016), Self-administered computer therapy for apraxia of speech. Stroke.</li><li>Wambaugh et al. (2016), Self-judgments of word production accuracy in acquired apraxia of speech. AJSLP.</li><li>Albert, Sparks &amp; Helm (1973), Melodic intonation therapy for aphasia. Arch Neurol.</li></ul></div>`;
   return h;
 }
-const SPR={speech:speechHTML,tfrom:tfromHTML,tsounds:tsoundsHTML,twords:twordsHTML,train:trainHTML,tabout:taboutHTML};
+const SPR={speech:speechHTML,tfrom:tfromHTML,tsounds:tsoundsHTML,twords:twordsHTML,train:trainHTML,tabout:taboutHTML,lessen:lessonsHTML,lesrun:lRunHTML};
+LESSONS.forEach(x=>{SPR[x.id]=()=>lessonHTML(x)});
 let TR=null;
 
 /* ---------- launcher + navigation ---------- */
@@ -1812,7 +2116,7 @@ const GU={
  level:T('Niveau','Level','Nivel'), watch:T('Kijk goed','Watch closely','Mira bien'), you:T('Nu jij','Your turn','Tu turno'), again:T('Kijk nog een keer','Watch once more','Mira otra vez'),
  soft:T('Bijna! Op naar de volgende.','Almost! On to the next.','¡Casi! A la siguiente.'), ready:T('Klaar','Ready','Listo'), hide:T('Verberg','Hide','Ocultar'),
  whoQ:T('Wie is dit?','Who is this?','¿Quién es?'), whoRel:T('Wie is mijn','Who is my','¿Quién es mi'), missQ:T('Wat is weg?','What is gone?','¿Qué falta?'),
- rest:T('Goed gedaan. Kom later vandaag nog een keer.','Well done. Come back later today.','Muy bien. Vuelve más tarde hoy.'), more:T('Nog een keer spelen','Play again','Jugar otra vez'),
+ rest:T('Goed gedaan, Elles. Kom later vandaag nog een keer.','Well done, Elles. Come back later today.','Muy bien, Elles. Vuelve más tarde hoy.'), more:T('Nog een keer spelen','Play again','Jugar otra vez'),
  needPh:T('Voeg eerst foto\'s toe om dit spel te spelen.','Add some photos first to play this game.','Añade fotos primero para jugar.'),
  phTap:T('Tik op een naam om een foto te kiezen of te maken.','Tap a name to choose or take a photo.','Toca un nombre para elegir o hacer una foto.'),
  addPerson:T('Iemand toevoegen','Add someone','Añadir a alguien'), addPersonHint:T('Voornaam','First name','Nombre'),
@@ -1825,7 +2129,7 @@ const GU={
 };
 const GKEYS=['launch','nav'];
 const NAVI=[['','home',COL.slate,GU.nHome],['numpad','123',COL.indigo,GU.nNum],['today','calendar',COL.orange,GU.nToday],['talk','chat',COL.blue,GU.nTalk],['write','pencil',COL.teal,GU.nWrite],['speech','speaker',COL.green,GU.nSpeech],['play','puzzle',COL.purple,GU.nPlay]];
-const SPEECHSET=['speech','tfrom','tsounds','twords','train','tabout','practice','practicepick','practicerun'];
+const SPEECHSET=['speech','tfrom','tsounds','twords','train','tabout','practice','practicepick','practicerun','lessen','lesrun',...LESSONS.map(x=>x.id)];
 function navActive(id){
   if(id==='numpad')return 'numpad';if(id==='today')return 'today';if(id==='write')return 'write';
   if(SPEECHSET.includes(id))return 'speech';
@@ -2153,7 +2457,7 @@ function render(){
     h=isTalk?homeHTML():id==='med'?medHTML():id==='about'?aboutHTML():id==='story'?infoHTML(id):id==='painmap'?painmapHTML():id==='staff'?staffHTML():id==='settings'?settingsHTML():id==='numpad'?numpadHTML():id==='today'?todayHTML():id==='write'?writeHTML():id==='practice'?practiceHTML():SPR[id]?SPR[id]():GR[id]?GR[id]():id==='practicepick'?practicepickHTML():id==='practicerun'?practiceRunHTML():catHTML(id);
   }
   if(isTalk)h=`<div id="repslot">${repeatBar()}</div><div id="favslot">${favRowHTML()}</div>`+h;else if(CATS[id])h=`<div id="repslot">${repeatBar()}</div>`+h;
-  document.body.classList.toggle('training',id==='train'&&!!TR&&!TR.over);
+  document.body.classList.toggle('training',(id==='train'&&!!TR&&!TR.over)||(id==='lesrun'&&!!LS&&!LS.over));
   document.body.classList.toggle('has-fav',isTalk&&!!favItems().length);
   $('#nav').innerHTML=launch?'':navHTML(id);
   $('#main').innerHTML=h;
@@ -2215,6 +2519,9 @@ document.addEventListener('click',e=>{
   if(t.dataset.phf){window._phFor=t.dataset.phf;const f=$('#phfile');if(f){f.value='';f.click()}return}
   if(t.dataset.phclear){if(confirm(pick(GU.phSure,lang))){ls.set('elles.photos',{});render()}return}
   if(t.dataset.tr){trAct(t.dataset.tr);return}
+  if(t.dataset.lr){lAct(t.dataset.lr);return}
+  if(t.dataset.lstart){lStart(LESSONS[+t.dataset.lstart-1]);return}
+  if(t.dataset.lword){const [n,id]=t.dataset.lword.split(':');lStart(LESSONS[+n-1],LIT[id]);return}
   if(t.dataset.tplan){trStart(trPlan());return}
   if(t.dataset.tfrom){const s=FSTEPS.find(x=>x.key===t.dataset.tfrom);if(s)trStart(s.sounds,s.words);return}
   if(t.dataset.tsound){const s=SOUNDS.find(x=>x.id===t.dataset.tsound);if(s)trStart(s.items);return}
@@ -2280,7 +2587,7 @@ document.addEventListener('visibilitychange',()=>{
   if(document.hidden||$('#ov').classList.contains('open'))return;
   const id=(location.hash||'').slice(1);if(!id||id==='today')render();
 });
-window.addEventListener('hashchange',()=>{closeOv();infoLang=null;if(location.hash!=='#practicepick')pickCat=null;if(PR&&location.hash!=='#practicerun'&&!PR.over){PR=null}if(TR&&location.hash!=='#train'&&!TR.over){trHalt();TR=null}if(G&&!G.over&&GROUTE[G.k]!==(location.hash||'').slice(1)){gClear();G=null}pmSel.clear();pmView='front';render()});
+window.addEventListener('hashchange',()=>{closeOv();infoLang=null;if(location.hash!=='#practicepick')pickCat=null;if(PR&&location.hash!=='#practicerun'&&!PR.over){PR=null}if(TR&&location.hash!=='#train'&&!TR.over){trHalt();TR=null}if(LS&&location.hash!=='#lesrun'){lHalt();LS=null}if(G&&!G.over&&GROUTE[G.k]!==(location.hash||'').slice(1)){gClear();G=null}pmSel.clear();pmView='front';render()});
 loadPeople();
 render();
 try{localStorage.removeItem('elles.vk')}catch(e){} /* key of the removed PIN section */
