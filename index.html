@@ -397,6 +397,56 @@ html{--zm:1}html.sz1{--zm:1.15}html.sz2{--zm:1.32}
 .mthd h3{font-size:clamp(20px,5vw,24px);margin:18px 0 6px}.mthd p,.mthd li{font-size:clamp(17px,4.2vw,20px);line-height:1.45}.mthd ul{padding-left:20px}
 .mthd .ref{font-size:14px;color:var(--ink2);line-height:1.4}
 
+/* apraxia lessons */
+@media (min-width:700px){.spsteps.llist{grid-template-columns:1fr 1fr}}
+.lgrow{flex:1;min-width:0}.spstep.lnow{border:3px solid #a24bdb}
+.lbar{display:block;height:10px;border-radius:5px;background:rgba(120,125,145,.25);margin:6px 0 4px;overflow:hidden}.lbar i{display:block;height:100%;background:#1fa84a;border-radius:5px}
+.lstats{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-bottom:14px}.lstats div{padding:12px;border-radius:24px;background:var(--glass-b);border:1px solid var(--line);text-align:center}.lstats b{display:block;font-size:32px;font-weight:900}.lstats small{font-size:16px;font-weight:600;color:var(--ink2)}
+.lmarks{display:inline-flex;gap:5px;margin-top:6px}.lmarks i{width:16px;height:16px;border-radius:8px;border:2px solid #b9bdca;box-sizing:border-box}
+.lmarks i.ok{background:#1fa84a;border-color:#1fa84a}.lmarks i.mid{border-color:#e07800;background:linear-gradient(90deg,#e07800 50%,transparent 50%)}.lmarks i.no{border-color:#5b6478;border-width:4px}
+.lleg{display:flex;flex-wrap:wrap;align-items:center;gap:6px;margin:0 0 12px;font-size:17px;font-weight:700;color:var(--ink2)}.lleg .lmarks{margin:0 0 0 10px}
+.lphase{flex:1;text-align:center;font-size:18px;font-weight:800;color:var(--ink2)}.lsteps{display:flex;gap:6px;margin-top:5px}.lsteps i{flex:1;height:10px;border-radius:5px;background:#c9ccd6}.lsteps i.done{background:#1fa84a}.lsteps i.on{background:#ff8a00}
+.lpath{display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:6px;margin-bottom:10px;font-size:17px;font-weight:800;color:var(--ink2)}.lpath span{padding:5px 12px;border-radius:16px;background:var(--glass-b);border:2px solid transparent}.lpath span.done{border-color:#1fa84a}.lpath span.on{background:#c25a00;color:#fff}
+.prtxt.long{font-size:clamp(30px,8vw,48px)}
+.lyou{text-align:center;font-size:clamp(22px,5.6vw,28px);font-weight:900;margin:0 0 10px}.lyou i{display:inline-block;width:16px;height:16px;border-radius:8px;background:#e5352b;margin-left:10px}.lyou i[hidden]{display:none}
+.lrate{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;transition:opacity .2s}.lrate button{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;min-height:112px;padding:6px 4px;border-radius:30px;color:#fff;font-size:clamp(19px,5vw,26px);font-weight:850;box-shadow:var(--shadow)}
+.lrate svg{width:38px;height:38px}.lrate em{font-style:normal;font-size:50px;line-height:38px;height:38px}
+.lrate .ok{background:#17803a}.lrate .mid{background:#c25a00}.lrate .no{background:#5b6478}
+.lturn.wait .lrate{opacity:.3;pointer-events:none}
+.training #main{padding-bottom:110px}
+.lsum{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin:8px 0 16px}.lsum div{display:flex;flex-direction:column;align-items:center;gap:2px;padding:12px 4px;border-radius:24px;color:#fff}.lsum svg{width:30px;height:30px}.lsum em{font-style:normal;font-size:40px;line-height:30px;height:30px}.lsum b{font-size:40px;font-weight:900;line-height:1.1}.lsum small{font-size:17px;font-weight:700}
+.lsum .ok{background:#17803a}.lsum .mid{background:#c25a00}.lsum .no{background:#5b6478}
+.lchips{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;margin:0 0 14px}.lchips span{padding:8px 16px;border-radius:20px;background:var(--glass-b);border:1px solid var(--line);font-size:22px;font-weight:800}
+
+/* written instructions, mirror, series */
+/* the lessons have no bottom bar: nothing may cover the exercise. The top menu still leads to Praten */
+.lessons .dock{display:none}.lessons #main{padding-bottom:24px}html.lefty .lessons #main{margin-left:auto;margin-right:auto;padding-left:16px}
+.stiles.lwords{grid-template-columns:repeat(auto-fill,minmax(112px,1fr))}
+.lesrun .trtop{margin-right:94px}.lesrun #main{padding-bottom:24px}
+.lhead{display:flex;align-items:center;gap:14px;justify-content:center}.lhead .trmouth{width:auto;flex:none}.lhead .mouth,.lhead #fbig .mouth{width:104px;margin:0}
+.lcard{padding:14px 12px}
+.lhead h2{margin:0;font-size:clamp(22px,5.6vw,30px);line-height:1.15}.lhead h2 b{font-size:1.5em;color:#a24bdb}
+.lgcard{padding:16px}.lgsub{text-align:center;font-size:18px;font-weight:600;color:var(--ink2);margin:6px 0 10px}
+.lhow{margin:0;display:grid;gap:8px;text-align:left}.lhow div{display:grid;grid-template-columns:84px 1fr;gap:10px;align-items:baseline;padding:9px 12px;border-radius:16px;background:var(--glass-b)}
+.lhow dt{font-size:17px;font-weight:850}.lhow dd{margin:0;font-size:clamp(18px,4.6vw,22px);font-weight:600;line-height:1.3}
+.lhow .feel{background:rgba(76,217,100,.2)}.lhow .tip{background:rgba(255,149,0,.2)}
+.lstepsl{display:grid;gap:6px;margin-top:10px}.lstepsl .lstep{display:grid;grid-template-columns:26px 40px 1fr;gap:8px;align-items:center;text-align:left;padding:8px 10px;min-height:52px;border-radius:16px;background:var(--glass-b);border:2px solid transparent}
+.lstep i{font-style:normal;font-size:16px;font-weight:800;color:var(--ink2);text-align:center}.lstep b{font-size:24px;font-weight:900}.lstep span{font-size:clamp(17px,4.4vw,21px);font-weight:600;line-height:1.25}
+.lstep.on{border-color:#ff8a00!important;background:rgba(255,149,0,.22)!important}
+.lchipsb{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;margin-top:12px}.lchipsb .lstep{min-width:60px;min-height:52px;border-radius:18px;background:var(--glass-b);border:2px solid var(--line)}
+.lhint{margin:8px 0 0;font-size:16px;font-weight:600;color:var(--ink2)}
+.ltip{margin:10px 0 0;padding:10px 12px;border-radius:16px;background:rgba(255,149,0,.2);font-size:clamp(17px,4.4vw,21px);font-weight:600;line-height:1.3;text-align:left}.ltip b{font-weight:900}
+.lopen{margin-top:10px}.lopen h3{margin:0 0 8px;font-size:22px}.lopen .prbtn{width:100%;margin-top:10px;min-height:60px}
+.lsmall{margin-top:10px;grid-template-columns:none;grid-auto-flow:column;grid-auto-columns:1fr}.lsmall .prbtn{min-height:60px;font-size:clamp(16px,4.2vw,21px);gap:6px}.lsmall svg{width:24px;height:24px}
+.lmirb[aria-pressed=true]{background:#5b6478;color:#fff}
+#mirslot:empty{display:none}.lmir{display:block;width:min(100%,360px);aspect-ratio:16/10;object-fit:cover;transform:scaleX(-1);border-radius:22px;margin:10px auto;background:#222}
+.lfold{padding:0;margin-bottom:10px;overflow:hidden}.lfold summary{display:flex;align-items:center;gap:14px;min-height:72px;padding:10px 16px;cursor:pointer;list-style:none}.lfold summary::-webkit-details-marker{display:none}
+.lfold summary b{flex:none;min-width:48px;font-size:32px;font-weight:900}.lfold summary span{flex:1;font-size:clamp(17px,4.4vw,21px);font-weight:600;line-height:1.25}.lfold summary::after{content:'+';font-size:32px;font-weight:700;color:var(--ink2)}.lfold[open] summary::after{content:'−'}
+.lfold .lhow,.lfold .prbtns{margin:0 12px 12px}
+.lfold .prbtn,.lgcard+.prbtns .prbtn{min-height:64px;font-size:clamp(17px,4.4vw,22px)}
+.lser{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:0 0 14px}.lser span{display:flex;align-items:center;gap:12px;min-height:64px;padding:6px 16px;border-radius:22px;background:var(--glass-b);border:3px solid transparent;font-size:clamp(22px,6vw,30px);font-weight:850}.lser span b{min-width:34px;color:var(--ink2)}
+.lser span.on{border-color:#ff8a00;background:rgba(255,149,0,.25)}.lser span.done{border-color:#1fa84a}
+
 /* nav + launcher + games */
 .mainnav{display:none;width:100%;gap:6px}
 .has-nav .mainnav{display:flex}
@@ -440,18 +490,6 @@ html{--zm:1}html.sz1{--zm:1.15}html.sz2{--zm:1.32}
 .gph{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}.gph button{display:flex;flex-direction:column;align-items:center;gap:6px;padding:8px;border-radius:24px;background:var(--glass-b);border:1px solid var(--line);font-weight:800;font-size:17px}.gph img,.gph .av{width:100%;aspect-ratio:1;border-radius:18px;object-fit:cover;display:grid;place-items:center;color:#fff;font-size:44px;font-weight:900;background:linear-gradient(145deg,var(--c1),var(--c2))}
 .gtin{width:100%;height:60px;border-radius:30px;border:2px solid var(--line);background:var(--glass-b);padding:0 20px;font-size:22px;font-weight:700;margin:8px 0}
 .gtd{display:flex;align-items:center;gap:10px;padding:10px 14px;border-radius:22px;background:var(--glass-b);border:1px solid var(--line);margin-bottom:8px;font-size:clamp(19px,4.8vw,24px);font-weight:750}.gtd span{flex:1}.gtd button{width:48px;height:48px;border-radius:24px;display:grid;place-items:center;background:var(--glass);border:1px solid var(--line)}.gtd svg{width:24px;height:24px}
-/* Schrijven (write) */
-.wtx{display:block;width:100%;min-height:150px;border-radius:26px;border:2px solid var(--line);background:var(--glass-b);padding:16px 18px;font:inherit;font-size:clamp(24px,6vw,32px);font-weight:650;line-height:1.35;resize:vertical;margin:6px 0 12px;color:var(--ink)}
-.wacts{display:grid;grid-template-columns:minmax(0,1.6fr) minmax(0,1fr) minmax(0,1fr);gap:8px;margin-bottom:12px}.wacts .prbtn{min-height:68px;font-size:clamp(16px,4.2vw,24px);padding:6px 8px;gap:6px}.wacts .prbtn svg{width:24px;height:24px}
-.wnote{font-size:clamp(15px,3.8vw,18px);font-weight:650;color:var(--ink2);margin:4px 6px 10px}
-.wmirror{white-space:pre-wrap;word-break:break-word;padding:12px 14px;border-radius:24px;background:var(--glass-b);border:1px solid var(--line);font-size:clamp(24px,6vw,30px);font-weight:650;line-height:2.05}
-.ww{display:inline;padding:2px 8px;border-radius:14px;border:2px solid transparent;font:inherit;color:inherit;background:none}
-.ww.unk{background:rgba(255,179,64,.32);border-color:#ff8a00}.ww.foreign{background:rgba(77,171,255,.25);border-color:#0a6cff}
-.ww.sel{box-shadow:0 0 0 4px #12a89a}
-.wpanel{margin-top:14px}.wq{text-align:center;font-size:clamp(22px,5.6vw,28px);font-weight:850;margin:8px 0}
-.wc{display:flex;gap:8px;margin-bottom:10px}.wcb{flex:1;min-height:72px;border-radius:36px;font-size:clamp(26px,7vw,34px);font-weight:900;color:#fff;background:linear-gradient(145deg,#40d6c8,#12a89a);box-shadow:var(--shadow)}
-.wch{width:76px;flex:none;border-radius:38px;background:var(--glass-b);border:1px solid var(--line);display:grid;place-items:center}.wch svg{width:32px;height:32px}
-.wmore{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:6px}.wmore .prbtn{min-height:64px;font-size:clamp(17px,4.4vw,22px)}
 
 .qlist{display:grid;gap:12px}
 .qrow{display:flex;flex-direction:column;align-items:flex-start;gap:10px;text-align:left;width:100%;padding:16px 18px;border-radius:28px;background:var(--glass-b);border:1px solid var(--line);box-shadow:var(--shadow);border-left:10px solid var(--c2)}
@@ -484,8 +522,6 @@ html{--zm:1}html.sz1{--zm:1.15}html.sz2{--zm:1.32}
 <main id="main"></main>
 <div class="dock"><div class="dock-in" id="dock"></div></div>
 <div class="ov" id="ov" role="dialog" aria-modal="true"></div>
-<script src="lexicon.js"></script>
-<script src="decode.js"></script>
 
 <script>
 'use strict';
@@ -536,7 +572,7 @@ const UI={
   prListen:T('Luister','Listen','Escuchar'), prSlow:T('Langzaam','Slow','Despacio'), prYou:T('Nu jij','Now you','Ahora tú'),
   prMine:T('Luister naar mij','Hear myself','Escucharme'), prOk:T('Gelukt','Got it','Lo logré'), prAgain:T('Nog een keer','Again','Otra vez'),
   prNext:T('Volgende','Next','Siguiente'), prFull:T('Hele zin','Whole phrase','Frase entera'), prEnd:T('Stoppen','Stop','Terminar'),
-  prGreat:T('Goed gedaan!','Well done!','¡Muy bien!'),
+  prGreat:T('Goed gedaan, Elles!','Well done, Elles!','¡Muy bien, Elles!'),
   prRest:T('Genoeg voor nu. Even rusten en iets drinken.','Enough for now. Take a rest and a drink.','Suficiente por ahora. Descansa y bebe algo.'),
   prDone:T('zinnen geoefend','phrases practised','frases practicadas'),
   prRec:T('Neem mijn stem op','Record my voice','Grabar mi voz'), prRecD:T('Je hoort jezelf terug. De opname blijft alleen op de iPad.','You hear yourself back. The recording stays on this iPad only.','Te escuchas después. La grabación se queda solo en este iPad.'),
@@ -547,7 +583,7 @@ const UI={
   prMicDenied:T('Microfoon niet toegestaan. Zet hem aan in de instellingen van het apparaat.','Microphone not allowed. Turn it on in the device settings.','Micrófono no permitido. Actívalo en los ajustes del dispositivo.'),
   prRecFail:T('Opnemen lukte niet.','Recording did not work.','No se pudo grabar.'), prRecEmpty:T('De opname was leeg.','The recording was empty.','La grabación estaba vacía.'),
   prPlayFail:T('Afspelen lukte niet.','Playback did not work.','No se pudo reproducir.'),
-  prPraise:[T('Goed zo!','Good!','¡Bien!'),T('Mooi!','Nice!','¡Genial!'),T('Super!','Great!','¡Estupendo!'),T('Zo kan het!','That is it!','¡Así es!')],
+  prPraise:[T('Goed zo, Elles!','Good, Elles!','¡Bien, Elles!'),T('Mooi, Elles!','Nice, Elles!','¡Genial, Elles!'),T('Super!','Great!','¡Estupendo!'),T('Zo kan het!','That is it!','¡Así es!')],
   modeTalk:T('Praten','Talk','Hablar'), modeSpeech:T('Spraak','Speech','Habla'),
   spTitle:T('Spraaktraining','Speech training','Entrenamiento del habla'),
   spToday:T('Vandaag oefenen','Practise today','Practicar hoy'), spTodayD:T('6 korte oefeningen, 5 tot 10 minuten','6 short exercises, 5 to 10 minutes','6 ejercicios cortos, 5 a 10 minutos'),
@@ -669,7 +705,6 @@ const I={
   poop:'<path d="M12 3c1.500 1 2 2.500 1 4"/><path d="M8 7h8c1.500 0 2.500 1 2.500 2.500S17.500 12 16 12H8c-1.500 0-2.500-1-2.500-2.500S6.500 7 8 7z"/><path d="M5.500 12h13c1.500 0 2.500 1.200 2.500 3s-1 3-2.500 3h-13C4 18 3 16.800 3 15s1-3 2.500-3z"/><path d="M3 21h18"/>',
   lock:'<rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/>',
   chevron:'<path d="M15 5l-7 7 7 7"/>',
-  pencil:'<path d="M4 20l1-5L16 4l4 4L9 19z"/><path d="M14 6l4 4"/>',
   speaker:'<path d="M4 9h4l5-4v14l-5-4H4z"/><path d="M16 9a4 4 0 0 1 0 6M18.500 6.500a8 8 0 0 1 0 11"/>',
   x:'<path d="M6 6l12 12M18 6L6 18"/>',
 };
@@ -1560,6 +1595,9 @@ function mouthDraw(v){
   if(air>.02)o+=`<path d="M${cx+W+4} 35 q7 -5 15 -3 M${cx+W+6} 45 h18 M${cx+W+4} 55 q7 5 15 3" stroke="#5aa9e6" stroke-width="4" fill="none" stroke-linecap="round" opacity="${f(air)}"/>`;
   return o;
 }
+/* h has no shape of its own: it looks like the vowel after it, plus air */
+Object.keys(MSH).filter(k=>['open','wide','ee','oe','round'].includes(k)).forEach(k=>{MSH['air-'+k]=[...MSH[k].slice(0,8),1]});
+const airFix=a=>a.map((k,i)=>k==='breath'&&MSH['air-'+a[i+1]]?'air-'+a[i+1]:k);
 const mouthSvg=k=>`<svg class="mouth" viewBox="0 0 120 90" data-m="${k}" aria-hidden="true">${mouthDraw(MSH[k]||MSH.rest)}</svg>`;
 /* move the big mouth smoothly to another position */
 let mouthNow=MSH.rest,mouthRun=0;
@@ -1587,11 +1625,11 @@ function spellShapes(text){
       [].concat(g[1]).forEach(k=>{if(out[out.length-1]!==k)out.push(k)});i+=g[0].length;
     }
   });
-  return out.length?out:['rest'];
+  return out.length?airFix(out):['rest'];
 }
 /* what the big mouth shows for an exercise: a list of {m: position, cue: words under it} */
 function itemSeq(it){
-  if(it.type==='f')return it.fr.map(f=>({m:f[0],cue:pick(f[2],lang)}));
+  if(it.type==='f'){const m=airFix(it.fr.map(f=>f[0]));return it.fr.map((f,i)=>({m:m[i],cue:pick(f[2],lang)}))}
   const cue=it.type==='s'?pick(it.snd.cue,lang):(it.gloss&&lang!=='nl'?pick(it.gloss,lang):'');
   return spellShapes(it.text).map(m=>({m,cue}));
 }
@@ -1648,6 +1686,7 @@ function speechHTML(){
   const dd=[];for(let i=6;i>=0;i--){const d=new Date();d.setDate(d.getDate()-i);dd.push(`<i class="${days[tdayKey(d)]?'on':''}">${d.getDate()}</i>`)}
   h+=`<div class="disc" style="text-align:center">${pick(UI.spWeek,l)}</div><div class="sdays">${dd.join('')}</div>`;
   h+=`<div class="spsteps">
+   <button class="spstep lnow" data-go="lessen"><span class="chip" style="${grad(COL.purple)}">${ico('star')}</span><span><b>${lt('title')}</b><small>${lt('sub')}</small><small>${lt('lesson')} ${lNext().n}: ${pick(lNext().title,l)}</small></span></button>
    <button class="spstep" data-go="tfrom"><span class="chip" style="${grad(COL.teal)}">★</span><span><b>${pick(UI.spFrom,l)}</b><small>${pick(UI.spFromD,l)}</small><small>${FITEMS.filter(x=>tdone(x.id)).length}/${FITEMS.length} ${pick(UI.spMastered,l)}</small></span></button>
    <button class="spstep" data-go="tsounds"><span class="chip" style="${grad(COL.pink)}">1</span><span><b>${pick(UI.spStep1,l)}</b><small>${pick(UI.spStep1D,l)}</small><small>${sm}/${SITEMS.length} ${pick(UI.spMastered,l)}</small></span></button>
    <button class="spstep" data-go="twords"><span class="chip" style="${grad(COL.orange)}">2</span><span><b>${pick(UI.spStep2,l)}</b><small>${pick(UI.spStep2D,l)}</small><small>${wm}/${WITEMS.length} ${pick(UI.spMastered,l)}</small></span></button>
@@ -1769,6 +1808,412 @@ function trPlan(){
   if(items.length<6)items.push(...[...sU,...wU].filter(x=>!items.includes(x)).slice(0,6-items.length));
   return items;
 }
+/* ---------- Apraxielessen: numbered lessons for practising alone. Every lesson opens with the vowels Elles can say,
+   then climbs small ladders from syllable to word to phrase. She rates each try herself: gelukt, bijna or nog niet. ---------- */
+Object.assign(FSH,{
+  a:['open','a',T('Mond open, kort','Mouth open, short','Boca abierta, corto')],
+  n:['tip','n',T('Tongpunt achter je boventanden en zoem','Tongue tip behind your top teeth and hum','Punta de la lengua tras los dientes y zumba')],
+  t:['tip','t',T('Tongpunt achter je boventanden, dan een tikje','Tongue tip behind your top teeth, then a tap','Punta de la lengua tras los dientes, un toque')],
+  '-':['rest','',T('','','')],
+});
+/* [text, mouth positions, meaning in English and Spanish]; without a meaning it is a sound, with one it is a word or phrase */
+const LDEF=[
+ [T('Klinkers','Vowels','Vocales'),['aa oo ie','oe ie aa'],[
+   [['aa','aa'],['aa ie','aa ie'],['ie aa','ie aa'],['ja','ie aa','yes','sí']],
+   [['oo','oo'],['oo aa','oo aa'],['oh','oo','oh','oh'],['oh ja','oo - ie aa','oh yes','ah, sí']],
+   [['oe','oe'],['oe ie','oe ie'],['oei','oe ie','oops','uy']]]],
+ [T('Lucht: h','Air: h','Aire: h'),['haa hoo hie'],[
+   [['hoo','h oo'],['hoi','h oo ie','hi','hola'],['hoi hoi','h oo ie - h oo ie','hi hi','hola, hola']],
+   [['haa','h aa'],['haai','h aa ie','shark','tiburón']],
+   [['hoe','h oe','how','cómo'],['joehoe','ie oe h oe','yoo-hoo','yuju']],
+   [['hei','h ee ie'],['hij','h ee ie','he','él'],['ja, hij','ie aa - h ee ie','yes, him','sí, él']]]],
+ [T('Lippen: m','Lips: m','Labios: m'),['maa moo mie'],[
+   [['maa','m aa'],['mama','m aa m aa','mum','mamá'],['hoi mama','h oo ie - m aa m aa','hi mum','hola, mamá']],
+   [['moo','m oo'],['mooi','m oo ie','beautiful','bonito'],['oh, mooi','oo - m oo ie','oh, beautiful','oh, qué bonito']],
+   [['oe','oe'],['moe','m oe','tired','cansada'],['ja, moe','ie aa - m oe','yes, tired','sí, cansada']],
+   [['mie','m ie'],['mee','m ee','along','conmigo'],['mama mee','m aa m aa - m ee','mum too','mamá también']]]],
+ [T('Lippen: p','Lips: p','Labios: p'),['paa poo pie'],[
+   [['paa','p aa'],['papa','p aa p aa','dad','papá'],['hoi papa','h oo ie - p aa p aa','hi dad','hola, papá']],
+   [['oo paa','oo p aa'],['opa','oo p aa','grandpa','abuelo'],['hoi opa','h oo ie - oo p aa','hi grandpa','hola, abuelo']],
+   [['paa','p aa'],['pap','p a p','porridge','papilla'],['ja, pap','ie aa - p a p','yes, porridge','sí, papilla']],
+   [['hoo','h oo'],['hoop','h oo p','hope','esperanza']]]],
+ [T('Wisselen: m en p','Switching: m and p','Cambiar: m y p'),['maa paa','moo poo'],[
+   [['maa paa','m aa p aa'],['mama, papa','m aa m aa - p aa p aa','mum, dad','mamá, papá'],['hoi mama, hoi papa','h oo ie - m aa m aa - h oo ie - p aa p aa','hi mum, hi dad','hola, mamá; hola, papá']],
+   [['oo maa','oo m aa'],['oma','oo m aa','grandma','abuela'],['oma, opa','oo m aa - oo p aa','grandma, grandpa','abuela, abuelo']],
+   [['moe poe','m oe p oe'],['moe','m oe','tired','cansada'],['papa moe','p aa p aa - m oe','dad tired','papá cansado']],
+   [['moo','m oo'],['mooi','m oo ie','beautiful','bonito'],['mooi, papa','m oo ie - p aa p aa','beautiful, dad','bonito, papá']]]],
+ [T('Tongpunt: n en t','Tongue tip: n and t','Punta de la lengua: n y t'),['naa noo nie','taa too tie'],[
+   [['nie','n ie'],['nee','n ee','no','no'],['nee, papa','n ee - p aa p aa','no, dad','no, papá']],
+   [['tie','t ie'],['thee','t ee','tea','té'],['ja, thee','ie aa - t ee','yes, tea','sí, té']],
+   [['naa','n aa'],['naam','n aa m','name','nombre'],['mijn naam','m ee ie n - n aa m','my name','mi nombre']],
+   [['pei','p ee ie'],['pijn','p ee ie n','pain','dolor'],['ja, pijn','ie aa - p ee ie n','yes, pain','sí, dolor']],
+   [['nie','n ie'],['niet','n ie t','not','no'],['niet moe','n ie t - m oe','not tired','no cansada']],
+   [['moe','m oe','tired','cansada'],['moet','m oe t','must','debe'],['hij moet mee','h ee ie - m oe t - m ee','he must come along','él tiene que venir']]]],
+];
+const LVOW=new Set(['aa','a','ie','oo','oe','ee']),LIT={};
+/* the same word in two lessons is one item, so its progress is shared */
+function lItem(label,seq,en,es){
+  const id=(en?'w-':'k-')+label.replace(/[^a-z]+/g,'_');
+  return LIT[id]||(LIT[id]={id,type:'f',word:!!en,label,text:label,keys:seq.split(' '),fr:seq.split(' ').map(k=>FSH[k]),gloss:en?T(label,en,es):null});
+}
+const lVow=s=>lItem(s,s.replace(/h(?=aa|oo|ie)/g,'h ').replace(/([mpnt])(?=aa|oo|ie)/g,'$1 '));
+const LESSONS=LDEF.map(([title,bridge,ladders],i)=>{
+  const L=ladders.map(r=>r.map(x=>lItem(...x)));
+  return {n:i+1,id:'les'+(i+1),title,bridge:bridge.map(lVow),ladders:L,words:[...new Set(L.flat().filter(x=>x.word))]}});
+/* extra: keep the consonants, change only the vowel */
+const VDEF=[
+   [['haa hie','h aa h ie'],['haa hie hoe hoo','h aa h ie h oe h oo'],['hoe, hoi, haai','h oe - h oo ie - h aa ie','how, hi, shark','cómo, hola, tiburón'],['hoep, hoop','h oe p - h oo p','hoop, hope','aro, esperanza']],
+   [['maa mie','m aa m ie'],['maa mie moe moo','m aa m ie m oe m oo'],['ma, mee, moe','m aa - m ee - m oe','mum, along, tired','mamá, conmigo, cansada'],['maat, moet, moot','m aa t - m oe t - m oo t','size, must, slice','talla, debe, rodaja']],
+   [['paa pie','p aa p ie'],['paa pie poe poo','p aa p ie p oe p oo'],['Piet, poot','p ie t - p oo t','Pete, paw','Pedro, pata']],
+   [['naa nie','n aa n ie'],['naa nie noe noo','n aa n ie n oe n oo'],['nee, niet, noot','n ee - n ie t - n oo t','no, not, nut','no, no, nuez']],
+   [['taa tie','t aa t ie'],['taa tie toe too','t aa t ie t oe t oo'],['tien, toen, toon','t ie n - t oe n - t oo n','ten, then, tone','diez, entonces, tono']]];
+const LX=(L=>({n:0,id:'lesklinker',title:T('Verander de klinker','Change the vowel','Cambia la vocal'),snds:[],bridge:[lVow('aa ie oe oo')],ladders:L,words:L.flat().filter(x=>x.word)}))(VDEF.map(r=>r.map(x=>lItem(...x))));
+const LSND={1:['aa','oo','oe','ie'],2:['h'],3:['m'],4:['p'],5:['m','p'],6:['n','t']};
+LESSONS.forEach(x=>{x.snds=LSND[x.n]});
+const lById=n=>n?LESSONS[n-1]:LX;
+const LWARM=['aa aa aa','aa oo ie','oe ie aa'].map(lVow);
+/* only the vowels of a word: the safe place to go back to */
+function lBack(it){
+  const v=it.keys.filter(k=>LVOW.has(k)).map(k=>k==='a'?'aa':k).filter((k,i,a)=>k!==a[i-1]).slice(0,3).join(' ');
+  return lItem(v.replace(/ee ie/g,'ei'),v);
+}
+
+/* log per item: h = last tries [rating 0-2, how], how: m after the voice, s alone, c alone before any warm-up; d = days it worked without the voice; t = last time */
+const llog=()=>ls.get('elles.leslog',{});
+const lgood=id=>((llog()[id]||{}).d||[]).length>=2;
+const lcold=id=>((llog()[id]||{}).h||[]).filter(x=>x[1]==='c').slice(-1).some(x=>x[0]===2);
+function lmark(id,r,how){
+  const L=llog(),o=L[id]||{h:[],d:[],t:0},day=tdayKey();
+  o.h=o.h.concat([[r,how]]).slice(-12);o.t=Date.now();
+  if(r===2&&how!=='m'&&!o.d.includes(day))o.d=o.d.concat(day).slice(-5);
+  if(o.h.length>1&&o.h.slice(-2).every(x=>x[0]===0))o.d=[]; /* slipped away: practise it again */
+  L[id]=o;ls.set('elles.leslog',L);
+}
+const lDone=les=>les.words.filter(w=>lgood(w.id)).length;
+const lReady=les=>lDone(les)>=.8*les.words.length;
+/* keep going with the last lesson until about 80% works, then suggest the next one */
+function lNext(){
+  const last=LESSONS.find(x=>x.n===ls.get('elles.lesnow',1))||LESSONS[0];
+  return lReady(last)?LESSONS.slice(last.n).find(x=>!lReady(x))||LESSONS.find(x=>!lReady(x))||last:last;
+}
+
+/* how to make each sound, in words. s = one line during practice; the rest is the full explanation.
+   lips, jaw, tongue, air, voice, feel, tip (when it does not work yet); ex = what the voice says as an example */
+const HOWT={lips:T('Lippen','Lips','Labios'),jaw:T('Kaak','Jaw','Mandíbula'),tongue:T('Tong','Tongue','Lengua'),air:T('Lucht','Air','Aire'),voice:T('Stem','Voice','Voz'),feel:T('Voel het','Feel it','Siéntelo'),tip:T('Lukt het niet?','Not working yet?','¿Aún no sale?')};
+const VON=T('Stem aan. Houd de klank 2 tellen vast.','Voice on. Hold the sound for 2 counts.','Voz encendida. Mantén el sonido 2 tiempos.');
+const HOW={
+ aa:{ex:'aa',s:T('Kaak ver omlaag. Tong plat en laag.','Jaw far down. Tongue flat and low.','Mandíbula muy abajo. Lengua plana y baja.'),
+  lips:T('Open en ontspannen. Niet breed, niet rond.','Open and relaxed. Not wide, not round.','Abiertos y relajados. Ni anchos ni redondos.'),jaw:T('Laat je kaak ver zakken.','Let your jaw drop far.','Deja caer mucho la mandíbula.'),tongue:T('Plat en laag in je mond. De punt rust achter je ondertanden.','Flat and low in your mouth. The tip rests behind your bottom teeth.','Plana y baja. La punta descansa tras los dientes de abajo.'),air:T('Stroomt vrij door je mond naar buiten.','Flows freely out through your mouth.','Sale libre por la boca.'),voice:VON,feel:T('Hand onder je kin: je kaak zakt.','Hand under your chin: your jaw drops.','Mano bajo la barbilla: la mandíbula baja.'),tip:T('Gaap eerst. Maak op het einde van de gaap geluid: aa.','Yawn first. At the end of the yawn, add sound: aa.','Bosteza primero. Al final del bostezo, añade sonido: aa.')},
+ ie:{ex:'ie',s:T('Lippen iets breed. Tong hoog, voor in je mond.','Lips slightly wide. Tongue high at the front.','Labios algo anchos. Lengua alta, delante.'),
+  lips:T('Trek je mondhoeken iets uit elkaar, als een kleine glimlach.','Pull the corners slightly apart, like a small smile.','Separa un poco las comisuras, como una sonrisa pequeña.'),jaw:T('Bijna dicht. Een klein spleetje tussen je tanden.','Almost closed. A small gap between your teeth.','Casi cerrada. Un huequito entre los dientes.'),tongue:T('Hoog, voor in je mond. De punt rust achter je ondertanden.','High, at the front of your mouth. The tip rests behind your bottom teeth.','Alta, delante en la boca. La punta tras los dientes de abajo.'),air:T('Stroomt door je mond, over je tong.','Flows through your mouth, over your tongue.','Sale por la boca, por encima de la lengua.'),voice:VON,feel:T('Vingers op je mondhoeken: ze gaan opzij.','Fingers on the corners of your mouth: they move sideways.','Dedos en las comisuras: van hacia los lados.'),tip:T('Glimlach eerst. Zet je tanden bijna op elkaar en maak dan geluid.','Smile first. Bring your teeth almost together, then add sound.','Sonríe primero. Junta casi los dientes y añade sonido.')},
+ oo:{ex:'oo',s:T('Lippen rond en naar voren. Kaak half open.','Lips round and forward. Jaw half open.','Labios redondos y adelante. Mandíbula medio abierta.'),
+  lips:T('Maak een rondje en duw je lippen naar voren.','Make a circle and push your lips forward.','Haz un círculo y lleva los labios hacia delante.'),jaw:T('Half open. Minder ver dan bij aa.','Half open. Less than for aa.','Medio abierta. Menos que en aa.'),tongue:T('Trek je tong iets naar achteren.','Pull your tongue back a little.','Lleva la lengua un poco hacia atrás.'),air:T('Stroomt door het rondje van je lippen.','Flows through the circle of your lips.','Sale por el círculo de los labios.'),voice:VON,feel:T('Vinger voor je lippen: je lippen komen naar je vinger toe.','Finger in front of your lips: they move towards it.','Dedo delante de los labios: se acercan al dedo.'),tip:T('Duw met duim en vinger je mondhoeken zacht naar voren.','Gently push the corners of your mouth forward with thumb and finger.','Empuja suave las comisuras hacia delante con pulgar e índice.')},
+ oe:{ex:'oe',s:T('Lippen rond, klein gaatje. Kaak bijna dicht.','Lips round, small hole. Jaw almost closed.','Labios redondos, agujero pequeño. Mandíbula casi cerrada.'),
+  lips:T('Rond en ver naar voren, met een klein gaatje. Alsof je een kus geeft.','Round and far forward, with a small hole. As if giving a kiss.','Redondos y muy adelante, con un agujero pequeño. Como al dar un beso.'),jaw:T('Bijna dicht.','Almost closed.','Casi cerrada.'),tongue:T('Naar achteren en hoog, achter in je mond.','Back and high, at the back of your mouth.','Hacia atrás y alta, al fondo de la boca.'),air:T('Stroomt door het kleine gaatje.','Flows through the small hole.','Sale por el agujero pequeño.'),voice:VON,feel:T('Vinger voor je lippen: je voelt een beetje warme lucht.','Finger in front of your lips: you feel a little warm air.','Dedo delante de los labios: notas un poco de aire cálido.'),tip:T('Doe alsof je een kaars uitblaast. Houd je lippen zo en maak geluid.','Pretend to blow out a candle. Keep your lips like that and add sound.','Haz como si soplaras una vela. Deja así los labios y añade sonido.')},
+ ee:{ex:'ee',s:T('Lippen iets breed. Kaak iets verder open dan bij ie.','Lips slightly wide. Jaw a bit more open than for ie.','Labios algo anchos. Mandíbula algo más abierta que en ie.'),
+  lips:T('Iets breed, bijna zoals bij ie.','Slightly wide, almost like ie.','Algo anchos, casi como en ie.'),jaw:T('Iets verder open dan bij ie.','A little more open than for ie.','Un poco más abierta que en ie.'),tongue:T('Voor in je mond, iets lager dan bij ie.','At the front, a little lower than for ie.','Delante, un poco más baja que en ie.'),air:T('Stroomt vrij door je mond.','Flows freely through your mouth.','Sale libre por la boca.'),voice:VON,feel:T('Hand onder je kin: je kaak zakt een klein beetje.','Hand under your chin: your jaw drops a little.','Mano bajo la barbilla: la mandíbula baja un poco.'),tip:T('Begin met ie. Laat je kaak een klein stukje zakken: ie, ee.','Start with ie. Let your jaw drop a little: ie, ee.','Empieza con ie. Baja un poco la mandíbula: ie, ee.')},
+ a:{ex:'pap',s:T('Mond open. Maak de klank kort.','Mouth open. Keep the sound short.','Boca abierta. Sonido corto.'),
+  lips:T('Open en ontspannen.','Open and relaxed.','Abiertos y relajados.'),jaw:T('Omlaag, iets minder ver dan bij aa.','Down, a little less than for aa.','Abajo, un poco menos que en aa.'),tongue:T('Laag, iets naar achteren.','Low, slightly back.','Baja, un poco atrás.'),air:T('Kort door je mond.','Briefly through your mouth.','Breve, por la boca.'),voice:T('Stem aan, maar kort: 1 tel.','Voice on, but short: 1 count.','Voz encendida, pero corta: 1 tiempo.'),feel:T('Hand onder je kin: je kaak gaat kort omlaag.','Hand under your chin: your jaw drops briefly.','Mano bajo la barbilla: la mandíbula baja un momento.'),tip:T('Zeg eerst een lange aa. Maak hem dan steeds korter.','Say a long aa first. Then make it shorter and shorter.','Di primero una aa larga. Luego hazla cada vez más corta.')},
+ h:{ex:'haa',s:T('Zet je mond klaar voor de volgende klank. Adem zacht uit.','Get your mouth ready for the next sound. Breathe out softly.','Prepara la boca para el sonido siguiente. Suelta aire suave.'),
+  lips:T('Al klaar voor de klank die volgt. Bij hoo rond, bij hie breed.','Already set for the next sound. Round for hoo, wide for hie.','Ya listos para el sonido siguiente. Redondos en hoo, anchos en hie.'),jaw:T('Ook al klaar voor de klank die volgt.','Also set for the next sound.','También lista para el sonido siguiente.'),tongue:T('Doet niets. Laat hem ontspannen liggen.','Does nothing. Let it lie relaxed.','No hace nada. Déjala relajada.'),air:T('Adem zacht uit door je mond, alsof je een spiegel laat beslaan.','Breathe out softly through your mouth, as if fogging a mirror.','Suelta aire suave por la boca, como para empañar un espejo.'),voice:T('Eerst alleen lucht. Daarna je stem aan.','Air first. Then switch your voice on.','Primero solo aire. Luego enciende la voz.'),feel:T('Hand voor je mond: je voelt warme lucht.','Hand in front of your mouth: you feel warm air.','Mano delante de la boca: notas aire cálido.'),tip:T('Zucht diep. Laat de zucht rustig overgaan in de klank.','Sigh deeply. Let the sigh slowly turn into the sound.','Suspira hondo. Deja que el suspiro se convierta en sonido.')},
+ m:{ex:'maa',s:T('Lippen dicht. Zoem door je neus.','Lips closed. Hum through your nose.','Labios cerrados. Zumba por la nariz.'),
+  lips:T('Zacht op elkaar. Niet persen. Pas open bij de volgende klank.','Softly together. Do not press. Open only for the next sound.','Juntos con suavidad. Sin apretar. Ábrelos solo para el sonido siguiente.'),jaw:T('Ontspannen. Je tanden raken elkaar niet.','Relaxed. Your teeth do not touch.','Relajada. Los dientes no se tocan.'),tongue:T('Ligt ontspannen in je mond.','Lies relaxed in your mouth.','Descansa relajada en la boca.'),air:T('Gaat door je neus, niet door je mond.','Goes through your nose, not your mouth.','Sale por la nariz, no por la boca.'),voice:T('Stem aan. Zoem 2 tellen: mmm.','Voice on. Hum for 2 counts: mmm.','Voz encendida. Zumba 2 tiempos: mmm.'),feel:T('Vinger naast je neus: je voelt het trillen.','Finger beside your nose: you feel it buzz.','Dedo junto a la nariz: notas la vibración.'),tip:T('Wordt het een p of b? Houd je lippen langer dicht en blijf zoemen. Doe je mond dan langzaam open.','Does it become p or b? Keep your lips closed longer and keep humming. Then open slowly.','¿Sale p o b? Mantén los labios cerrados más tiempo y sigue zumbando. Luego abre despacio.')},
+ p:{ex:'paa',s:T('Lippen stevig dicht. Laat los met een klein plofje.','Lips firmly closed. Release with a small pop.','Labios bien cerrados. Suelta con un pequeño golpe.'),
+  lips:T('Stevig op elkaar. Dan in één keer open.','Firmly together. Then open in one go.','Bien juntos. Luego ábrelos de golpe.'),jaw:T('Bijna dicht. Gaat open met je lippen.','Almost closed. Opens with your lips.','Casi cerrada. Se abre con los labios.'),tongue:T('Doet niets. Laat hem ontspannen liggen.','Does nothing. Let it lie relaxed.','No hace nada. Déjala relajada.'),air:T('Wacht even achter je lippen. Komt eruit met een klein plofje.','Waits behind your lips. Comes out with a small pop.','Espera tras los labios. Sale con un pequeño golpe.'),voice:T('Bij p is je stem uit. Hij gaat aan bij de volgende klank.','Voice off for p. It switches on for the next sound.','Voz apagada en la p. Se enciende con el sonido siguiente.'),feel:T('Hand voor je mond: je voelt een klein pufje lucht.','Hand in front of your mouth: you feel a small puff of air.','Mano delante de la boca: notas un soplito.'),tip:T('Wordt het een m? Knijp je neus even dicht. Dan moet de lucht door je mond.','Does it become m? Pinch your nose briefly. Then the air must go through your mouth.','¿Sale m? Tápate la nariz un momento. Así el aire sale por la boca.')},
+ n:{ex:'naa',s:T('Tongpunt achter je boventanden. Zoem door je neus.','Tongue tip behind your top teeth. Hum through your nose.','Punta de la lengua tras los dientes de arriba. Zumba por la nariz.'),
+  lips:T('Een beetje open. Ze raken elkaar niet.','Slightly open. They do not touch.','Un poco abiertos. No se tocan.'),jaw:T('Een klein stukje open.','Open a little.','Un poco abierta.'),tongue:T('Druk de punt tegen het randje achter je boventanden. Houd hem daar.','Press the tip against the ridge behind your top teeth. Keep it there.','Apoya la punta en el borde tras los dientes de arriba. Mantenla ahí.'),air:T('Gaat door je neus, niet door je mond.','Goes through your nose, not your mouth.','Sale por la nariz, no por la boca.'),voice:T('Stem aan. Zoem 2 tellen: nnn.','Voice on. Hum for 2 counts: nnn.','Voz encendida. Zumba 2 tiempos: nnn.'),feel:T('Vinger naast je neus: je voelt het trillen.','Finger beside your nose: you feel it buzz.','Dedo junto a la nariz: notas la vibración.'),tip:T('Wordt het een m? Dan zijn je lippen dicht. Houd ze open en kijk in de spiegel.','Does it become m? Then your lips are closed. Keep them open and check in the mirror.','¿Sale m? Entonces tienes los labios cerrados. Mantenlos abiertos y mira en el espejo.')},
+ t:{ex:'taa',s:T('Tongpunt achter je boventanden. Laat los met een kort tikje.','Tongue tip behind your top teeth. Release with a short tap.','Punta de la lengua tras los dientes de arriba. Suelta con un toque corto.'),
+  lips:T('Een beetje open. Ze raken elkaar niet.','Slightly open. They do not touch.','Un poco abiertos. No se tocan.'),jaw:T('Bijna dicht.','Almost closed.','Casi cerrada.'),tongue:T('Druk de punt tegen het randje achter je boventanden. Laat dan snel los.','Press the tip against the ridge behind your top teeth. Then let go quickly.','Apoya la punta en el borde tras los dientes de arriba. Luego suelta rápido.'),air:T('Wacht even achter je tong. Komt eruit met een kort tikje.','Waits behind your tongue. Comes out with a short tap.','Espera tras la lengua. Sale con un toque corto.'),voice:T('Bij t is je stem uit. Hij gaat aan bij de volgende klank.','Voice off for t. It switches on for the next sound.','Voz apagada en la t. Se enciende con el sonido siguiente.'),feel:T('Hand voor je mond: je voelt een klein pufje lucht.','Hand in front of your mouth: you feel a small puff of air.','Mano delante de la boca: notas un soplito.'),tip:T('Wordt het een n? Knijp je neus even dicht en laat je tong sneller los.','Does it become n? Pinch your nose briefly and let your tongue go faster.','¿Sale n? Tápate la nariz un momento y suelta la lengua más rápido.')},
+};
+const HROWS=['lips','jaw','tongue','air','voice','feel','tip'];
+const howRows=k=>`<dl class="lhow">${HROWS.map(r=>`<div class="${r}"><dt>${pick(HOWT[r],lang)}</dt><dd>${pick(HOW[k][r],lang)}</dd></div>`).join('')}</dl>`;
+const howBtns=k=>`<div class="prbtns"><button class="prbtn" data-lex="${k}">${ico('speaker')}<span>${lt('hear')}: ${HOW[k].ex}</span></button><button class="prbtn" data-lsay="${k}">${ico('book')}<span>${lt('read')}</span></button></div>`;
+const howFold=k=>`<details class="card lfold"><summary><b>${k}</b><span>${pick(HOW[k].s,lang)}</span></summary>${howRows(k)}${howBtns(k)}</details>`;
+const howSay=k=>speak(HROWS.map(r=>pick(HOWT[r],lang)+': '+pick(HOW[k][r],lang)).join(' '),lang,.85);
+function lguideHTML(){
+  return pageTitle('book',COL.purple,lt('guide'))+`<p class="disc">${lt('guideD')}</p>${mirBtn()}<div id="mirslot"></div><div class="sgrp">${lt('vowels')}</div>${['aa','ie','oo','oe','ee','a'].map(howFold).join('')}<div class="sgrp">${lt('conso')}</div>${['h','m','p','n','t'].map(howFold).join('')}<p class="disc">${lt('guideT')}</p>`;
+}
+
+/* ----- mirror: the front camera next to the exercise. Only on after a tap, never stored ----- */
+let MIR=null,mirAsk=0;
+const mirBtn=()=>`<button class="prbtn lmirb" data-mir="1" aria-pressed="${!!MIR}">${ico('person')}<span>${lt(MIR?'mirOff':'mirOn')}</span></button>`;
+function mirOff(){mirAsk++;if(MIR){MIR.srcObject.getTracks().forEach(t=>t.stop());MIR.srcObject=null;MIR=null}}
+/* put the picture back after a screen is redrawn; no place for it means the camera goes off */
+function mirPlace(){
+  const s=$('#mirslot');if(!s){mirOff();return}
+  if(MIR){s.replaceChildren(MIR);const p=MIR.play();if(p)p.catch(()=>{})}
+  document.querySelectorAll('[data-mir]').forEach(b=>{b.setAttribute('aria-pressed',!!MIR);b.querySelector('span').textContent=lt(MIR?'mirOff':'mirOn')});
+}
+async function mirToggle(){
+  if(MIR){mirOff();const s=$('#mirslot');if(s)s.replaceChildren();mirPlace();return}
+  const ask=++mirAsk;let st;
+  try{st=await navigator.mediaDevices.getUserMedia({video:{facingMode:'user'}})}
+  catch(e){const s=$('#mirslot');if(s)s.innerHTML=`<p class="disc">${lt('mirNo')}</p>`;return}
+  if(ask!==mirAsk||!$('#mirslot')){st.getTracks().forEach(t=>t.stop());return}
+  const v=document.createElement('video');v.muted=true;v.autoplay=true;v.setAttribute('playsinline','');v.className='lmir';v.srcObject=st;MIR=v;mirPlace();
+}
+
+/* ----- series to say along: counting and the days. No rating, no progress ----- */
+const SERIES={
+  tel:[T('Tellen','Counting','Contar'),['één','twee','drie','vier','vijf','zes','zeven','acht','negen','tien']],
+  dag:[T('Dagen van de week','Days of the week','Días de la semana'),['maandag','dinsdag','woensdag','donderdag','vrijdag','zaterdag','zondag']],
+};
+let SQ={k:'tel',run:0,slow:1};
+function lserHTML(){
+  const [t,w]=SERIES[SQ.k];
+  return pageTitle('repeat',COL.purple,lt('ser'))+`<div class="tabs"><div class="seg">${Object.keys(SERIES).map(k=>`<button data-sq="k:${k}" aria-pressed="${k===SQ.k}">${pick(SERIES[k][0],lang)}</button>`).join('')}</div></div>
+   <p class="disc">${lt('serD')}</p><div class="lser ${SQ.k}" aria-label="${pick(t,lang)}">${w.map((x,i)=>`<span>${SQ.k==='tel'?`<b>${i+1}</b>`:''}${x}</span>`).join('')}</div>
+   <div class="prbtns"><button class="prbtn good" data-sq="go">${ico('speaker')}<span>${lt('serGo')}</span></button><button class="prbtn" data-sq="own">${ico('person')}<span>${lt('serOwn')}</span></button></div>
+   <div class="tabs"><div class="seg"><button data-sq="slow:1" aria-pressed="${!!SQ.slow}">${lt('slow')}</button><button data-sq="slow:0" aria-pressed="${!SQ.slow}">${lt('norm')}</button></div></div>`;
+}
+function serStop(){SQ.run++;try{if(hasTTS)speechSynthesis.cancel()}catch(e){}}
+async function serAct(a){
+  serStop();
+  if(a.startsWith('k:')){SQ.k=a.slice(2);render();return}
+  if(a.startsWith('slow:')){SQ.slow=+a.slice(5);const y=window.scrollY;render();window.scrollTo(0,y);return}
+  const run=SQ.run,live=()=>SQ.run===run&&location.hash==='#lesreeks',beat=SQ.slow?2000:1200,w=SERIES[SQ.k][1];
+  document.querySelectorAll('.lser span').forEach(x=>x.className='');
+  await lWait(500);
+  for(let i=0;i<w.length;i++){
+    if(!live())return;
+    document.querySelectorAll('.lser span').forEach((x,j)=>x.className=j<i?'done':j===i?'on':'');
+    await Promise.all([a==='go'?speakDone(w[i],SQ.slow?.65:.9,beat+1500):null,lWait(beat)]);
+  }
+  if(live())document.querySelectorAll('.lser span').forEach(x=>x.className='done');
+}
+
+const LU={
+  title:T('Apraxielessen','Apraxia lessons','Lecciones de apraxia'), sub:T('Van klank naar woord, stap voor stap','From sound to word, step by step','Del sonido a la palabra, paso a paso'),
+  lesson:T('Les','Lesson','Lección'), start:T('Start','Start','Empezar'), mins:T('5 tot 10 minuten','5 to 10 minutes','5 a 10 minutos'),
+  words:T('woorden behaald','words achieved','palabras logradas'), s0:T('Nog niet begonnen','Not started','Sin empezar'), s1:T('Bezig','Busy','En curso'), s2:T('Behaald','Achieved','Logrado'),
+  coldN:T('Direct gelukt, zonder opwarmen','Worked straight away, without warm-up','Logrado directamente, sin calentar'), direct:T('direct gelukt','straight away','directo'),
+  legend:T('Laatste 5 keer','Last 5 tries','Últimos 5 intentos'), tap:T('Tik op een woord om alleen dat te oefenen.','Tap a word to practise just that one.','Toca una palabra para practicar solo esa.'),
+  rule:T('★ = zonder voorbeeld gelukt op 2 dagen','★ = worked without the voice on 2 days','★ = logrado sin la voz en 2 días'),
+  ok:T('Gelukt','Got it','Logrado'), mid:T('Bijna','Almost','Casi'), no:T('Nog niet','Not yet','Aún no'),
+  warm:T('Opwarmen','Warm up','Calentar'), cold:T('Even proberen','Quick try','Prueba rápida'), climb:T('Oefenen','Practise','Practicar'), mix:T('Door elkaar','Mixed','Mezclado'),
+  alone:T('Nu jij, zonder voorbeeld','Now you, without the voice','Ahora tú, sin ejemplo'), you:T('Nu jij','Now you','Ahora tú'), hear:T('Luister','Listen','Escuchar'), look:T('Kijk en luister','Watch and listen','Mira y escucha'),
+  mNext:T('Goed zo, Elles! Een stap verder.','Good, Elles! One step on.','¡Bien, Elles! Un paso más.'), mAlone:T('Goed zo! Nog een keer.','Good! Once more.','¡Bien! Otra vez.'),
+  mMid:T('Bijna! Nog een keer, langzaam.','Almost! Again, slowly.','¡Casi! Otra vez, despacio.'), mNo:T('Geeft niet. Eerst de klinkers.','No problem. First the vowels.','No pasa nada. Primero las vocales.'), mSlow:T('Geeft niet. Nog een keer, langzaam.','No problem. Again, slowly.','No pasa nada. Otra vez, despacio.'),
+  mLater:T('Goed geprobeerd, Elles. Deze komt later terug.','Good try, Elles. This one comes back later.','Buen intento, Elles. Esta volverá más tarde.'),
+  how:T('Uitleg','How to','Cómo se hace'), make:T('Zo maak je de','How to make','Así se hace la'), read:T('Lees voor','Read aloud','Leer en voz alta'), tryIt:T('Lees, luister en probeer het zelf.','Read, listen and try it yourself.','Lee, escucha y prueba.'), nextB:T('Verder','Next','Siguiente'), closeB:T('Sluit uitleg','Close','Cerrar'), tapS:T('Tik op een klank voor meer uitleg.','Tap a sound for more help.','Toca un sonido para más ayuda.'),
+  guide:T('Zo maak je de klanken','How to make the sounds','Cómo hacer los sonidos'), guideD:T('Wat doen je lippen, tong, lucht en stem? Tik op een klank.','What do your lips, tongue, air and voice do? Tap a sound.','¿Qué hacen los labios, la lengua, el aire y la voz? Toca un sonido.'), guideT:T('Voelt iets niet goed of lukt een klank steeds niet? Vraag het aan je logopedist.','Does something feel wrong, or does a sound keep failing? Ask your speech therapist.','¿Algo no va bien o un sonido nunca sale? Pregunta a tu logopeda.'), vowels:T('Klinkers','Vowels','Vocales'), conso:T('Medeklinkers','Consonants','Consonantes'),
+  mirOn:T('Spiegel aan','Mirror on','Espejo'), mirOff:T('Spiegel uit','Mirror off','Quitar espejo'), mirNo:T('De camera werkt niet. Geef toestemming in de instellingen van de iPad, of gebruik een gewone spiegel.','The camera does not work. Allow it in the iPad settings, or use a normal mirror.','La cámara no funciona. Permítela en los ajustes del iPad o usa un espejo normal.'),
+  extra:T('Extra oefenen','Extra practice','Práctica extra'), swapD:T('Zelfde begin, andere klinker','Same start, different vowel','Mismo inicio, otra vocal'), ser:T('Zeg de rij mee','Say it along','Di la serie'), serS:T('Tellen en de dagen','Counting and the days','Contar y los días'), serD:T('Praat mee met de stem. Of zeg de rij zelf, op de maat.','Speak along with the voice. Or say it yourself, on the beat.','Habla a la vez que la voz. O dilo tú sola, al compás.'), serGo:T('Samen','Together','Juntas'), serOwn:T('Zelf','On my own','Yo sola'), slow:T('Langzaam','Slow','Despacio'), norm:T('Gewoon','Normal','Normal'),
+  sum:T('Vandaag','Today','Hoy'), fresh:T('Voor het eerst gelukt','Worked for the first time','Logrado por primera vez'), star:T('Behaald','Achieved','Logrado'), later:T('Komt later terug','Comes back later','Vuelve más tarde'),
+  rest:T('Kom later vandaag nog een keer.','Come back later today.','Vuelve más tarde hoy.'), back:T('Naar de lessen','To the lessons','A las lecciones'),
+};
+const lt=k=>pick(LU[k],lang);
+const LSYM=['no','mid','ok'];
+const lMarks=id=>{const h=((llog()[id]||{}).h||[]).slice(-5);return `<span class="lmarks" role="img" aria-label="${lt('legend')}: ${h.map(x=>lt(LSYM[x[0]])).join(', ')||'-'}">${Array.from({length:5},(_,i)=>`<i class="${h[i]?LSYM[h[i][0]]:''}"></i>`).join('')}</span>`};
+const lBar=les=>`<span class="lbar"><i style="width:${Math.round(lDone(les)/les.words.length*100)}%"></i></span>`;
+const lBegun=les=>les.words.some(w=>llog()[w.id]);
+
+function lessonsHTML(){
+  const l=lang,nx=lNext(),days=ls.get('elles.tdays',{}),all=[...new Set(LESSONS.flatMap(x=>x.words))];
+  let h=pageTitle('star',COL.purple,lt('title'));
+  h+=`<button class="sphero" data-lstart="${nx.n}">${lt('start')}: ${lt('lesson').toLowerCase()} ${nx.n}<small>${pick(nx.title,l)} · ${lt('mins')}</small></button>`;
+  const dd=[];for(let i=6;i>=0;i--){const d=new Date();d.setDate(d.getDate()-i);dd.push(`<i class="${days[tdayKey(d)]?'on':''}">${d.getDate()}</i>`)}
+  h+=`<div class="sdays">${dd.join('')}</div>`;
+  const cold=all.filter(w=>lcold(w.id)).length;
+  h+=`<div class="lstats"><div><b>${all.filter(w=>lgood(w.id)).length}/${all.length}</b><small>★ ${lt('words')}</small></div><div><b>${cold}</b><small>${lt('coldN')}</small></div></div><div class="spsteps llist">`;
+  LESSONS.forEach(x=>{const st=lReady(x)?2:lBegun(x)?1:0;
+    h+=`<button class="spstep${x===nx?' lnow':''}" data-go="${x.id}"><span class="chip" style="${grad(st===2?COL.green:COL.purple)}">${x.n}</span><span class="lgrow"><b>${pick(x.title,l)}</b><small>${x.words.slice(0,4).map(w=>w.label).join(' · ')}</small>${lBar(x)}<small>${lDone(x)}/${x.words.length} · ${lt('s'+st)}</small></span></button>`});
+  const xb=(go,ic,t,d)=>`<button class="spstep" data-go="${go}"><span class="chip" style="${grad(COL.indigo)}">${ico(ic)}</span><span class="lgrow"><b>${t}</b><small>${d}</small></span></button>`;
+  h+=`</div><h2 class="sec">${lt('extra')}</h2><div class="spsteps llist">${xb('lesuitleg','book',lt('guide'),['aa','ie','oo','h','m','p','n','t'].join(' · '))}${xb(LX.id,'repeat',pick(LX.title,l),lt('swapD'))}${xb('lesreeks','chat',lt('ser'),lt('serS'))}</div>`;
+  h+=`<h2 class="sec">${pick(UI.prRec,l)}</h2><div class="tabs"><div class="seg"><button data-prec="0" aria-pressed="${!ls.get('elles.prec',0)}">${pick(UI.off,l)}</button><button data-prec="1" aria-pressed="${!!ls.get('elles.prec',0)}">${pick(UI.on,l)}</button></div></div><p class="disc">${pick(UI.prRecD,l)}</p>`;
+  return h;
+}
+function lessonHTML(les){
+  const l=lang;
+  let h=pageTitle('star',COL.purple,(les.n?`${lt('lesson')} ${les.n}: `:'')+pick(les.title,l));
+  h+=`<button class="sphero" data-lstart="${les.n}">${lt('start')}<small>${lt('mins')}</small></button>${les.snds.length?`<h2 class="sec">${lt('guide')}</h2>${les.snds.map(howFold).join('')}`:''}<h2 class="sec">${pick(UI.spStep2,l)}</h2><p class="disc">${lt('tap')}</p>`;
+  h+=`<div class="lleg"><span class="lmarks"><i class="ok"></i></span>${lt('ok')}<span class="lmarks"><i class="mid"></i></span>${lt('mid')}<span class="lmarks"><i class="no"></i></span>${lt('no')}</div>`;
+  h+='<div class="stiles lwords">'+les.words.map(w=>`<button class="stile word${lgood(w.id)?' full':''}" data-lword="${les.n}:${w.id}"><b>${w.label}${lgood(w.id)?' ★':''}</b>${l!=='nl'?`<small>${pick(w.gloss,l)}</small>`:''}${lMarks(w.id)}${lcold(w.id)?`<small>${lt('direct')}</small>`:''}</button>`).join('')+'</div>';
+  return h+`<p class="disc">${lt('rule')}</p>`;
+}
+
+/* ----- a session: (quick try) - warm-up - ladders - mixed ----- */
+let LS=null;
+const LMAX=10*60*1000;
+function lStart(les,only){
+  if(les.n)ls.set('elles.lesnow',les.n);
+  const L=llog(),last=r=>Math.max(0,...r.map(x=>(L[x.id]||{}).t||0)),full=r=>r.every(x=>lgood(x.id));
+  const ladders=only?[les.ladders.find(r=>r.includes(only))]
+    :les.ladders.slice().sort((a,b)=>full(a)-full(b)||last(a)-last(b)).slice(0,3).sort((a,b)=>les.ladders.indexOf(a)-les.ladders.indexOf(b));
+  const P=[];
+  /* before today's first session: words that worked on an earlier day, straight away */
+  if(!only&&!ls.get('elles.tdays',{})[tdayKey()]){
+    const day=tdayKey(),known=x=>x.word&&L[x.id]&&L[x.id].d.length&&tdayKey(new Date(L[x.id].t))!==day;
+    const old=a=>a.filter(known).sort((x,y)=>L[x.id].t-L[y.id].t),c=[...new Set([...old(les.words),...old(LESSONS.flatMap(x=>x.words))])].slice(0,2);
+    if(c.length)P.push({k:'cold',items:c});
+  }
+  /* the written explanation of the new sounds: the first three times a lesson is done; later it is one tap away */
+  const seen=ls.get('elles.leshow',{}),how=!only&&les.snds.length&&(seen[les.n]||0)<3;
+  if(how){seen[les.n]=(seen[les.n]||0)+1;ls.set('elles.leshow',seen)}
+  if(how&&les.n===1)P.push({k:'how',items:les.snds});
+  P.push({k:'warm',items:only?[LWARM[1],les.bridge[0]]:LWARM});
+  if(how&&les.n!==1)P.push({k:'how',items:les.snds});
+  if(!only&&les.n!==1)P.push({k:'warm',items:les.bridge});
+  ladders.forEach(r=>{const goal=only?r.indexOf(only):r.length-1,i=r.slice(0,goal+1).findIndex(x=>!lgood(x.id));
+    P.push({k:'climb',rungs:r.slice(0,goal+1),r:Math.max(0,(i<0?goal:i)-1),goal:0,fail:{},mid:{},n:0})});
+  P.push({k:'mix',items:null});
+  LS={les,P,p:0,i:0,n:[0,0,0],begin:Date.now(),got:new Set(),later:new Set(),fresh:new Set(),had:new Set(Object.keys(L).filter(k=>L[k].h.some(x=>x[0]===2))),star:new Set(Object.keys(L).filter(lgood)),run:0,rec:null,url:null,msg:'',lock:0,over:false};
+  lEnter();location.hash='lesrun';
+  if(LS.c.turn)setTimeout(lListen,300);
+}
+/* set up the card for the current place in the session */
+function lCard(it,how,o){LS.c=Object.assign({it,how,slow:false,back:false,turn:how!=='m',again:false},o)}
+function lItemCard(ph){
+  const x=ph.items[LS.i];
+  if(ph.k==='how'){LS.c={key:x,how:'g',turn:false,it:null};return}
+  lCard(x,ph.k==='warm'||ph.easy?'m':ph.k==='cold'?'c':'s');
+}
+function lEnter(){
+  const ph=LS.P[LS.p];LS.i=0;
+  if(ph.k==='mix'&&!ph.items){
+    const L=llog(),got=shuffle([...LS.got].map(id=>LIT[id]).filter(x=>x.word)).slice(0,4);
+    const old=LESSONS.flatMap(x=>x.words).filter(x=>lgood(x.id)&&!LS.got.has(x.id)&&!LS.later.has(x.id)).sort((a,b)=>L[a.id].t-L[b.id].t)[0];
+    /* always end on something that works */
+    ph.items=got.length?shuffle(old?[...got,old]:got):[LWARM[1]];ph.easy=!got.length;
+  }
+  if(ph.k==='climb')lCard(ph.rungs[ph.r],'m');
+  else lItemCard(ph);
+}
+function lPhase(){
+  LS.p++;
+  if(LS.p<LS.P.length-1&&Date.now()-LS.begin>LMAX)LS.p=LS.P.length-1;
+  if(LS.p>=LS.P.length){lFinish();return false}
+  lEnter();return true;
+}
+function lListNext(){
+  const ph=LS.P[LS.p];
+  if(++LS.i>=ph.items.length)return lPhase();
+  lItemCard(ph);return true;
+}
+function lHalt(){
+  if(!LS)return;LS.run++;
+  if(LS.rec){try{LS.rec.mr.stop()}catch(e){}LS.rec=null}
+  if(LS.url){try{URL.revokeObjectURL(LS.url)}catch(e){}LS.url=null}
+  try{if(hasTTS)speechSynthesis.cancel()}catch(e){}
+}
+function lRate(r){
+  if(!LS||LS.over||!LS.c.turn||Date.now()<LS.lock)return;
+  LS.lock=Date.now()+600; /* a double tap must not rate the next card */
+  lHalt();
+  const ph=LS.P[LS.p],c=LS.c,it=c.it,warm=ph.k==='warm'||ph.easy||c.back;let more=true;
+  LS.msg='';
+  if(!warm){
+    lmark(it.id,r,c.how);LS.n[r]++;
+    if(r===2){if(it.word&&!LS.had.has(it.id)){LS.had.add(it.id);LS.fresh.add(it.id)}if(c.how!=='m'){LS.got.add(it.id);LS.later.delete(it.id)}}
+  }
+  if(ph.k==='climb')more=lClimb(ph,c,r);
+  else if(ph.k==='cold'||r===2||c.again){if(r===2)LS.msg=pick(UI.prPraise[Math.floor(Math.random()*UI.prPraise.length)],lang);more=lListNext()}
+  else{LS.msg=lt(r===1?'mMid':'mSlow');lCard(it,'m',{slow:true,again:true})}
+  if(more)lGo()
+}
+/* show the new card and start it */
+function lGo(){lRender();if(LS.c.how==='m')lPlay();else if(LS.c.how!=='g')lListen()}
+/* one ladder: with the voice, then alone, then a step up. Nog niet: the vowels, a step down, and up again */
+function lClimb(ph,c,r){
+  const R=ph.rungs,leave=()=>{LS.later.add(R[Math.max(ph.r,ph.goal)].id);LS.msg=lt('mLater');return lPhase()};
+  if(c.back){lCard(R[ph.r],'m',{slow:true});return true}
+  if(++ph.n>=16&&r<2)return leave();
+  if(r===2){
+    if(c.how==='m'&&ph.r>=ph.goal){LS.msg=lt('mAlone');lCard(R[ph.r],'s');return true}
+    ph.r++;LS.msg=lt('mNext');
+    if(ph.r>=R.length)return lPhase();
+    lCard(R[ph.r],'m');return true;
+  }
+  if(r===1){
+    ph.mid[ph.r]=(ph.mid[ph.r]||0)+1;if(ph.mid[ph.r]>=3)return leave();
+    LS.msg=lt('mMid');lCard(R[ph.r],'m',{slow:true});return true;
+  }
+  ph.fail[ph.r]=(ph.fail[ph.r]||0)+1;if(ph.fail[ph.r]>=2)return leave();
+  const b=lBack(c.it);ph.goal=Math.max(ph.goal,ph.r);ph.r=Math.max(0,ph.r-1);
+  if(b.label===c.it.label){LS.msg=lt('mSlow');lCard(R[ph.r],'m',{slow:true});return true}
+  LS.msg=lt('mNo');lCard(b,'m',{back:true});return true;
+}
+function lFinish(){
+  if(!LS)return;lHalt();mirOff();
+  if(LS.n[0]+LS.n[1]+LS.n[2]>0){const d=ls.get('elles.tdays',{}),k=tdayKey();d[k]=(d[k]||0)+1;ls.set('elles.tdays',d)}
+  LS.over=true;lRender();
+}
+const lWait=ms=>new Promise(r=>setTimeout(r,ms));
+const lSeq=it=>itemSeq(it).map(x=>it.fr.length>4?{m:x.m,cue:''}:x);
+/* the voice and the mouth together, then her turn */
+async function lPlay(){
+  if(!LS||LS.over||!LS.c.it)return;
+  lHalt();const c=LS.c,run=LS.run,seq=lSeq(c.it),per=(seq.length>5?480:750)*(c.slow?1.4:1),total=seq.length*per+500;
+  if(c.how!=='m'){c.how='m'} /* she asked for the voice: this try is no longer without help */
+  c.turn=false;c.open='';lRender();
+  const live=()=>LS&&!LS.over&&LS.run===run;
+  mouthNow=MSH.rest;mouthTo('rest',0);
+  seq.forEach((x,i)=>setTimeout(()=>{if(!live())return;mouthTo(x.m,Math.min(420,per*.7));const k=c.it.keys[i];document.querySelectorAll('.lstep').forEach(e=>e.classList.toggle('on',e.dataset.at?+e.dataset.at===i:e.dataset.lopen===k))},250+i*per));
+  await Promise.all([speakDone(c.it.text,c.slow?.42:.6,total+2500),lWait(total)]);
+  if(!live())return;
+  c.turn=true;LS.msg='';lRender();lListen();
+}
+/* recording on: keep her try, so she can hear it before she chooses */
+async function lListen(){
+  if(!LS||LS.over||!ls.get('elles.prec',0))return;
+  const run=LS.run,live=()=>LS&&!LS.over&&LS.run===run,rec=await prRecStart();
+  if(!live()){if(rec)try{rec.mr.stop()}catch(e){}return}
+  if(!rec){LS.msg=REC_ERR;lRender();return}
+  LS.rec=rec;const dot=$('#lrec');if(dot)dot.hidden=false;
+  await lWait(Math.max(3500,1500+LS.c.it.fr.length*600));
+  if(!live())return;
+  LS.rec=null;const url=await prRecStop(rec);
+  if(!live()){if(url)URL.revokeObjectURL(url);return}
+  LS.url=url;LS.msg=REC_ERR;lRender();
+}
+function lAct(a){
+  if(a==='close'){LS=null;location.hash='lessen';return}
+  if(!LS)return;
+  if(a==='end'){lFinish();return}
+  if(a==='go'){lPlay();return}
+  if(a==='mine'){if(LS.url)prPlay(LS.url);return}
+  if(a==='next'){if(LS.c.how!=='g'||Date.now()<LS.lock)return;LS.lock=Date.now()+600;lHalt();LS.msg='';if(lListNext())lGo();return}
+  lRate(+a);
+}
+const lRender=()=>{const m=$('#main');if(m&&location.hash==='#lesrun'){document.body.classList.toggle('training',!!LS&&!LS.over);m.innerHTML=lRunHTML();mirPlace();window.scrollTo(0,0)}};
+function lOpen(k){if(!LS||LS.over||!LS.c.it||(!LS.c.turn&&LS.run))return;LS.c.open=LS.c.open===k?'':k;const y=window.scrollY;lRender();window.scrollTo(0,y)}
+function lSumHTML(){
+  const n=LS.n,chips=(t,ids)=>ids.length?`<p>${t}</p><div class="lchips">${ids.map(id=>`<span>${LIT[id].label}</span>`).join('')}</div>`:'';
+  const star=Object.keys(llog()).filter(id=>LIT[id]&&LIT[id].word&&lgood(id)&&!LS.star.has(id));
+  return `<section class="card prend"><div class="big">${pick(UI.prGreat,lang)}</div><p>${lt('sum')}</p>
+   <div class="lsum"><div class="ok">${ico('check')}<b>${n[2]}</b><small>${lt('ok')}</small></div><div class="mid"><em>~</em><b>${n[1]}</b><small>${lt('mid')}</small></div><div class="no">${ico('repeat')}<b>${n[0]}</b><small>${lt('no')}</small></div></div>
+   ${chips('★ '+lt('star'),star)}${chips(lt('fresh'),[...LS.fresh].filter(x=>!star.includes(x)))}${chips(lt('later'),[...LS.later])}
+   <p>${lt('rest')}</p></section><button class="prbtn good" style="width:100%" data-lr="close">${ico('check')}<span>${lt('back')}</span></button>`;
+}
+function lRunHTML(){
+  if(!LS)return lessonsHTML();
+  if(LS.over)return lSumHTML();
+  const ph=LS.P[LS.p],c=LS.c,it=c.it,bar=LS.P.map((x,i)=>`<i class="${i<LS.p?'done':i===LS.p?'on':''}"></i>`).join('');
+  const top=`<div class="trtop"><button class="back" data-lr="end">${pick(UI.prEnd,lang)}</button><div class="lphase"><span>${lt(ph.k)}</span><div class="lsteps" role="img" aria-label="${LS.p+1} / ${LS.P.length}">${bar}</div></div></div>`;
+  if(c.how==='g'){
+    const k=c.key;mouthRun++;mouthNow=MSH[FSH[k][0]];
+    return top+`<section class="card lgcard"><div class="lhead">${mouthSvg(k==='h'?'air-open':FSH[k][0])}<h2>${lt('make')} <b>${k}</b></h2></div><p class="lgsub">${lt('tryIt')}</p><div id="mirslot"></div>${howRows(k)}</section>${howBtns(k)}<div class="prbtns">${mirBtn()}<button class="prbtn good" data-lr="next">${ico('check')}<span>${lt('nextB')}</span></button></div>`;
+  }
+  const seq=lSeq(it),own=c.how!=='m',first=own?{m:'rest',cue:''}:seq[0];
+  mouthRun++;mouthNow=MSH[first.m]||MSH.rest;
+  const path=ph.k==='climb'?ph.rungs.map((x,i)=>`<span class="${i<ph.r?'done':i===ph.r&&!c.back?'on':''}">${x.label}</span>`).join('<b>›</b>'):'';
+  const gl=it.gloss&&lang!=='nl'?pick(it.gloss,lang):'',idle=!c.turn&&!LS.run;
+  /* the written steps: one line per sound when short, otherwise one button per sound */
+  const uniq=[...new Set(it.keys)].filter(k=>HOW[k]),long=it.keys.length>4,same=uniq.length<it.keys.filter(k=>HOW[k]).length&&uniq.length<5;
+  const line=(k,i,n)=>`<button class="lstep" data-lopen="${k}"${same?'':` data-at="${i}"`}><i>${n}</i><b>${k}</b><span>${pick(HOW[k].s,lang)}</span></button>`;
+  const steps=c.open?`<div class="lopen"><h3>${lt('make')} ${c.open}</h3>${howRows(c.open)}<button class="prbtn" data-lopen="${c.open}">${ico('x')}<span>${lt('closeB')}</span></button></div>`
+    :long&&!same?`<div class="lchipsb">${uniq.map(k=>`<button class="lstep" data-lopen="${k}"><b>${k}</b></button>`).join('')}</div><p class="lhint">${lt('tapS')}</p>`
+    :`<div class="lstepsl">${(same?uniq.map(k=>[k,0]):it.keys.map((k,i)=>[k,i]).filter(x=>HOW[x[0]])).map(([k,i],n)=>line(k,i,n+1)).join('')}</div>`;
+  /* after bijna or nog niet: what to try differently, for the sound the word starts with */
+  const tip=c.slow&&!c.back&&!c.open?`<p class="ltip"><b>${uniq[0]}</b> ${pick(HOW[uniq[0]].tip,lang)}</p>`:'';
+  return top+`${path?`<div class="lpath">${path}</div>`:''}
+   <section class="card prcard lcard"><div class="lhead"><button class="trmouth" id="fbig" data-lr="go" aria-label="${lt('look')}">${mouthSvg(first.m)}</button><div><div class="prtxt${it.label.length>10?' long':''}">${it.label}</div>${gl?`<div class="prfull">${gl}</div>`:''}</div></div><div id="mirslot"></div>${steps}${tip}</section>
+   <div class="prmsg" id="prmsg" aria-live="polite">${LS.msg||''}</div>
+   ${idle?`<button class="prbtn big" id="pyou" data-lr="go">${ico('speaker')}<span>${lt('look')}</span></button>`
+   :`<div class="lturn${c.turn?'':' wait'}"><div class="lyou">${lt(c.turn?(own?'alone':'you'):'look')}<i id="lrec"${LS.rec?'':' hidden'}></i></div>
+    <div class="lrate"><button class="ok" data-lr="2">${ico('check')}<span>${lt('ok')}</span></button><button class="mid" data-lr="1"><em>~</em><span>${lt('mid')}</span></button><button class="no" data-lr="0">${ico('repeat')}<span>${lt('no')}</span></button></div>
+    <div class="prbtns lsmall"><button class="prbtn" data-lr="go">${ico('speaker')}<span>${lt('hear')}</span></button>${LS.url?`<button class="prbtn" data-lr="mine">${ico('chat')}<span>${pick(UI.prMine,lang)}</span></button>`:''}${mirBtn()}</div></div>`}`;
+}
 const M=(a,b,c)=>T(a,b,c);
 function taboutHTML(){
   const l=lang,c=CATS_EXTRA.tabout;
@@ -1785,23 +2230,26 @@ function taboutHTML(){
     M('Eerst herhaal je één klank of woord een paar keer; daarna komen ze door elkaar. Dit "willekeurig oefenen" maakt het geleerde duurzamer.','First you repeat one sound or word a few times; then they come mixed up. This "random practice" makes learning last longer.','Primero repites un sonido o palabra varias veces; después se mezclan. Esta "práctica aleatoria" hace que lo aprendido dure más.')],
    [M('Zelf beoordelen en jezelf terughoren','Rate yourself and hear yourself','Valorarte y escucharte'),
     M('Zelf beoordelen (Gelukt, Nog een keer) en optioneel je stem terughoren helpt je eigen spraak te leren controleren. Hulp van Ashu of een therapeut bij het beoordelen is waardevol.','Rating yourself (Got it, Again) and optionally hearing your voice back helps you learn to monitor your own speech. Help from a partner or therapist with the rating is valuable.','Valorarte (Lo logré, Otra vez) y escucharte, si quieres, ayuda a aprender a controlar tu propia habla. La ayuda de tu pareja o terapeuta para valorar es valiosa.')],
+   [M('Apraxielessen','Apraxia lessons','Lecciones de apraxia'),
+    M('Elke les begint met klinkers die al lukken en bouwt dan op: lettergreep, woord, korte zin. Lukt iets nog niet, dan ga je eerst terug naar de klinkers. Zo werkt ook de Nederlandse Spraak-Muziektherapie (SMTA). Eerst met voorbeeld, dan zonder. Een woord krijgt een ster als het op 2 dagen zonder voorbeeld lukt. Mensen missen vaak een deel van hun eigen fouten: luister soms je opname terug of laat iemand meeluisteren. De woordenlijst is voor Elles gemaakt en is geen bewezen lijst. De uitleg over lippen, kaak en tong gebruikt ook ideeën uit de lessen spraakafzien van Stichting Hoormij; die zijn gemaakt voor slechthorenden, niet voor apraxie.','Every lesson starts with vowels that already work and then builds up: syllable, word, short phrase. When something does not work yet, you first go back to the vowels. Dutch Speech-Music Therapy (SMTA) builds up in a similar way. First with the voice, then without. A word gets a star once it works without the voice on 2 days. People often miss some of their own errors: play back your recording now and then, or ask someone to listen along. The word list was made for Elles and is not a proven list. The explanation of lips, jaw and tongue also uses ideas from the lip-reading lessons of Stichting Hoormij; those are made for people who are hard of hearing, not for apraxia.','Cada lección empieza con vocales que ya salen y luego avanza: sílaba, palabra, frase corta. Si algo aún no sale, primero vuelves a las vocales. La terapia neerlandesa de habla y música (SMTA) avanza de forma parecida. Primero con la voz, luego sin ella. Una palabra recibe una estrella cuando sale sin la voz en 2 días. A menudo no se notan todos los errores propios: escucha tu grabación de vez en cuando o pide a alguien que escuche contigo. La lista de palabras se hizo para Elles y no es una lista probada. La explicación de labios, mandíbula y lengua también usa ideas de las lecciones de lectura labial de Stichting Hoormij, hechas para personas con pérdida auditiva, no para la apraxia.')],
    [M('Wat we bewust niet doen','What we deliberately leave out','Lo que dejamos fuera a propósito'),
     M('Mond- en tongoefeningen zonder te spreken (zoals de tong zo ver mogelijk uitsteken). Het bewijs dat die de spraak verbeteren is zwak. Alle oefeningen hier zijn echte spraakklanken.','Mouth and tongue exercises without speaking (such as sticking the tongue out as far as possible). The evidence that these improve speech is weak. All exercises here are real speech sounds.','Ejercicios de boca y lengua sin hablar (como sacar la lengua al máximo). La evidencia de que mejoran el habla es débil. Todos los ejercicios aquí son sonidos reales del habla.')],
    [M('Belangrijk','Important','Importante'),
     M('Deze app oordeelt niet over uitspraak en vervangt geen logopedist. Laat een logopedist bepalen wat voor soort spraakoefening het beste past, welke klanken het meest nodig zijn en hoe vaak te oefenen.','This app does not judge pronunciation and does not replace a speech therapist. Ask a therapist what kind of speech practice fits best, which sounds matter most and how often to practise.','Esta app no juzga la pronunciación ni sustituye a un logopeda. Pide a un logopeda qué tipo de práctica del habla conviene más, qué sonidos son más importantes y con qué frecuencia practicar.')],
   ];
   let h=pageTitle(c.icon,c.col,pick(c.title,l))+'<div class="mthd">'+P.map(([a,b])=>`<h3>${pick(a,l)}</h3><p>${pick(b,l)}</p>`).join('');
-  h+=`<h3>${pick(M('Bronnen (zoek op of vraag de logopedist)','Sources (look up or ask the therapist)','Fuentes (búscalas o pregunta al logopeda)'),l)}</h3><ul class="ref"><li>Brady et al. (2016), Cochrane review: speech and language therapy for aphasia following stroke.</li><li>Maas et al. (2008), Principles of motor learning in treatment of motor speech disorders. AJSLP.</li><li>Ballard et al. (2015), Treatment for acquired apraxia of speech: a systematic review. AJSLP.</li><li>Fridriksson et al. (2012), Speech entrainment enables patients with Broca's aphasia to produce fluent speech. Brain.</li><li>Rosenbek et al. (1973), A treatment for apraxia of speech in adults. JSHD.</li><li>Albert, Sparks &amp; Helm (1973), Melodic intonation therapy for aphasia. Arch Neurol.</li></ul></div>`;
+  h+=`<h3>${pick(M('Bronnen (zoek op of vraag de logopedist)','Sources (look up or ask the therapist)','Fuentes (búscalas o pregunta al logopeda)'),l)}</h3><ul class="ref"><li>Brady et al. (2016), Cochrane review: speech and language therapy for aphasia following stroke.</li><li>Maas et al. (2008), Principles of motor learning in treatment of motor speech disorders. AJSLP.</li><li>Ballard et al. (2015), Treatment for acquired apraxia of speech: a systematic review. AJSLP.</li><li>Fridriksson et al. (2012), Speech entrainment enables patients with Broca's aphasia to produce fluent speech. Brain.</li><li>Rosenbek et al. (1973), A treatment for apraxia of speech in adults. JSHD.</li><li>Hurkmans et al. (2015), The effectiveness of Speech-Music Therapy for Aphasia (SMTA) in five speakers with apraxia of speech and aphasia. Aphasiology.</li><li>Aichert &amp; Ziegler (2013), Segments and syllables in the treatment of apraxia of speech. Aphasiology.</li><li>Varley et al. (2016), Self-administered computer therapy for apraxia of speech. Stroke.</li><li>Wambaugh et al. (2016), Self-judgments of word production accuracy in acquired apraxia of speech. AJSLP.</li><li>Stichting Hoormij, Oefenen met spraakafzien, les 1-5 (stichtinghoormij.nl).</li><li>Albert, Sparks &amp; Helm (1973), Melodic intonation therapy for aphasia. Arch Neurol.</li></ul></div>`;
   return h;
 }
-const SPR={speech:speechHTML,tfrom:tfromHTML,tsounds:tsoundsHTML,twords:twordsHTML,train:trainHTML,tabout:taboutHTML};
+const SPR={speech:speechHTML,tfrom:tfromHTML,tsounds:tsoundsHTML,twords:twordsHTML,train:trainHTML,tabout:taboutHTML,lessen:lessonsHTML,lesrun:lRunHTML,lesuitleg:lguideHTML,lesreeks:lserHTML};
+[...LESSONS,LX].forEach(x=>{SPR[x.id]=()=>lessonHTML(x)});
 let TR=null;
 
 /* ---------- launcher + navigation ---------- */
 const GU={
  title:T('Spelen','Play','Jugar'), launchTalk:T('Zeggen wat ik wil','Say what I want','Decir lo que quiero'),
  launchSpeech:T('Spraak oefenen','Practise speech','Practicar el habla'), launchPlay:T('Geheugen trainen','Train memory','Entrenar la memoria'), launchNum:T('Getal laten zien','Show a number','Mostrar un número'),
- nTalk:T('Praten','Talk','Hablar'), nWrite:T('Schrijf','Write','Escribir'), nSpeech:T('Oefenen','Practice','Practicar'), nPlay:T('Spelen','Play','Jugar'), nToday:T('Vandaag','Today','Hoy'), nNum:T('Cijfers','Numbers','Números'), nHome:T('Home','Home','Inicio'),
+ nTalk:T('Praten','Talk','Hablar'), nSpeech:T('Oefenen','Practice','Practicar'), nPlay:T('Spelen','Play','Jugar'), nToday:T('Vandaag','Today','Hoy'), nNum:T('Cijfers','Numbers','Números'), nHome:T('Home','Home','Inicio'),
  pairs:T('Kaartjes zoeken','Find the pairs','Encuentra las parejas'), pairsD:T('Zoek twee dezelfde plaatjes','Find two matching pictures','Busca dos imágenes iguales'),
  seq:T('Herhaal het patroon','Repeat the pattern','Repite el patrón'), seqD:T('Kijk en tik in dezelfde volgorde','Watch, then tap in the same order','Mira y toca en el mismo orden'),
  miss:T('Wat ontbreekt?','What is missing?','¿Qué falta?'), missD:T('Onthoud de plaatjes, welke is weg?','Remember the pictures, which one is gone?','Recuerda las imágenes, ¿cuál falta?'),
@@ -1812,7 +2260,7 @@ const GU={
  level:T('Niveau','Level','Nivel'), watch:T('Kijk goed','Watch closely','Mira bien'), you:T('Nu jij','Your turn','Tu turno'), again:T('Kijk nog een keer','Watch once more','Mira otra vez'),
  soft:T('Bijna! Op naar de volgende.','Almost! On to the next.','¡Casi! A la siguiente.'), ready:T('Klaar','Ready','Listo'), hide:T('Verberg','Hide','Ocultar'),
  whoQ:T('Wie is dit?','Who is this?','¿Quién es?'), whoRel:T('Wie is mijn','Who is my','¿Quién es mi'), missQ:T('Wat is weg?','What is gone?','¿Qué falta?'),
- rest:T('Goed gedaan. Kom later vandaag nog een keer.','Well done. Come back later today.','Muy bien. Vuelve más tarde hoy.'), more:T('Nog een keer spelen','Play again','Jugar otra vez'),
+ rest:T('Goed gedaan, Elles. Kom later vandaag nog een keer.','Well done, Elles. Come back later today.','Muy bien, Elles. Vuelve más tarde hoy.'), more:T('Nog een keer spelen','Play again','Jugar otra vez'),
  needPh:T('Voeg eerst foto\'s toe om dit spel te spelen.','Add some photos first to play this game.','Añade fotos primero para jugar.'),
  phTap:T('Tik op een naam om een foto te kiezen of te maken.','Tap a name to choose or take a photo.','Toca un nombre para elegir o hacer una foto.'),
  addPerson:T('Iemand toevoegen','Add someone','Añadir a alguien'), addPersonHint:T('Voornaam','First name','Nombre'),
@@ -1824,10 +2272,10 @@ const GU={
  tdWeek:T('Deze week','This week','Esta semana'),
 };
 const GKEYS=['launch','nav'];
-const NAVI=[['','home',COL.slate,GU.nHome],['numpad','123',COL.indigo,GU.nNum],['today','calendar',COL.orange,GU.nToday],['talk','chat',COL.blue,GU.nTalk],['write','pencil',COL.teal,GU.nWrite],['speech','speaker',COL.green,GU.nSpeech],['play','puzzle',COL.purple,GU.nPlay]];
-const SPEECHSET=['speech','tfrom','tsounds','twords','train','tabout','practice','practicepick','practicerun'];
+const NAVI=[['','home',COL.slate,GU.nHome],['numpad','123',COL.indigo,GU.nNum],['today','calendar',COL.orange,GU.nToday],['talk','chat',COL.blue,GU.nTalk],['speech','speaker',COL.green,GU.nSpeech],['play','puzzle',COL.purple,GU.nPlay]];
+const SPEECHSET=['speech','tfrom','tsounds','twords','train','tabout','practice','practicepick','practicerun','lessen','lesrun','lesuitleg','lesreeks',LX.id,...LESSONS.map(x=>x.id)];
 function navActive(id){
-  if(id==='numpad')return 'numpad';if(id==='today')return 'today';if(id==='write')return 'write';
+  if(id==='numpad')return 'numpad';if(id==='today')return 'today';
   if(SPEECHSET.includes(id))return 'speech';
   if(id==='play'||(GR&&GR[id]))return 'play';
   return 'talk';
@@ -1841,11 +2289,10 @@ function launchHTML(){
   const t=(r,col,ic,lab,sub,cls)=>`<button class="lt ${cls||''}" data-go="${r}" style="${grad(col)}"><span class="ico">${ic==='123'?'<b>123</b>':ico(ic)}</span><span class="lbl">${pick(lab,l)}</span>${sub?`<small>${sub}</small>`:''}</button>`;
   return `<div class="launch">`+
    t('talk',COL.blue,'chat',GU.nTalk,pick(GU.launchTalk,l),'wide')+
-   t('write',COL.teal,'pencil',WU.title,pick(WU.launch,l))+
    t('speech',COL.green,'speaker',GU.nSpeech,pick(GU.launchSpeech,l))+
    t('play',COL.purple,'puzzle',GU.nPlay,pick(GU.launchPlay,l))+
-   t('today',COL.orange,'calendar',GU.nToday,dateShort(l))+
-   t('numpad',COL.indigo,'123',GU.nNum,pick(GU.launchNum,l),'full')+`</div>`;
+   t('today',COL.orange,'calendar',GU.nToday,dateShort(l),'d')+
+   t('numpad',COL.indigo,'123',GU.nNum,pick(GU.launchNum,l),'d')+`</div>`;
 }
 
 /* ---------- Play (Spelen): memory games ---------- */
@@ -2058,106 +2505,23 @@ function dockHTML(){
          mk('help','sos',['#ff453a','#b3121a'],T('Help, alsjeblieft! Ik heb hulp nodig.','Help, please! I need help.','¡Ayuda, por favor! Necesito ayuda.'),{tel:true});
 }
 
-/* ---------- Schrijven (write): decode messy typing, she always chooses ---------- */
-const WU={
- title:T('Schrijven','Write','Escribir'), launch:T('Woorden opschrijven','Write words','Escribir palabras'),
- ph:T('Typ hier. Het hoeft niet precies te kloppen.','Type here. It does not need to be exact.','Escribe aquí. No tiene que ser exacto.'),
- note:T('Er wordt niets vanzelf veranderd. Tik op een gekleurd woord voor hulp.','Nothing is changed automatically. Tap a coloured word for help.','Nada se cambia solo. Toca una palabra de color para ayuda.'),
- mean:T('Bedoel je…?','Do you mean…?','¿Quieres decir…?'), keep:T('Zo is het goed','It is fine like this','Así está bien'),
- none:T('Geen van deze','None of these','Ninguna'), say:T('Zeggen','Say it','Decir'), clear:T('Wissen','Clear','Borrar'), undo:T('Terug','Undo','Deshacer'),
- other:T('Ander woord of taal','Other word or language','Otra palabra o idioma'), ok:T('Alles is herkend.','Everything is recognised.','Todo reconocido.'),
- off:T('Schrijfhulp kon niet laden.','Writing help could not load.','La ayuda no se pudo cargar.'), listen:T('Luister','Listen','Escuchar'),
- askClear:T('Alles wissen?','Clear everything?','¿Borrar todo?'),
-};
-const WSEED='revalidatie revalideren revalidatiecentrum cardioloog neuroloog logopedist logopedie fysiotherapeut fysiotherapie ergotherapeut ergotherapie ziekenhuis verpleegkundige verpleegster arts dokter huisarts specialist afdeling opname ontslag operatie controle onderzoek scan uitslag afspraak bezoek bezoekers medicijnen medicatie tabletten pijnstiller infuus bloeddruk hartslag hartkloppingen hersenen beroerte afasie spraak taal duizelig misselijk benauwd koorts moe bang blij verdrietig boos kosten rekening verzekering uitkering pinpas thuis Spanje Nederland Rob Robbie Riekie Anja Mama Papa Ashu Elles'.split(' ');
-let WTXT=ls.get('elles.write',''),WSEL=null,WUNDO=[],WIT=[],wT1=0,wT2=0;
-const wEsc=t=>String(t).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
-function wInit(){
-  const D=window.ELLES_DEC;if(!D)return false;
-  if(wInit.done)return true;wInit.done=true;
-  const names=new Set([...ALLNAMES(),'Rob']),set=new Set(WSEED);
-  const walk=(o,d)=>{if(!o||d>7||typeof o==='string')return;if(Array.isArray(o)){o.forEach(x=>walk(x,d+1));return}
-    if(typeof o.nl==='string')o.nl.split(/[^A-Za-zÀ-ÿ]+/).forEach(w=>{if(w.length>=3)set.add(names.has(w)?w:w.toLowerCase())});
-    for(const k in o){if(k==='nl'||k==='en'||k==='es'||k==='col'||k==='icon'||k==='photo')continue;walk(o[k],d+1)}};
-  try{walk(CATS,0);walk(CATS_EXTRA,0);walk(FAMILY,0)}catch(e){}
-  names.forEach(n=>set.add(n));
-  wRebuild(set);return true;
-}
-function wRebuild(base){
-  const D=window.ELLES_DEC;wRebuild.base=base||wRebuild.base;
-  const all=new Set(wRebuild.base);
-  ls.get('elles.keep',[]).forEach(w=>all.add(w));Object.values(ls.get('elles.dec',{})).forEach(w=>all.add(w));
-  D.setPersonal([...all]);D.setLearned(ls.get('elles.dec',{}));
-}
-function writeHTML(){
-  if(!wInit())return pageTitle('pencil',COL.teal,pick(WU.title,lang))+`<p class="wnote">${pick(WU.off,lang)}</p>`;
-  return pageTitle('pencil',COL.teal,pick(WU.title,lang))+
-   `<textarea class="wtx" id="wtx" lang="nl" spellcheck="false" autocorrect="off" autocapitalize="sentences" autocomplete="off" aria-label="${pick(WU.title,lang)}" placeholder="${wEsc(pick(WU.ph,lang))}">${wEsc(WTXT)}</textarea>
-    <div class="wacts"><button class="prbtn good" data-wa="say">${ico('speaker')}<span>${pick(WU.say,lang)}</span></button><button class="prbtn" data-wa="undo">${ico('turnl')}<span>${pick(WU.undo,lang)}</span></button><button class="prbtn" data-wa="clear">${ico('x')}<span>${pick(WU.clear,lang)}</span></button></div>
-    <div id="wview"></div>`;
-}
-/* final=false while she is still typing: the word being typed is left alone */
-function wRefresh(final){
-  const v=$('#wview');if(!v||!window.ELLES_DEC)return;
-  const text=final||/\s$/.test(WTXT)?WTXT:WTXT.replace(/\S+$/,'');
-  WIT=ELLES_DEC.analyze(text);
-  if(WSEL!==null&&!WIT[WSEL])WSEL=null;
-  if(!text.trim()){v.innerHTML='';return}
-  let h='',pos=0;
-  WIT.forEach((it,k)=>{
-    h+=wEsc(text.slice(pos,it.start));pos=it.end;
-    const flag=it.status!=='ok'&&it.cands.length||it.status==='unk';
-    h+=flag?`<button class="ww ${it.status==='foreign'?'foreign':'unk'}${WSEL===k?' sel':''}" data-wt="${k}">${wEsc(it.raw)}</button>`:wEsc(it.raw);
-  });
-  h+=wEsc(text.slice(pos));
-  const any=WIT.some(it=>it.status==='unk'||(it.status==='foreign'&&it.cands.length));
-  v.innerHTML=`<div class="wmirror">${h}</div>`+(any?'':`<p class="wnote">${pick(WU.ok,lang)}</p>`)+`<p class="wnote">${pick(WU.note,lang)}</p>`+wPanel();
-}
-function wPanel(){
-  const it=WIT[WSEL];if(!it)return '';
-  const rows=it.cands.slice(0,6).map((c,i)=>`<div class="wc"><button class="wcb" data-wc="${i}">${wEsc(it.pre+c.w+it.post)}</button><button class="wch" data-wh="${i}" aria-label="${pick(WU.listen,lang)}">${ico('speaker')}</button></div>`).join('');
-  return `<div class="wpanel"><div class="wq">“${wEsc(it.raw)}” — ${pick(WU.mean,lang)}</div>${rows}
-   <div class="wmore"><button class="prbtn good" data-wk="1">${pick(WU.keep,lang)}</button><button class="prbtn" data-wn="1">${pick(WU.none,lang)}</button></div></div>`;
-}
-function wSet(t){WUNDO.push(WTXT);if(WUNDO.length>30)WUNDO.shift();WTXT=t;ls.set('elles.write',t);const a=$('#wtx');if(a)a.value=t;WSEL=null}
-function wChoose(i){
-  const it=WIT[WSEL],c=it&&it.cands[i];if(!c)return;
-  const dec=ls.get('elles.dec',{}),key=ELLES_DEC.key(it.core);
-  if(key&&key!==ELLES_DEC.key(c.w)){dec[key]=ALLNAMES().includes(c.w)?c.w:c.w.toLowerCase();const ks=Object.keys(dec);if(ks.length>400)delete dec[ks[0]];ls.set('elles.dec',dec);wRebuild()}
-  wSet(WTXT.slice(0,it.start)+it.pre+c.w+it.post+WTXT.slice(it.end));wRefresh(true);
-}
-function wKeep(){
-  const it=WIT[WSEL];if(!it)return;
-  const k=ls.get('elles.keep',[]);it.core.split(/\s+/).forEach(w=>{if(w&&!k.includes(w.toLowerCase()))k.push(w.toLowerCase())});ls.set('elles.keep',k.slice(-300));wRebuild();WSEL=null;wRefresh(true);
-}
-function wAct(a){
-  if(a==='say'){const t=WTXT.trim();if(t)openOv({icon:'pencil',col:COL.teal,say:{nl:t,en:t,es:t},only:'nl',nohist:1});return}
-  if(a==='undo'){if(WUNDO.length){WTXT=WUNDO.pop();ls.set('elles.write',WTXT);const x=$('#wtx');if(x)x.value=WTXT;WSEL=null;wRefresh(true)}return}
-  if(a==='clear'){if(WTXT&&confirm(pick(WU.askClear,lang))){wSet('');wRefresh(true)}}
-}
-document.addEventListener('input',e=>{
-  if(!e.target||e.target.id!=='wtx')return;
-  WTXT=e.target.value;ls.set('elles.write',WTXT);WSEL=null;
-  clearTimeout(wT1);clearTimeout(wT2);wT1=setTimeout(()=>wRefresh(false),400);wT2=setTimeout(()=>wRefresh(true),1600);
-});
-
 function render(){
   REG={};uid=0;
   const id=(location.hash||'').slice(1);
   let h;
   const isTalk=id==='talk';
-  const launch=!id||!(isTalk||CATS[id]||CATS_EXTRA[id]||SPR[id]||GR[id]||['med','about','story','painmap','staff','settings','numpad','today','write','practice','practicepick','practicerun'].includes(id));
+  const launch=!id||!(isTalk||CATS[id]||CATS_EXTRA[id]||SPR[id]||GR[id]||['med','about','story','painmap','staff','settings','numpad','today','practice','practicepick','practicerun'].includes(id));
   if(launch){h=launchHTML();document.body.classList.remove('show-back','has-nav')}
   else{
     document.body.classList.add('show-back','has-nav');
-    h=isTalk?homeHTML():id==='med'?medHTML():id==='about'?aboutHTML():id==='story'?infoHTML(id):id==='painmap'?painmapHTML():id==='staff'?staffHTML():id==='settings'?settingsHTML():id==='numpad'?numpadHTML():id==='today'?todayHTML():id==='write'?writeHTML():id==='practice'?practiceHTML():SPR[id]?SPR[id]():GR[id]?GR[id]():id==='practicepick'?practicepickHTML():id==='practicerun'?practiceRunHTML():catHTML(id);
+    h=isTalk?homeHTML():id==='med'?medHTML():id==='about'?aboutHTML():id==='story'?infoHTML(id):id==='painmap'?painmapHTML():id==='staff'?staffHTML():id==='settings'?settingsHTML():id==='numpad'?numpadHTML():id==='today'?todayHTML():id==='practice'?practiceHTML():SPR[id]?SPR[id]():GR[id]?GR[id]():id==='practicepick'?practicepickHTML():id==='practicerun'?practiceRunHTML():catHTML(id);
   }
   if(isTalk)h=`<div id="repslot">${repeatBar()}</div><div id="favslot">${favRowHTML()}</div>`+h;else if(CATS[id])h=`<div id="repslot">${repeatBar()}</div>`+h;
-  document.body.classList.toggle('training',id==='train'&&!!TR&&!TR.over);
+  document.body.classList.toggle('training',(id==='train'&&!!TR&&!TR.over)||(id==='lesrun'&&!!LS&&!LS.over));document.body.classList.toggle('lessons',/^les/.test(id)&&!!SPR[id]);
   document.body.classList.toggle('has-fav',isTalk&&!!favItems().length);
   $('#nav').innerHTML=launch?'':navHTML(id);
   $('#main').innerHTML=h;
-  if(id==='write')wRefresh(true);
+  mirPlace();
   $('#dock').innerHTML=dockHTML();
   $('#back').innerHTML=ico('chevron')+`<span>${pick(UI.back,lang)}</span>`;
   $('#brand').textContent='Elles';
@@ -2215,6 +2579,14 @@ document.addEventListener('click',e=>{
   if(t.dataset.phf){window._phFor=t.dataset.phf;const f=$('#phfile');if(f){f.value='';f.click()}return}
   if(t.dataset.phclear){if(confirm(pick(GU.phSure,lang))){ls.set('elles.photos',{});render()}return}
   if(t.dataset.tr){trAct(t.dataset.tr);return}
+  if(t.dataset.lr){lAct(t.dataset.lr);return}
+  if(t.dataset.lstart){lStart(lById(+t.dataset.lstart));return}
+  if(t.dataset.lword){const [n,id]=t.dataset.lword.split(':');lStart(lById(+n),LIT[id]);return}
+  if(t.dataset.lopen){lOpen(t.dataset.lopen);return}
+  if(t.dataset.lex){speak(HOW[t.dataset.lex].ex,'nl',.6);return}
+  if(t.dataset.lsay){howSay(t.dataset.lsay);return}
+  if(t.dataset.mir){mirToggle();return}
+  if(t.dataset.sq){serAct(t.dataset.sq);return}
   if(t.dataset.tplan){trStart(trPlan());return}
   if(t.dataset.tfrom){const s=FSTEPS.find(x=>x.key===t.dataset.tfrom);if(s)trStart(s.sounds,s.words);return}
   if(t.dataset.tsound){const s=SOUNDS.find(x=>x.id===t.dataset.tsound);if(s)trStart(s.items);return}
@@ -2229,12 +2601,6 @@ document.addEventListener('click',e=>{
   if(t.dataset.prm!==undefined){const a=pset();a.splice(+t.dataset.prm,1);ls.set('elles.pset',a);const y=window.scrollY;render();window.scrollTo(0,y);return}
   if(t.dataset.padd){const o=$('#ov')._o;psetToggle(o);const on=inPset(o);t.classList.toggle('on',on);t.querySelector('span').textContent=pick(on?UI.prOn:UI.prAdd,lang);return}
   if(t.dataset.today){openOv({icon:'calendar',col:COL.orange,say:daySay(),nohist:1});return}
-  if(t.dataset.wt!==undefined){WSEL=+t.dataset.wt;wRefresh(true);const p=document.querySelector('.wpanel');if(p)p.scrollIntoView({block:'nearest',behavior:'smooth'});return}
-  if(t.dataset.wc!==undefined){wChoose(+t.dataset.wc);return}
-  if(t.dataset.wh!==undefined){const it=WIT[WSEL],c=it&&it.cands[+t.dataset.wh];if(c)speak(c.w,'nl');return}
-  if(t.dataset.wk){wKeep();return}
-  if(t.dataset.wn){WSEL=null;wRefresh(true);return}
-  if(t.dataset.wa){wAct(t.dataset.wa);return}
   if(t.dataset.nk!==undefined){numKey(t.dataset.nk);return}
   if(t.dataset.na){numAct(t.dataset.na);return}
   if(t.id==='dhome'){location.hash='';return}
@@ -2280,7 +2646,7 @@ document.addEventListener('visibilitychange',()=>{
   if(document.hidden||$('#ov').classList.contains('open'))return;
   const id=(location.hash||'').slice(1);if(!id||id==='today')render();
 });
-window.addEventListener('hashchange',()=>{closeOv();infoLang=null;if(location.hash!=='#practicepick')pickCat=null;if(PR&&location.hash!=='#practicerun'&&!PR.over){PR=null}if(TR&&location.hash!=='#train'&&!TR.over){trHalt();TR=null}if(G&&!G.over&&GROUTE[G.k]!==(location.hash||'').slice(1)){gClear();G=null}pmSel.clear();pmView='front';render()});
+window.addEventListener('hashchange',()=>{closeOv();infoLang=null;if(location.hash!=='#practicepick')pickCat=null;if(PR&&location.hash!=='#practicerun'&&!PR.over){PR=null}if(TR&&location.hash!=='#train'&&!TR.over){trHalt();TR=null}if(LS&&location.hash!=='#lesrun'){lHalt();LS=null}SQ.run++;if(G&&!G.over&&GROUTE[G.k]!==(location.hash||'').slice(1)){gClear();G=null}pmSel.clear();pmView='front';render()});
 loadPeople();
 render();
 try{localStorage.removeItem('elles.vk')}catch(e){} /* key of the removed PIN section */
