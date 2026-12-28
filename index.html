@@ -419,10 +419,9 @@ html{--zm:1}html.sz1{--zm:1.15}html.sz2{--zm:1.32}
 .lchips{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;margin:0 0 14px}.lchips span{padding:8px 16px;border-radius:20px;background:var(--glass-b);border:1px solid var(--line);font-size:22px;font-weight:800}
 
 /* written instructions, mirror, series */
-/* Hulp stays in sight at the top, so it never covers the three answer buttons */
-.lesrun .dock{top:max(8px,env(safe-area-inset-top));bottom:auto;padding-top:0;padding-bottom:0}.lesrun .dock-in{padding:0}.lesrun .dhelp{width:84px;height:56px;min-height:0;border-radius:24px;gap:0;padding:2px}.lesrun .dhelp svg{width:22px;height:22px}
+/* the lessons have no bottom bar: nothing may cover the exercise. The top menu still leads to Praten */
+.lessons .dock{display:none}.lessons #main{padding-bottom:24px}html.lefty .lessons #main{margin-left:auto;margin-right:auto;padding-left:16px}
 .stiles.lwords{grid-template-columns:repeat(auto-fill,minmax(112px,1fr))}
-html .lesrun .dhelp{height:56px!important;font-size:16px}html.lefty .lesrun .dock{left:auto;right:0;padding:0 12px 0 0}html.lefty .lesrun .dock-in{width:auto}html.lefty .lesrun #main{margin-left:auto;margin-right:auto;padding-left:16px}
 .lesrun .trtop{margin-right:94px}.lesrun #main{padding-bottom:24px}
 .lhead{display:flex;align-items:center;gap:14px;justify-content:center}.lhead .trmouth{width:auto;flex:none}.lhead .mouth,.lhead #fbig .mouth{width:104px;margin:0}
 .lcard{padding:14px 12px}
@@ -2191,7 +2190,7 @@ function lAct(a){
   if(a==='next'){if(LS.c.how!=='g'||Date.now()<LS.lock)return;LS.lock=Date.now()+600;lHalt();LS.msg='';if(lListNext())lGo();return}
   lRate(+a);
 }
-const lRender=()=>{const m=$('#main');if(m&&location.hash==='#lesrun'){document.body.classList.toggle('training',!!LS&&!LS.over);document.body.classList.toggle('lesrun',!!LS&&!LS.over);m.innerHTML=lRunHTML();mirPlace();window.scrollTo(0,0)}};
+const lRender=()=>{const m=$('#main');if(m&&location.hash==='#lesrun'){document.body.classList.toggle('training',!!LS&&!LS.over);m.innerHTML=lRunHTML();mirPlace();window.scrollTo(0,0)}};
 function lOpen(k){if(!LS||LS.over||!LS.c.it||(!LS.c.turn&&LS.run))return;LS.c.open=LS.c.open===k?'':k;const y=window.scrollY;lRender();window.scrollTo(0,y)}
 function lSumHTML(){
   const n=LS.n,chips=(t,ids)=>ids.length?`<p>${t}</p><div class="lchips">${ids.map(id=>`<span>${LIT[id].label}</span>`).join('')}</div>`:'';
@@ -2617,7 +2616,7 @@ function render(){
     h=isTalk?homeHTML():id==='med'?medHTML():id==='about'?aboutHTML():id==='story'?infoHTML(id):id==='painmap'?painmapHTML():id==='staff'?staffHTML():id==='settings'?settingsHTML():id==='numpad'?numpadHTML():id==='today'?todayHTML():id==='write'?writeHTML():id==='practice'?practiceHTML():SPR[id]?SPR[id]():GR[id]?GR[id]():id==='practicepick'?practicepickHTML():id==='practicerun'?practiceRunHTML():catHTML(id);
   }
   if(isTalk)h=`<div id="repslot">${repeatBar()}</div><div id="favslot">${favRowHTML()}</div>`+h;else if(CATS[id])h=`<div id="repslot">${repeatBar()}</div>`+h;
-  document.body.classList.toggle('training',(id==='train'&&!!TR&&!TR.over)||(id==='lesrun'&&!!LS&&!LS.over));document.body.classList.toggle('lesrun',id==='lesrun'&&!!LS&&!LS.over);
+  document.body.classList.toggle('training',(id==='train'&&!!TR&&!TR.over)||(id==='lesrun'&&!!LS&&!LS.over));document.body.classList.toggle('lessons',/^les/.test(id)&&!!SPR[id]);
   document.body.classList.toggle('has-fav',isTalk&&!!favItems().length);
   $('#nav').innerHTML=launch?'':navHTML(id);
   $('#main').innerHTML=h;
